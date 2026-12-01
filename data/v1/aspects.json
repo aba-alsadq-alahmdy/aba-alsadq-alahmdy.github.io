@@ -1,0 +1,44 @@
+{
+ "version": "1.0.0",
+ "aspects": [
+  {
+   "key": "conj",
+   "angle": 0,
+   "name": "مقارنة",
+   "kind": "mix"
+  },
+  {
+   "key": "sext",
+   "angle": 60,
+   "name": "تسديس",
+   "kind": "good"
+  },
+  {
+   "key": "sq",
+   "angle": 90,
+   "name": "تربيع",
+   "kind": "bad"
+  },
+  {
+   "key": "tri",
+   "angle": 120,
+   "name": "تثليث",
+   "kind": "good"
+  },
+  {
+   "key": "opp",
+   "angle": 180,
+   "name": "مقابلة",
+   "kind": "bad"
+  }
+ ],
+ "orbs": {
+  "Sun": 15,
+  "Moon": 12.5,
+  "Saturn": 10,
+  "Jupiter": 12,
+  "Mars": 7.5,
+  "Venus": 8,
+  "Mercury": 7
+ }
+}
