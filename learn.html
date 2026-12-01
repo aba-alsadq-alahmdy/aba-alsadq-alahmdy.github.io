@@ -1,6 +1,6 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>تعلّم · صَبر الأغوار</title><link rel="stylesheet" href="/assets/site.css"></head><body><div id="nav"></div><script src="/assets/nav.js"></script><main>
 <h1>تعلّم</h1><p>هذه الصفحة تقرأ من ملفات البيانات نفسها التي سيقرأ منها التطبيق لاحقًا.</p><h2 id="signs">الأبراج الاثنا عشر</h2><div id="signs"></div><h2 id="planets">الكواكب</h2><div id="pl"></div><h2 id="houses">البيوت: مجالات الحياة</h2><div id="hs"></div><h2>القاموس</h2><div id="gl"></div>
-</main><footer>صَبر الأغوار · فصبر جميل · مشروع تعليمي تراثي. مسوّدة للمراجعة قبل النشر.</footer><script>
+</main><footer>صَبر الأغوار · فصبر جميل · مشروع تعليمي تراثي. مسوّدة للمراجعة قبل النشر. · آخر تحديث: ٢ ديسمبر ٢٠٢٦</footer><script>
 const j=u=>fetch(u).then(r=>r.json());
 j("/data/v1/signs.json").then(d=>{signs.innerHTML=d.signs.map(s=>`<details><summary>${s.name} (${s.element})</summary><p>طابعه: ${s.plain}.</p><details class="tech"><summary>للمتخصصين</summary><p>${s.text}. الجسم: ${s.body}.</p><p class="src">المصدر: ليلي 1647 وبطليموس</p></details></details>`).join("")});
 j("/data/v1/planets.json").then(d=>{pl.innerHTML=d.planets.filter(p=>p.kind==="common").map(p=>`<details><summary>${p.name_ar}: ${p.themes}</summary><details class="tech"><summary>للمتخصصين</summary><p>${p.nature}</p><p>${p.strong||""}</p></details></details>`).join("")});
