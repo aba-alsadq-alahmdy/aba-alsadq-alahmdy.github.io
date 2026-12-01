@@ -1,0 +1,49 @@
+const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+let place=null,view='chart',last=null;
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const opt=(a,b,sel,f)=>{let o='';for(let i=a;i<=b;i++)o+=`<option value="${i}"${i===sel?' selected':''}>${f?f(i):i}</option>`;return o};
+$('#dd').innerHTML=opt(1,31,15);$('#mm').innerHTML=opt(1,12,7,i=>i+' - '+MONTHS[i-1]);$('#yy').innerHTML=opt(1800,2030,1990).split('').join('');
+$('#yy').innerHTML=Array.from({length:231},(_,i)=>2030-i).map(y=>`<option${y===1990?' selected':''}>${y}</option>`).join('');
+$('#hh').innerHTML=opt(0,23,7,pad);$('#mi').innerHTML=opt(0,59,7,pad);
+let timer;$('#q').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(search,450)});
+async function search(){const q=$('#q').value.trim();if(q.length<2){$('#res').innerHTML='';return}
+ try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=8&language=ar&name='+encodeURIComponent(q));const j=await r.json();
+  $('#res').innerHTML=(j.results||[]).filter(x=>x.timezone).map((x,i)=>`<button class="btn sec" data-i="${i}">${esc(x.name)}${x.admin1?'، '+esc(x.admin1):''}${x.country?'، '+esc(x.country):''}</button>`).join('')||'<p>لا نتائج. جرّب كتابة الاسم بالإنجليزية أو أدخل الإحداثيات يدويًا.</p>';
+  $('#res').querySelectorAll('button').forEach(b=>b.onclick=()=>{const x=j.results.filter(x=>x.timezone)[b.dataset.i];place={name:x.name,lat:x.latitude,lon:x.longitude,tz:x.timezone};$('#pl').textContent='المكان: '+x.name+' ('+x.latitude.toFixed(2)+', '+x.longitude.toFixed(2)+') '+x.timezone;$('#res').innerHTML=''})
+ }catch(e){$('#res').innerHTML='<p>تعذّر البحث. تحقّق من الاتصال أو أدخل الإحداثيات يدويًا.</p>'}}
+function det(summary,body,open){return `<details${open?' open':''}><summary>${summary}</summary>${body}</details>`}
+const tech=lines=>`<details class="tech"><summary>للمتخصصين: التفاصيل الفنية والمصادر</summary>${lines.map(l=>`<p>${esc(l.t)}</p><p class="src">المصدر: ${esc(l.s||'')}</p>`).join('')}</details>`;
+const P=t=>`<p>${esc(t)}</p>`;
+function render(){if(!last)return;const r=last;let h='';
+ h+=`<h2>كيف تقرأ هذه الصفحة</h2><p>الأقسام بالعربية العادية أولًا، والتفاصيل الفنية والمصادر مطوية تحتها. كل كلامنا من كتب القدماء بصياغتنا، وهو ميول عامّة وليس يقينًا.</p>${det('قاموس الكلمات',r.GLOSSARY.map(([a,b])=>P(a+': '+b)).join(''))}`;
+ if(view==='chart'){
+  h+=`<h2>الأرقام</h2><table><tr><th>الجسم</th><th>الموضع</th><th>البيت</th></tr>`+`<tr><td>الطالع</td><td>${fmt(r.chart.ascInfo)}</td><td>1</td></tr><tr><td>وسط السماء</td><td>${fmt(r.chart.mcInfo)}</td><td>10</td></tr>`+r.chart.planets.map(p=>`<tr><td>${p.glyph} ${p.ar}${p.retro?' (راجع)':''}</td><td>${fmt(p)}</td><td>${p.house}</td></tr>`).join('')+`</table><p class="src">نظام البيوت: ${r.chart.usedSystem==='placidus'?'بلاسيدوس':'البروج الكاملة'}. التوقيت: UTC${r.offsetMin>=0?'+':'-'}${pad(Math.floor(Math.abs(r.offsetMin)/60))}:${pad(Math.abs(r.offsetMin)%60)}</p>`;
+  h+=`<h2>من أنت باختصار</h2>${r.pc.summary.map(P).join('')}${tech(r.reading.narr.concat(r.reading.sum))}`;
+  h+=`<h2>أول انطباع ومهنتك</h2>${P(r.pc.asc)}${tech(r.reading.ascLines)}`;
+  h+=`<h2>الكواكب: كل جانب من شخصيتك</h2>`+r.reading.planetSecs.concat(r.reading.nodeSecs).map(s=>{const x=r.pc.planets.find(p=>p.key===s.key);return det(esc(x?x.title:s.title),(x?P(x.text):'')+tech(s.lines))}).join('');
+  h+=`<h2>مجالات حياتك الاثنا عشر</h2>`+r.reading.houseSecs.map(s=>{const x=r.pc.houses.find(p=>p.n===s.n);return det(esc(x?x.title:s.title),(x?P(x.text):'')+tech(s.lines))}).join('');
+  h+=`<h2>العلاقات بين الكواكب</h2>`+(r.pc.aspects.length?r.pc.aspects.map((x,i)=>det(esc(x.title),P(x.text)+tech([r.reading.aspects[i].line]))).join(''):'<p>لا توجد علاقات بارزة.</p>');
+ }
+ if(view==='persona'){
+  h+=`<h2>شخصيتك بالتفصيل</h2>${r.pp.out.map(P).join('')}<div>`+r.pp.humors.map(x=>`<div class="bar"><div>${esc(x.name)} (${esc(x.plain.split(' (')[0])})</div><div class="bt"><div class="bf h${x.h}" style="width:${x.pct}%"></div></div><div>${x.pct.toFixed(1)}%</div></div>`).join('')+`</div>`;
+  h+=`<h2>أثر طبعك في جسمك وتفكيرك</h2>${P('في الجسم: '+r.HUM[r.pers.top].body)}${P('في التفكير: '+r.HUM[r.pers.top].mind)}<p>هذا وصف عامّ للطبع وليس تشخيصًا طبيًّا.</p>${tech(r.pers.head.concat(r.pers.effects))}`;
+  h+=`<h2>صفاتك من 1 إلى 10</h2>`+r.pp.traitsPlain.map(x=>det(`${esc(x.ar)}: ${x.v.toFixed(1)} (${r.levelPlain(x.v)})`,`<div class="bt"><div class="bf tt" style="width:${x.v*10}%"></div></div>${P(x.plain)}${tech([{t:x.t,s:x.s}])}`)).join('');
+  h+=`<div class="note">${esc(r.pers.method)} هذه النسب طريقة تقليدية بأوزان اخترناها، وليست قياسًا علميًا ولا تشخيصًا طبيًا.</div>`;
+ }
+ if(view==='life'){
+  h+=`<h2>أين أنت الآن من عمرك</h2><table>${r.life.now1.map(x=>`<tr><td>${esc(x.label)}</td><td>${esc(x.value)}</td></tr>`).join('')}</table>${r.pl.focus.map(x=>P(x.text)).join('')}`;
+  h+=`<h2>مراحل العمر الكبرى</h2>`+r.pl.stages.map(s=>det(esc(s.title),P(s.text)+tech(s.tech),s.cur)).join('');
+  h+=`<h2>فترات حياتك (الفردارية)</h2>`+r.pl.periods.map(s=>det(esc(s.title),P(s.text)+s.subsPlain.map(l=>P((l.cur?'الآن: ':'')+l.t)).join('')+tech(s.tech),s.cur)).join('');
+  h+=`<h2>سنة بسنة</h2>`+r.pl.cycles.map(c=>det(esc(c.title),c.rows.map(x=>P((x.cur?'الآن: ':'')+x.t)).join(''),c.cur)).join('');
+  h+=`<div class="note">طرق قديمة لتقدير ما يبرز في كل مرحلة، وليست يقينًا. أرقام الفردارية منقولة عن عرض حديث للتقليد.</div>`;
+ }
+ $('#out').innerHTML=h}
+const fmt=p=>`${['الحمل','الثور','الجوزاء','السرطان','الأسد','العذراء','الميزان','العقرب','القوس','الجدي','الدلو','الحوت'][p.sign]} ${p.deg}°${pad(p.min)}′`;
+function run(i){const g=id=>Number($('#'+id).value);const inp=i||{y:g('yy'),m:g('mm'),d:g('dd'),h:g('hh'),mi:g('mi'),tz:place&&place.tz,lat:place&&place.lat,lon:place&&place.lon,system:$('#sys').value};
+ if(!inp.tz){$('#pl').textContent='اختر المكان أولًا من نتائج البحث.';return}
+ try{last=SabrEngine.compute(inp);$('#tabs').hidden=false;render()}catch(e){$('#out').innerHTML='<div class="note">حدث خطأ في الحساب: '+esc(e.message)+'</div>'}}
+$('#go').onclick=()=>run();document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('sel',x.dataset.v===view));
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('sel',x===b));render()});
+const u=new URLSearchParams(location.search);if(u.get('view')&&!u.get('lat'))view=u.get('view');if(u.get('lat')){place={name:'?',lat:+u.get('lat'),lon:+u.get('lon'),tz:u.get('tz')};const [dy,dm,dd]=(u.get('date')||'1990-07-15').split('-').map(Number),[th,tm]=(u.get('time')||'07:07').split(':').map(Number);
+ $('#dd').value=dd;$('#mm').value=dm;$('#yy').value=dy;$('#hh').value=th;$('#mi').value=tm;$('#pl').textContent='المكان: '+place.lat+', '+place.lon+' '+place.tz;if(u.get('view'))view=u.get('view');run();document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('sel',x.dataset.v===view))}
