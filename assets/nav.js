@@ -6,6 +6,8 @@ const M=[
   ['الفلك الأسترولوجي','/astrology.html',[['حاسبة خريطة الميلاد','/tool.html'],['حاسبة التوقيت والفترات','/tool.html?view=life'],['الدورات (دروس متعددة)','/courses.html'],['معاني البيوت','/learn.html#houses'],['معاني الكواكب','/learn.html#planets'],['معاني الأبراج','/learn.html#signs'],['أبو معشر الفلكي','/abumashar.html']]],
   ['الخيمياء والصنعة','/alchemy.html',[['مصادر القسمين','/sources-alchemy-energy.html']]],
   ['الطاقة والمراكز السبعة','/chakras.html',[['المراكز السبعة','/chakras.html#seven']]],
+  ['الترددات والاهتزازات','/frequencies.html',[['علم الصوت (الأساس العلمي)','/frequencies.html#science'],['ماذا نقل القدماء؟','/frequencies.html#ancients'],['تعاليم حديثة وتقييمها','/frequencies.html#modern']]],
+  ['الاستشعار والقضيبان والبندول','/dowsing.html',[['أصل الممارسة','/dowsing.html#origin'],['البندول في النصوص','/dowsing.html#pendulum'],['ما وجده الباحثون','/dowsing.html#evidence']]],
   ['علم الرمل','/geomancy.html',[['أساسيات علم الرمل','/geomancy.html'],['الأشكال الستة عشر','/geomancy.html#figures'],['حاسبة الرمل (قريبًا)','/geomancy.html#soon']]],
   ['علم الحروف والأرقام وحساب الجمل','/huruf.html',[['حاسبة الجمل بالاسم وتاريخ الميلاد','/huruf.html'],['جدول الحروف','/huruf.html#table'],['أبو معشر والحساب بالاسم','/abumashar.html']]]
  ]],
