@@ -2,7 +2,7 @@
 const M=[
  ['الرئيسية','/',[]],
  ['من نحن','/us.html',[]],
- ['ابدأ هنا','/start.html',[['فهرس المصادر الموحد','/sources.html'],['المصادر والمنهج','/about.html']]],
+ ['ابدأ هنا','/start.html',[['فهرس المصادر الموحد','/sources.html'],['المصادر والمنهج','/about.html'],['سجل التصحيحات','/corrections.html']]],
  ['الأقسام',null,[
   ['الفلك الأسترولوجي','/astrology.html',[['حاسبة خريطة الميلاد','/tool.html'],['حاسبة التوقيت والفترات','/tool.html?view=life'],['الدورات (دروس متعددة)','/courses.html'],['معاني البيوت','/learn.html#houses'],['معاني الكواكب','/learn.html#planets'],['معاني الأبراج','/learn.html#signs'],['الكتاب المنسوب إلى أبي معشر','/abumashar.html']]],
   ['الخيمياء والصنعة','/alchemy.html',[['كتب جابر في الفهرست','/alchemy-fihrist.html'],['المراحل والمصطلحات','/alchemy-stages.html'],['خط انتقال الصنعة','/alchemy-lineage.html'],['مصادر القسمين','/sources-alchemy-energy.html']]],
