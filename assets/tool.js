@@ -18,7 +18,7 @@ const P=t=>`<p>${esc(t)}</p>`;
 function render(){if(!last)return;const r=last;let h='';
  h+=`<h2>كيف تقرأ هذه الصفحة</h2><p>الأقسام بالعربية العادية أولًا، والتفاصيل الفنية والمصادر مطوية تحتها. كل كلامنا من كتب القدماء بصياغتنا، وهو ميول عامّة وليس يقينًا.</p>${det('قاموس الكلمات',r.GLOSSARY.map(([a,b])=>P(a+': '+b)).join(''))}`;
  if(view==='chart'){
-  h+=`<h2>الأرقام</h2><table><tr><th>الجسم</th><th>الموضع</th><th>البيت</th></tr>`+`<tr><td>الطالع</td><td>${fmt(r.chart.ascInfo)}</td><td>1</td></tr><tr><td>وسط السماء</td><td>${fmt(r.chart.mcInfo)}</td><td>10</td></tr>`+r.chart.planets.map(p=>`<tr><td>${p.glyph} ${p.ar}${p.retro?' (راجع)':''}</td><td>${fmt(p)}</td><td>${p.house}</td></tr>`).join('')+`</table><p class="src">نظام البيوت: ${r.chart.usedSystem==='placidus'?'بلاسيدوس':'البروج الكاملة'}. التوقيت: UTC${r.offsetMin>=0?'+':'-'}${pad(Math.floor(Math.abs(r.offsetMin)/60))}:${pad(Math.abs(r.offsetMin)%60)}</p>`;
+  h+=`<h2>الأرقام</h2><table><tr><th>الجسم</th><th>الموضع</th><th>البيت</th></tr>`+`<tr><td>الطالع</td><td>${fmt(r.chart.ascInfo)}</td><td>1</td></tr><tr><td>وسط السماء</td><td>${fmt(r.chart.mcInfo)}</td><td>10</td></tr>`+r.chart.planets.map(p=>`<tr><td>${p.glyph} ${p.ar}${['Uranus','Neptune','Pluto'].includes(p.key)?' (حديث، ليس في المصادر القديمة)':''}${p.retro?' (راجع)':''}</td><td>${fmt(p)}</td><td>${p.house}</td></tr>`).join('')+`</table><p class="src">نظام البيوت: ${r.chart.usedSystem==='placidus'?'بلاسيدوس':r.chart.usedSystem==='regio'?'ريجيومونتانوس':'البروج الكاملة'}. التوقيت: UTC${r.offsetMin>=0?'+':'-'}${pad(Math.floor(Math.abs(r.offsetMin)/60))}:${pad(Math.abs(r.offsetMin)%60)}</p>`;
   h+=`<h2>من أنت باختصار</h2>${r.pc.summary.map(P).join('')}${tech(r.reading.narr.concat(r.reading.sum))}`;
   h+=`<h2>أول انطباع ومهنتك</h2>${P(r.pc.asc)}${tech(r.reading.ascLines)}`;
   h+=`<h2>الكواكب: كل جانب من شخصيتك</h2>`+r.reading.planetSecs.concat(r.reading.nodeSecs).map(s=>{const x=r.pc.planets.find(p=>p.key===s.key);return det(esc(x?x.title:s.title),(x?P(x.text):'')+tech(s.lines))}).join('');
@@ -36,11 +36,14 @@ function render(){if(!last)return;const r=last;let h='';
   h+=`<h2>مراحل العمر الكبرى</h2>`+r.pl.stages.map(s=>det(esc(s.title),P(s.text)+tech(s.tech),s.cur)).join('');
   h+=`<h2>فترات حياتك (الفردارية)</h2>`+r.pl.periods.map(s=>det(esc(s.title),P(s.text)+s.subsPlain.map(l=>P((l.cur?'الآن: ':'')+l.t)).join('')+tech(s.tech),s.cur)).join('');
   h+=`<h2>سنة بسنة</h2>`+r.pl.cycles.map(c=>det(esc(c.title),c.rows.map(x=>P((x.cur?'الآن: ':'')+x.t)).join(''),c.cur)).join('');
-  h+=`<div class="note">طرق قديمة لتقدير ما يبرز في كل مرحلة، وليست يقينًا. أرقام الفردارية منقولة عن عرض حديث للتقليد.</div>`;
+  h+=`<div class="note">طرق قديمة لتقدير ما يبرز في كل مرحلة، وليست يقينًا. أرقام الفردارية مصدرها القديم «التفهيم» للبيروني (توثيق الصفحة جارٍ).</div>`;
  }
  $('#out').innerHTML=h}
 const fmt=p=>`${['الحمل','الثور','الجوزاء','السرطان','الأسد','العذراء','الميزان','العقرب','القوس','الجدي','الدلو','الحوت'][p.sign]} ${p.deg}°${pad(p.min)}′`;
-function run(i){const g=id=>Number($('#'+id).value);const inp=i||{y:g('yy'),m:g('mm'),d:g('dd'),h:g('hh'),mi:g('mi'),tz:place&&place.tz,lat:place&&place.lat,lon:place&&place.lon,system:$('#sys').value};
+function parseUtcOv(v){const m=/^([+-])?(\d{1,2})(?::(\d{1,2}))?$/.exec(v.trim());if(!m)return null;let x=Number(m[2])*60+Number(m[3]||0);if(m[1]==='-')x=-x;return x}
+function run(i){const g=id=>Number($('#'+id).value);let inp=i||{y:g('yy'),m:g('mm'),d:g('dd'),h:g('hh'),mi:g('mi'),tz:place&&place.tz,lat:place&&place.lat,lon:place&&place.lon,system:$('#sys').value};
+ const ov=$('#utcov')&&$('#utcov').value.trim();if(!i&&ov){const off=parseUtcOv(ov);if(off===null){$('#pl').textContent='صيغة فرق التوقيت غير مفهومة؛ اكتب مثل +2 أو -3:30.';return}
+  const dt=new Date(Date.UTC(inp.y,inp.m-1,inp.d,inp.h,inp.mi)-off*60000);inp={...inp,y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate(),h:dt.getUTCHours(),mi:dt.getUTCMinutes(),tz:'UTC',manualOffset:off}}
  if(!inp.tz){$('#pl').textContent='اختر المكان أولًا من نتائج البحث.';return}
  try{last=SabrEngine.compute(inp);$('#tabs').hidden=false;render()}catch(e){$('#out').innerHTML='<div class="note">حدث خطأ في الحساب: '+esc(e.message)+'</div>'}}
 $('#go').onclick=()=>run();document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('sel',x.dataset.v===view));
