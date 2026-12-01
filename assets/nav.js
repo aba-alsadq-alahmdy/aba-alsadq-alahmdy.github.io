@@ -4,6 +4,8 @@ const M=[
  ['من نحن','/us.html',[]],
  ['الأقسام',null,[
   ['الفلك الأسترولوجي','/astrology.html',[['حاسبة خريطة الميلاد','/tool.html'],['حاسبة التوقيت والفترات','/tool.html?view=life'],['الدورات (دروس متعددة)','/courses.html'],['معاني البيوت','/learn.html#houses'],['معاني الكواكب','/learn.html#planets'],['معاني الأبراج','/learn.html#signs'],['أبو معشر الفلكي','/abumashar.html']]],
+  ['الخيمياء والصنعة','/alchemy.html',[['مصادر القسمين','/sources-alchemy-energy.html']]],
+  ['الطاقة والمراكز السبعة','/chakras.html',[['المراكز السبعة','/chakras.html#seven']]],
   ['علم الرمل','/geomancy.html',[['أساسيات علم الرمل','/geomancy.html'],['الأشكال الستة عشر','/geomancy.html#figures'],['حاسبة الرمل (قريبًا)','/geomancy.html#soon']]],
   ['علم الحروف والأرقام وحساب الجمل','/huruf.html',[['حاسبة الجمل بالاسم وتاريخ الميلاد','/huruf.html'],['جدول الحروف','/huruf.html#table'],['أبو معشر والحساب بالاسم','/abumashar.html']]]
  ]],
