@@ -1,0 +1,26 @@
+{
+ "version": "1.0.0",
+ "sources": [
+  {
+   "id": "lilly1647",
+   "title": "William Lilly, Christian Astrology (1647)",
+   "url": "https://archive.org/details/b30338724",
+   "status": "read",
+   "used_for": "house meanings, planets, signs, orbs, dignities, profections"
+  },
+  {
+   "id": "ptolemy",
+   "title": "Ptolemy, Tetrabiblos (tr. Ashmand, 1822)",
+   "url": "https://archive.org/details/ptolemystetrabib00ptol",
+   "status": "read",
+   "used_for": "planet qualities, temperament, mind, ages of life"
+  },
+  {
+   "id": "firdaria",
+   "title": "Firdaria scheme (Alcabitius, Bonatti, Schoener)",
+   "url": "https://astrologycom.com/firdar.html",
+   "status": "secondary only",
+   "used_for": "planetary periods and their years"
+  }
+ ]
+}
