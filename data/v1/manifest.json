@@ -1,0 +1,20 @@
+{
+ "name": "صَبر الأغوار",
+ "slogan": "فصبر جميل",
+ "data_version": "1.0.0",
+ "generated": "2026-12-01",
+ "files": [
+  "/data/v1/planets.json",
+  "/data/v1/signs.json",
+  "/data/v1/houses.json",
+  "/data/v1/dignities.json",
+  "/data/v1/aspects.json",
+  "/data/v1/humors.json",
+  "/data/v1/ptolemy_ages.json",
+  "/data/v1/firdaria.json",
+  "/data/v1/glossary.json",
+  "/data/v1/sources.json",
+  "/data/v1/plain.json"
+ ],
+ "license_note": "Own wording of public-domain classical sources; draft pending review."
+}
