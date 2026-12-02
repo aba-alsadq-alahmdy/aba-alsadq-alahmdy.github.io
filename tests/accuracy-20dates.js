@@ -20,3 +20,25 @@ for(const [y,m,d,h,mi,lat,lon] of cases){
   for(const p of r.chart.planets) o[p.key]=p.lon;
   console.log(JSON.stringify(o));
 }
+// Local-time cases: the riskiest conversion on the site is local civil time
+// to UTC (Egypt DST history). Offsets below are IANA Africa/Cairo for each
+// date (Egypt abolished DST 2011, briefly reinstated it May 2014 with a
+// Ramadan pause, so 2014-08-15 is UTC+3 while 2011-2013 summers are UTC+2;
+// 1990-07-15 was UTC+3; 1955 had no DST). localUtcMin = local - offset.
+const localCases=[
+ // [label, y,m,d,h,mi local, offsetHours, lat, lon]
+ ['مغاغة 1990-07-15 07:07 محلي (UTC+3)',1990,7,15,7,7,3,28.65,30.84],
+ ['القاهرة 2011-07-01 12:00 محلي (UTC+2)',2011,7,1,12,0,2,30.0,31.25],
+ ['القاهرة 2012-07-01 12:00 محلي (UTC+2)',2012,7,1,12,0,2,30.0,31.25],
+ ['القاهرة 2013-07-01 12:00 محلي (UTC+2)',2013,7,1,12,0,2,30.0,31.25],
+ ['القاهرة 2014-08-15 12:00 محلي (UTC+3)',2014,8,15,12,0,3,30.0,31.25],
+ ['القاهرة 1955-07-15 12:00 محلي (UTC+2)',1955,7,15,12,0,2,30.0,31.25],
+];
+for(const [label,y,m,d,h,mi,off,lat,lon] of localCases){
+  const loc=Date.UTC(y,m-1,d,h,mi)-off*3600e3;
+  const u=new Date(loc);
+  const r=SabrEngine.compute({y:u.getUTCFullYear(),m:u.getUTCMonth()+1,d:u.getUTCDate(),h:u.getUTCHours(),mi:u.getUTCMinutes(),tz:'UTC',lat,lon,system:'placidus'});
+  const o={localLabel:label,utc:u.toISOString(),lat,lon,asc:r.chart.asc,mc:r.chart.mc};
+  for(const p of r.chart.planets) o[p.key]=p.lon;
+  console.log(JSON.stringify(o));
+}
