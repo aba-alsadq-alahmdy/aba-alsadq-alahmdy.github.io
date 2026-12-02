@@ -46,7 +46,7 @@ function run(i){const g=id=>Number($('#'+id).value);let inp=i||{y:g('yy'),m:g('m
   const dt=new Date(Date.UTC(inp.y,inp.m-1,inp.d,inp.h,inp.mi)-off*60000);inp={...inp,y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate(),h:dt.getUTCHours(),mi:dt.getUTCMinutes(),tz:'UTC',manualOffset:off}}
  if(!inp.tz){$('#pl').textContent='اختر المكان أولًا من نتائج البحث.';return}
  try{last=SabrEngine.compute(inp);$('#tabs').hidden=false;render()}catch(e){$('#out').innerHTML='<div class="note">حدث خطأ في الحساب: '+esc(e.message)+'</div>'}}
-$('#go').onclick=()=>run();document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('sel',x.dataset.v===view));
+$('#go').onclick=()=>{run();setTimeout(()=>{const o=document.getElementById('out');if(o&&o.innerHTML)o.scrollIntoView({behavior:'smooth',block:'start'})},300)};document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('sel',x.dataset.v===view));
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('sel',x===b));render()});
 const u=new URLSearchParams(location.search);if(u.get('view')&&!u.get('lat'))view=u.get('view');if(u.get('lat')){place={name:'?',lat:+u.get('lat'),lon:+u.get('lon'),tz:u.get('tz')};const [dy,dm,dd]=(u.get('date')||'1990-07-15').split('-').map(Number),[th,tm]=(u.get('time')||'07:07').split(':').map(Number);
  $('#dd').value=dd;$('#mm').value=dm;$('#yy').value=dy;$('#hh').value=th;$('#mi').value=tm;$('#pl').textContent='المكان: '+place.lat+', '+place.lon+' '+place.tz;if(u.get('view'))view=u.get('view');run();document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('sel',x.dataset.v===view))}

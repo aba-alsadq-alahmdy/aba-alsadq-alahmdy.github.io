@@ -23,5 +23,7 @@ document.getElementById('nav').outerHTML=h;
 const nv=document.getElementById('nv');
 document.getElementById('mb').onclick=e=>{nv.classList.toggle('open');e.target.setAttribute('aria-expanded',nv.classList.contains('open'))};
 document.querySelectorAll('.ddb').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+const BB=[['الرئيسية','/',IC.home],['خريطتي','/tool.html','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>'],['تعلّم','/learn.html',IC.book],['الأقسام','/#secs',IC.grid],['المصادر','/about.html',IC.info]];
+const bb=document.createElement('nav');bb.className='bbar';bb.setAttribute('aria-label','شريط سفلي');bb.innerHTML=BB.map(([t,u,i])=>`<a href="${u}">${i}<span>${t}</span></a>`).join('');document.body.appendChild(bb);
 if(location.hash==='#menu'){nv.classList.add('open');document.querySelectorAll('.dd').forEach(d=>d.classList.add('open'))}
 })();
