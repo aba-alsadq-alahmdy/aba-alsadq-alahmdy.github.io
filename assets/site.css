@@ -43,3 +43,8 @@ h2::before{content:'✦ ';color:var(--acc2);font-size:.85em}
 .secmini small{display:block;color:var(--ink2);font-size:.8rem}
 .secsub{display:block;font-size:.8rem!important;color:var(--acc)!important;padding:2px 30px 6px!important}
 @media(max-width:640px){.ddp.secmenu{min-width:0}}
+.geogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.geocard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
+.geofig{display:flex;flex-direction:column;align-items:center;line-height:1.15;letter-spacing:6px;font-size:1.05rem;color:var(--acc2);margin-bottom:8px}
+.geocard b{color:var(--acc)}.geocard .glat{color:var(--ink2);font-size:.8rem;direction:ltr}
+.geocard small{color:var(--ink2)}
