@@ -9,7 +9,7 @@ const M=[
   ['الطاقة والمراكز السبعة','/chakras.html',[['مولادهارا','/chakra-muladhara.html'],['سفاديشثانا','/chakra-svadhisthana.html'],['مانيبورا','/chakra-manipura.html'],['أناهاتا','/chakra-anahata.html'],['فيشودّها','/chakra-vishuddha.html'],['أجنا','/chakra-ajna.html'],['ساهاسرارا','/chakra-sahasrara.html'],['البرانا في الأوبانيشاد','/prana.html'],['القلب والمسارات','/heart-nadis.html']]],
   ['الترددات والاهتزازات','/frequencies.html',[['علم الصوت (الأساس العلمي)','/frequencies.html#science'],['ماذا نقل القدماء؟','/frequencies.html#ancients'],['تعاليم حديثة وتقييمها','/frequencies.html#modern'],['الموسيقى والعلاج في التراث','/music-healing.html']]],
   ['الاستشعار والقضيبان والبندول','/dowsing.html',[['أصل الممارسة','/dowsing.html#origin'],['البندول في النصوص','/dowsing.html#pendulum'],['ما وجده الباحثون','/dowsing.html#evidence'],['البندول: ماذا تقول المصادر؟','/pendulum.html']]],
-  ['علم الرمل','/geomancy.html',[['أساسيات علم الرمل','/geomancy.html'],['الأشكال الستة عشر','/geomancy.html#figures'],['حاسبة الرمل (قريبًا)','/geomancy.html#soon']]],
+  ['علم الرمل','/geomancy.html',[['أساسيات علم الرمل','/geomancy.html'],['الأشكال الستة عشر','/geomancy.html#figures']]],
   ['علم الحروف والأرقام وحساب الجمل','/huruf.html',[['حاسبة الجمل بالاسم وتاريخ الميلاد','/huruf.html'],['جدول الحروف','/huruf.html#table'],['الكتاب المنسوب إلى أبي معشر (الحساب بالاسم)','/abumashar.html']]]
  ]],
  ['المصادر والمنهج','/about.html',[]],
