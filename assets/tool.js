@@ -15,9 +15,10 @@ async function search(){const q=$('#q').value.trim();if(q.length<2){$('#res').in
 function det(summary,body,open){return `<details${open?' open':''}><summary>${summary}</summary>${body}</details>`}
 const tech=lines=>`<details class="tech"><summary>للمتخصصين: التفاصيل الفنية والمصادر</summary>${lines.map(l=>`<p>${esc(l.t)}</p><p class="src">المصدر: ${esc(l.s||'')}</p>`).join('')}</details>`;
 const P=t=>`<p>${esc(t)}</p>`;
+const u0=new URLSearchParams(location.search);
 const LIFE_INTRO=`<h2>عن هذا التبويب: مراحل العمر والتوقيت</h2><p><b>ما هذا:</b> طرق قديمة لتقسيم العمر إلى مراحل وفترات، لكل مرحلة كوكب يدل عليها: مراحل بطليموس الكبرى، والفردارية، والدورة السنوية.<br><b>كيف تقرأ:</b> ابدأ بقسم «أين أنت الآن من عمرك»، ثم افتح أي مرحلة أو فترة لتقرأ معناها؛ والمرحلة الحالية مفتوحة لك.<br><b>المصدر:</b> مراحل العمر عن بطليموس (الأربعة IV.10، ترجمة Ashmand 1822)؛ أما أرقام الفردارية فمن عرض حديث للتقليد (القبيصي وبونتاتي وشونر) ولم نقرأ النصوص الأصلية مباشرة.<br><b>ما لا ندّعيه:</b> هي طرق تراثية لتقدير ما يبرز في كل مرحلة، وليست يقينًا ولا خبرًا عن المستقبل.</p>`;
 const LIFE_NEEDS_CHART=`<div class="note">لا تظهر مراحل عمرك هنا قبل أن تحسب خريطتك: أدخل مدينة الميلاد وتاريخه ووقته في الأعلى واضغط «احسب»، فتظهر النتيجة في هذا التبويب.</div>`;
-function render(){if(!last){if(view==='life')$('#out').innerHTML=LIFE_INTRO+LIFE_NEEDS_CHART;return}const r=last;let h='';
+function render(){if(!last){if(view==='life')$('#out').innerHTML=LIFE_INTRO+LIFE_NEEDS_CHART;else if(u0.get('view'))$('#out').innerHTML=LIFE_NEEDS_CHART;return}const r=last;let h='';
  if(last.noTime)h+=`<div class="note">وقت الميلاد غير معروف: حسبنا الظهر (12:00) تقريبًا. مواضع الكواكب في الأبراج صحيحة في الغالب، أما الطالع والبيوت ومراحل العمر فتتغير خلال اليوم، فأخفينا قراءتها لأنها غير صالحة بلا وقت.</div>`;
  h+=`<h2>كيف تقرأ هذه الصفحة</h2><p>الأقسام بالعربية العادية أولًا، والتفاصيل الفنية والمصادر مطوية تحتها. كل كلامنا من كتب القدماء بصياغتنا، وهو ميول عامّة وليس يقينًا.</p>${det('قاموس الكلمات',r.GLOSSARY.map(([a,b])=>P(a+': '+b)).join(''))}`;
  if(view==='chart'){
@@ -59,4 +60,4 @@ $('#go').onclick=()=>{run();setTimeout(()=>{const o=document.getElementById('out
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('sel',x===b));render()});
 const u=new URLSearchParams(location.search);if(u.get('view')&&!u.get('lat'))view=u.get('view');if(u.get('lat')){place={name:'?',lat:+u.get('lat'),lon:+u.get('lon'),tz:u.get('tz')};const [dy,dm,dd]=(u.get('date')||'1990-07-15').split('-').map(Number),[th,tm]=(u.get('time')||'07:07').split(':').map(Number);
  $('#dd').value=dd;$('#mm').value=dm;$('#yy').value=dy;$('#hh').value=th;$('#mi').value=tm;$('#pl').textContent='المكان: '+place.lat+', '+place.lon+' '+place.tz;if(u.get('view'))view=u.get('view');run();document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('sel',x.dataset.v===view))}
-if(!u.get('lat')&&u.get('view')){document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('sel',x.dataset.v===view));render()}
+if(!u.get('lat')&&u.get('view')){$('#tabs').hidden=false;document.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('sel',x.dataset.v===view));render()}
