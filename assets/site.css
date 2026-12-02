@@ -48,3 +48,14 @@ h2::before{content:'✦ ';color:var(--acc2);font-size:.85em}
 .geofig{display:flex;flex-direction:column;align-items:center;line-height:1.15;letter-spacing:6px;font-size:1.05rem;color:var(--acc2);margin-bottom:8px}
 .geocard b{color:var(--acc)}.geocard .glat{color:var(--ink2);font-size:.8rem;direction:ltr}
 .geocard small{color:var(--ink2)}
+.fld{display:flex;flex-direction:column;flex:1;min-width:0}
+.fld label,.lbl{font-size:.85rem;color:var(--ink2);margin-bottom:2px;font-weight:600}
+.fld select,.fld input{width:100%}
+#tabs{display:flex;width:100%;gap:6px}
+#tabs .btn{flex:1;padding:10px 4px;font-size:.88rem;text-align:center;white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.chips a{background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 14px;text-decoration:none;font-size:.9rem;color:var(--acc)}
+.chips a:hover{border-color:var(--acc2)}
+.totop{position:fixed;bottom:16px;inset-inline-start:16px;background:var(--acc);color:#fff;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 2px 8px #0003;z-index:30;font-size:1.2rem}
+.card{position:relative}
+.card .soon{position:absolute;inset-inline-end:12px;top:12px;margin:0}
