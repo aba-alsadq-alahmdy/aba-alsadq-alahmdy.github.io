@@ -32,7 +32,8 @@ function render(){if(!last)return;const r=last;let h='';
   h+=`<div class="note">${esc(r.pers.method)} هذه النسب طريقة تقليدية بأوزان اخترناها، وليست قياسًا علميًا ولا تشخيصًا طبيًا.</div>`;
  }
  if(view==='life'){
-  h+=`<h2>أين أنت الآن من عمرك</h2><table>${r.life.now1.map(x=>`<tr><td>${esc(x.label)}</td><td>${esc(x.value)}</td></tr>`).join('')}</table>${r.pl.focus.map(x=>P(x.text)).join('')}`;
+  if(!r.life||!r.pl){h+=`<p class="note">حساب مراحل العمر غير متاح لهذا التاريخ البعيد حاليًا؛ الخريطة والتفسير يعملان في التبويبين الآخرين.</p>`}
+  else h+=`<h2>أين أنت الآن من عمرك</h2><table>${r.life.now1.map(x=>`<tr><td>${esc(x.label)}</td><td>${esc(x.value)}</td></tr>`).join('')}</table>${r.pl.focus.map(x=>P(x.text)).join('')}`;
   h+=`<h2>مراحل العمر الكبرى</h2>`+r.pl.stages.map(s=>det(esc(s.title),P(s.text)+tech(s.tech),s.cur)).join('');
   h+=`<h2>فترات حياتك (الفردارية)</h2>`+r.pl.periods.map(s=>det(esc(s.title),P(s.text)+s.subsPlain.map(l=>P((l.cur?'الآن: ':'')+l.t)).join('')+tech(s.tech),s.cur)).join('');
   h+=`<h2>سنة بسنة</h2>`+r.pl.cycles.map(c=>det(esc(c.title),c.rows.map(x=>P((x.cur?'الآن: ':'')+x.t)).join(''),c.cur)).join('');
