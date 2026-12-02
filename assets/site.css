@@ -61,3 +61,6 @@ h2::before{content:'✦ ';color:var(--acc2);font-size:.85em}
 .card .soon{position:absolute;inset-inline-end:12px;top:12px;margin:0}
 .bbar{display:none}
 @media(max-width:640px){body{padding-bottom:60px}.bbar{display:flex;position:fixed;bottom:0;inset-inline:0;background:#2a2018;z-index:40;justify-content:space-around;padding:4px 2px;border-top:1px solid #4a3a2c}.bbar a{display:flex;flex-direction:column;align-items:center;color:#e6d6c0;text-decoration:none;font-size:.68rem;padding:4px 6px;min-width:56px}.bbar a svg{width:20px;height:20px;margin-bottom:1px}}
+@media(max-width:640px){
+label,.fld label,.lbl,details.tech summary,summary,footer,#tabs .btn,.btn,.bar,table,code,.soon,.secmini small,.secsub,.geocard .glat,.chips a,.ddp a,.bbar a,header.top nav a,.ddb{font-size:15px!important}
+}
