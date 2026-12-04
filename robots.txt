@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sabr-alaghwar.github.io/sitemap.xml
+Sitemap: https://aba-alsadq-alahmdy.github.io/sitemap.xml
