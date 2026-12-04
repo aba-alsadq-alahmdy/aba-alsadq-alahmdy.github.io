@@ -12,7 +12,7 @@ const SECS=[
  ['الطاقة والترددات','/chakras.html','✦','المراكز السبعة والبرانا والصوت والاهتزاز',[['الاستشعار والبندول','/dowsing.html']]],
  ['علم الرمل','/geomancy.html','⧉','الأشكال الستة عشر ومعانيها',[['علم الحروف وحساب الجمل','/huruf.html']]]
 ];
-let h='<header class="top"><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">صَبر الأغوار</a><button id="mb" class="mb" aria-expanded="false">☰ القائمة</button><nav id="nv">';
+let h='<header class="top"><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">أبا الصادق الأحمدي</a><button id="mb" class="mb" aria-expanded="false">☰ القائمة</button><nav id="nv">';
 h+=`<a href="/">${IC.home}الرئيسية</a>`;
 h+=`<div class="dd"><button class="ddb">${IC.start}ابدأ هنا ▾</button><div class="ddp"><a href="/start.html">ابدأ هنا: مسار القارئ والمتخصص</a><a href="/sources.html">فهرس المصادر الموحد</a><a href="/corrections.html">سجل التصحيحات</a><a href="/data.html">البيانات</a></div></div>`;
 h+=`<div class="dd"><button class="ddb">${IC.grid}الأقسام ▾</button><div class="ddp secmenu">`+SECS.map(([t,u,s,d,extra])=>`<a class="secmini" href="${u}"><span class="ic">${s}</span><b>${t}</b><small>${d}</small></a>`+extra.map(([e,eu])=>`<a class="secsub" href="${eu}">${e}</a>`).join('')).join('')+'</div></div>';

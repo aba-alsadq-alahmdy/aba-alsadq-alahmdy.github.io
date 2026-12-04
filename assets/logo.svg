@@ -9,5 +9,5 @@
 <circle cx="55" cy="32" r="1.6" fill="#d4a64a"/>
 <circle cx="9" cy="32" r="1.6" fill="#d4a64a"/>
 <circle cx="32" cy="55" r="1.6" fill="#d4a64a"/>
-<text x="32" y="40" font-family="Amiri,'Noto Naskh Arabic',serif" font-size="24" fill="#d4a64a" text-anchor="middle">ص</text>
+<text x="32" y="40" font-family="Amiri,'Noto Naskh Arabic',serif" font-size="24" fill="#d4a64a" text-anchor="middle">أ</text>
 </svg>
