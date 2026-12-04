@@ -39,8 +39,8 @@ dict(g='alchemy',id='simawi',kind='full',title='كتاب المكتسب في ز�
  read=A+'SimawiMuktasabHolmyard1923',dl=D+'SimawiMuktasabHolmyard1923/mdp-39015030740024-1664909787.pdf',src='archive.org (نسخة HathiTrust)',cites=['alchemy.html']),
 dict(g='alchemy',id='razi',kind='link',title='كتاب الأسرار وسر الأسرار (الرازي)، نشرة دانش‌پژوه',author='أبو بكر الرازي، تحقيق محمد تقي دانش‌پژوه',year='طهران، 1343هـ.ش / 1964م',
  blurb='طبعة محققة حديثة. قرأنا منها افتتاحية النص العربي فقط.',lic='رابط فقط: الطبعة حديثة (1964) وقد تكون محمية، فلا نعرض معاينات أو تحميلًا.',read='https://aco.dlib.nyu.edu/book/columbia_aco001618',src='ACO، نسخة مكتبات جامعة كولومبيا',cites=['alchemy.html']),
-dict(g='alchemy',id='kraus',kind='link',title='جابر بن حيان: مساهمة في تاريخ الأفكار العلمية في الإسلام (كراوس)، الجزء الأول',author='Paul Kraus',year='1942م',
- blurb='دراسة حديثة لمجموعة الكتب الجابرية. نستند إليها في قولنا إن النسبة إلى جابر موضع بحث.',lic='رابط فقط: مؤلفها توفي سنة 1944 وكتابه غالبًا ما يزال محميًا.',read=A+'kraus-paul-jabir-ibn-hayyan-1',src='archive.org',cites=['alchemy.html','alchemy-fihrist.html']),
+dict(g='alchemy',id='kraus',kind='link',title='جابر بن حيان: مساهمة في تاريخ الأفكار العلمية في الإسلام (كراوس)، الجزء الأول',author='Paul Kraus',year='القاهرة، 1943م',
+ blurb='دراسة حديثة لمجموعة الكتب الجابرية. نستند إليها في قولنا إن النسبة إلى جابر موضع بحث.',lic='رابط فقط: مؤلفها توفي سنة 1944 وكتابه غالبًا ما يزال محميًا. السنة من صفحة العنوان في النسخة المصورة (فهرسة archive.org تكتب 1942).',read=A+'kraus-paul-jabir-ibn-hayyan-1',src='archive.org',cites=['alchemy.html','alchemy-fihrist.html']),
 dict(g='alchemy',id='kraus2',kind='link',title='مختار رسائل جابر بن حيان (نشرة كراوس)',author='Paul Kraus',year='1354هـ / 1935م',
  blurb='مختارات من رسائل جابر بتحقيق كراوس.',lic='رابط فقط: نشرة محققة حديثة قد تكون محمية.',read=A+'AAlexandrina-157115',src='archive.org (مكتبة الإسكندرية)',cites=['alchemy.html']),
 dict(g='energy',id='hind',kind='link',title='تحقيق ما للهند من مقولة مقبولة في العقل أو مرذولة (البيروني)',author='أبو الريحان البيروني، نشرة Eduard Sachau',year='لندن، 1887م',
@@ -56,7 +56,7 @@ dict(g='frequencies',id='canon',kind='link',title='القانون في الطب 
 dict(g='dowsing',id='chevreul',kind='full',title='De la baguette divinatoire, du pendule dit explorateur et des tables tournantes (شوفرول)',author='Michel-Eugène Chevreul',year='باريس، 1854م',
  blurb='أول دراسة تجريبية للبندول والعصا. فيه تجربة البندول الشهيرة وتفسيرها بحركة اليد غير الواعية.',lic='طبعة 1854: '+PD+'.',
  read=A+'delabaguettedivi00chev',dl=D+'delabaguettedivi00chev/delabaguettedivi00chev.pdf',src='archive.org',cites=['dowsing.html','pendulum.html','sources-frequencies-dowsing.html']),
-dict(g='dowsing',id='vallemont',kind='full',title='La physique occulte, ou Traité de la baguette divinatoire (فاليمون)',author='Pierre Le Lorrain de Vallemont',year='باريس، 1693م',
+dict(g='dowsing',id='vallemont',kind='full',title='La physique occulte, ou Traité de la baguette divinatoire (فالمون)',author='Pierre Le Lorrain de Vallemont',year='باريس، 1693م',
  blurb='كتاب مطبوع سنة 1693 عن العصا الاستكشافية وطلب الماء والمعادن. قرأنا منه ج1 الفصل الأول، ص16 إلى 18.',lic='طبعة 1693: '+PD+'.',
  read=A+'laphysiqueoccult00vall',dl=D+'laphysiqueoccult00vall/laphysiqueoccult00vall.pdf',src='archive.org',cites=['dowsing.html','sources-frequencies-dowsing.html']),
 dict(g='dowsing',id='carpenter',kind='full',title='On the Influence of Suggestion in Modifying and Directing Muscular Movement (كاربنتر)',author='William B. Carpenter',year='1852م',
@@ -86,7 +86,7 @@ out=[]
 out.append('''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="مكتبة الكتب التي استعملناها في الموقع: لكل كتاب معاينة وروابط للقراءة والتحميل من مصدره الأصلي، موزعة على أقسام الموقع."><link rel="canonical" href="https://aba-alsadq-alahmdy.github.io/library.html"><title>المكتبة: الكتب التي استعملناها · أبا الصادق الأحمدي</title><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/site.css?v=9"><link rel="stylesheet" href="/assets/library.css?v=1"></head><body><div id="nav"></div><script src="/assets/nav.js?v=9"></script><main>
 <h1>المكتبة</h1>
 <p>هذه الكتب التي رجعنا إليها فعلًا في صفحات الموقع، موزعة على الأقسام. لا نحتفظ بنسخ منها على الموقع: كل رابط للقراءة أو للتحميل يذهب إلى المصدر الذي أخذنا منه الكتاب (archive.org أو مكتبة جامعة نيويورك أو الجهة الناشرة).</p>
-<div class="note">ما عرضنا له معاينة وزر تحميل فهو في الملك العام أو برخصة مفتوحة. ما كان حديثًا أو حقوقه غير محسومة وضعنا له رابطًا فقط، بلا صور ولا تحميل.</div>
+<div class="note">كل كتاب عرضنا له معاينة وزر تحميل فهو في الملك العام أو برخصة مفتوحة. ما كان حديثًا أو حقوقه غير محسومة وضعنا له رابطًا فقط، بلا صور ولا تحميل.</div>
 <nav class="libnav" aria-label="أقسام المكتبة">'''+''.join('<a href="#%s">%s</a>'%(g,e(t)) for g,t,_ in GROUPS)+'</nav>\n')
 for g,t,page in GROUPS:
     out.append('<h2 id="%s">%s</h2>\n'%(g,e(t)))
@@ -100,7 +100,7 @@ for g,t,page in GROUPS:
         btns='<a class="btn" href="%s" rel="noopener">%s</a>'%(b['read'],'اقرأ عند المصدر' if b['kind']!='link' else 'افتح عند المصدر')
         if b['kind']=='full': btns+='<a class="btn sec" href="%s" rel="noopener">تحميل PDF من المصدر</a>'%b['dl']
         out.append('<div class="row">%s</div>'%btns)
-        out.append('<p class="src">المصدر: %s. يُذكر في: %s</p></article>\n'%(e(b['src']),'، '.join('<a href="/%s">%s</a>'%(c,e(title_of(c))) for c in b['cites'])))
+        out.append('<p class="src">المصدر: %s. يُذكر في: %s</p></article>\n'%(e(b['src']),'؛ '.join('<a href="/%s">%s</a>'%(c,e(title_of(c))) for c in b['cites'])))
 out.append('<p class="src">أضفنا الكتب بحسب ما استعملناه فعلًا. إن لاحظت كتابًا نقلنا عنه ولم نذكره، أخبرنا ونصحح.</p>\n</main><footer>أبا الصادق الأحمدي</footer></body></html>\n')
 open('library.html','w',encoding='utf-8').write(''.join(out))
 print('books',len(B))
