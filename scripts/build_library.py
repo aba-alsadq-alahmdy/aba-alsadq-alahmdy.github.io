@@ -18,7 +18,7 @@ GROUPS=[
 B=[
 dict(g='astrology',id='abumashar-book',kind='link',title='«أبو معشر الفلكي الكبير» (الكتاب المنسوب إلى أبي معشر)',author='منسوب إلى أبي معشر البلخي',year='مصر، نحو 1910م (تقدير فهرسة ACO)',
  blurb='طبعة شعبية مصرية. عليها بنينا حاسبات الموقع ودورته: قواعد الحساب كما هي مطبوعة، دون حكم منا على صحتها.',
- lic='رابط فقط. يعرضه مشروع المجموعات العربية على الإنترنت (ACO)، ونحن نضع رابطًا إلى المصدر ولا نحتفظ بنسخة.',read='https://aco.dlib.nyu.edu/book/princeton_aco000600/1',src='المجموعات العربية على الإنترنت (ACO)، نسخة مكتبة جامعة برينستون',
+ lic='رابط فقط هنا. يعرضه مشروع المجموعات العربية على الإنترنت (ACO). وللموقع قارئ خاص بصفحاته المصورة في صفحة الكتاب المنسوب إلى أبي معشر، بالإسناد والتحفظ المذكورين هناك.',read='https://aco.dlib.nyu.edu/book/princeton_aco000600/1',src='المجموعات العربية على الإنترنت (ACO)، نسخة مكتبة جامعة برينستون',
  cites=['abumashar.html','abumashar-course.html','abumashar-calc.html','huruf.html']),
 dict(g='astrology',id='albu',kind='read',title='المدخل الكبير إلى علم أحكام النجوم (أبو معشر)، النص العربي',author='أبو معشر البلخي (ت. 272هـ / 886م)',year='نص رقمي حديث',
  blurb='النص العربي الرقمي للمدخل الكبير في مدونة العربية اللاتينية بجامعة فورتسبورغ. قرأنا منه مقدمة الجزء الأول.',
@@ -85,7 +85,7 @@ e=html.escape
 out=[]
 out.append('''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="مكتبة الكتب التي استعملناها في الموقع: لكل كتاب معاينة وروابط للقراءة والتحميل من مصدره الأصلي، موزعة على أقسام الموقع."><link rel="canonical" href="https://aba-alsadq-alahmdy.github.io/library.html"><title>المكتبة: الكتب التي استعملناها · أبا الصادق الأحمدي</title><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/site.css?v=9"><link rel="stylesheet" href="/assets/library.css?v=1"></head><body><div id="nav"></div><script src="/assets/nav.js?v=9"></script><main>
 <h1>المكتبة</h1>
-<p>هذه الكتب التي رجعنا إليها فعلًا في صفحات الموقع، موزعة على الأقسام. لا نحتفظ بنسخ منها على الموقع: كل رابط للقراءة أو للتحميل يذهب إلى المصدر الذي أخذنا منه الكتاب (archive.org أو مكتبة جامعة نيويورك أو الجهة الناشرة).</p>
+<p>هذه الكتب التي رجعنا إليها فعلًا في صفحات الموقع، موزعة على الأقسام. لا نحتفظ في هذه الصفحة بنسخ منها (والاستثناء الوحيد قارئ صفحات الكتاب المنسوب إلى أبي معشر في <a href="/abumashar.html">صفحته الخاصة</a>): كل رابط للقراءة أو للتحميل يذهب إلى المصدر الذي أخذنا منه الكتاب (archive.org أو مكتبة جامعة نيويورك أو الجهة الناشرة).</p>
 <div class="note">كل كتاب عرضنا له معاينة وزر تحميل فهو في الملك العام أو برخصة مفتوحة. ما كان حديثًا أو حقوقه غير محسومة وضعنا له رابطًا فقط، بلا صور ولا تحميل.</div>
 <nav class="libnav" aria-label="أقسام المكتبة">'''+''.join('<a href="#%s">%s</a>'%(g,e(t)) for g,t,_ in GROUPS)+'</nav>\n')
 for g,t,page in GROUPS:
