@@ -7,10 +7,10 @@ const IC={
  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg>'
 };
 const SECS=[
- ['الفلك الأسترولوجي','/astrology.html','☉','الأبراج والكواكب وخريطة الميلاد والدروس',[['الكتاب المنسوب إلى أبي معشر','/abumashar.html']]],
- ['الخيمياء والصنعة','/alchemy.html','🜏','المراحل والمصطلحات وخط انتقال الصنعة',[]],
- ['الطاقة والترددات','/chakras.html','✦','المراكز السبعة والبرانا والصوت والاهتزاز',[['الاستشعار والبندول','/dowsing.html']]],
- ['علم الرمل','/geomancy.html','⧉','الأشكال الستة عشر ومعانيها',[['علم الحروف وحساب الجمل','/huruf.html']]]
+ ['الفلك الأسترولوجي','/astrology.html','☉','حاسبة الخريطة والدروس وكتاب أبي معشر',[['الكتاب المنسوب إلى أبي معشر','/abumashar.html']]],
+ ['الخيمياء والصنعة','/alchemy.html','🜏','جابر بن حيّان وكتبه ومراحل الصنعة',[]],
+ ['الطاقة والترددات','/energy.html','✦','المراكز السبعة والصوت والموسيقى والاستشعار',[['علم الشاكرات','/chakras.html'],['الاستشعار والبندول','/dowsing.html']]],
+ ['علم الرمل','/geomancy.html','⧉','الأشكال الستة عشر وعلم الحروف',[['علم الحروف وحساب الجمل','/huruf.html']]]
 ];
 let h='<header class="top"><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">أبا الصادق الأحمدي</a><button id="mb" class="mb" aria-expanded="false">☰ القائمة</button><nav id="nv">';
 h+=`<a href="/">${IC.home}الرئيسية</a>`;
@@ -23,7 +23,7 @@ document.getElementById('nav').outerHTML=h;
 const nv=document.getElementById('nv');
 document.getElementById('mb').onclick=e=>{nv.classList.toggle('open');e.target.setAttribute('aria-expanded',nv.classList.contains('open'))};
 document.querySelectorAll('.ddb').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
-const BB=[['الرئيسية','/',IC.home],['خريطتي','/tool.html','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>'],['تعلّم','/learn.html',IC.book],['الأقسام','/#secs',IC.grid],['المصادر','/about.html',IC.info]];
+const BB=[['الرئيسية','/',IC.home],['الأقسام','/#secs',IC.grid],['ابدأ هنا','/start.html',IC.start],['المصادر','/about.html',IC.info]];
 const bb=document.createElement('nav');bb.className='bbar';bb.setAttribute('aria-label','شريط سفلي');bb.innerHTML=BB.map(([t,u,i])=>`<a href="${u}">${i}<span>${t}</span></a>`).join('');document.body.appendChild(bb);
 if(location.hash==='#menu'){nv.classList.add('open');document.querySelectorAll('.dd').forEach(d=>d.classList.add('open'))}
 })();

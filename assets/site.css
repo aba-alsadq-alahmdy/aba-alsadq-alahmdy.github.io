@@ -64,3 +64,5 @@ h2::before{content:'✦ ';color:var(--acc2);font-size:.85em}
 @media(max-width:640px){
 label,.fld label,.lbl,details.tech summary,summary,footer,#tabs .btn,.btn,.bar,table,code,.soon,.secmini small,.secsub,.geocard .glat,.chips a,.ddp a,.bbar a,header.top nav a,.ddb{font-size:15px!important}
 }
+
+main a,main p,main li,.card,.note{overflow-wrap:anywhere}
