@@ -1,6 +1,6 @@
 {
  "version": "1.0.0",
- "source_note": "Years and order taken from a modern presentation of the tradition (Alcabitius, Bonatti, Schoener); original texts not read directly.",
+ "source_note": "Years checked against Abu Ma'shar, Great Introduction VII.8.2 (Arabic critical text, Yamamoto and Burnett 2019); they match. The diurnal and nocturnal order and the subperiod order come from a modern presentation (Alcabitius, Bonatti, Schoener) and were not read in an Arabic text.",
  "diurnal": [
   [
    "Sun",
