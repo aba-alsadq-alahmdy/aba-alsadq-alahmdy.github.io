@@ -18,7 +18,8 @@ function derive(m){
  var w=[add(n[0],n[1]),add(n[2],n[3])];
  h=h.concat(w);
  h.push(add(w[0],w[1]));
- return h; // 15 figures: houses 1..15
+ h.push(add(h[14],h[0]));
+ return h; // 16 figures: 15 houses plus the 16th (15th + 1st, Ibn Khaldun p.127)
 }
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
 function fig(f){var d=el('div','fg');f.forEach(function(n){d.appendChild(el('span','',n===1?'●':'●●'));});return d;}
@@ -26,7 +27,7 @@ var M=[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]];
 function out(){
  var o=document.getElementById('gcOut');o.textContent='';
  var h=derive(M);
- var names=['الأم ١','الأم ٢','الأم ٣','الأم ٤','البنت ١','البنت ٢','البنت ٣','البنت ٤','الحفيدة ١','الحفيدة ٢','الحفيدة ٣','الحفيدة ٤','الشاهد الأول','الشاهد الثاني','القاضي'];
+ var names=['الأم ١','الأم ٢','الأم ٣','الأم ٤','البنت ١','البنت ٢','البنت ٣','البنت ٤','الحفيدة ١','الحفيدة ٢','الحفيدة ٣','الحفيدة ٤','الشاهد الأول','الشاهد الثاني','القاضي','الشكل ١٦ (من ١٥ و١)'];
  var g=el('div','gcOutG');
  h.forEach(function(f,i){
   var r=F[key(f)];var c=el('div','gcF');

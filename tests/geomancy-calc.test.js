@@ -14,11 +14,13 @@ if(G.add([1,1,1,1],[2,2,2,2]).join('')!=='1111'){console.error('FAIL add odd');f
 if(G.add([1,1,1,1],[1,1,1,1]).join('')!=='2222'){console.error('FAIL add even');fail=1;}
 // all-Via mothers -> every derived figure is Populus except none; judge Populus
 const m=[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]];const h=G.derive(m);
-if(h.length!==15){console.error('FAIL 15 figures');fail=1;}
+if(h.length!==16){console.error('FAIL 16 figures');fail=1;}
 // daughter 1 = top rows of mothers: mothers with distinct top rows
 const m2=[[1,2,2,2],[2,2,2,2],[2,2,2,2],[1,2,2,2]];const h2=G.derive(m2);
 if(h2[4].join('')!=='1221'){console.error('FAIL daughter1',h2[4].join(''));fail=1;}
 // niece1 = M1+M2 : [1,2,2,2]+[2,2,2,2] -> [1,2,2,2]
 if(h2[8].join('')!=='1222'){console.error('FAIL niece1',h2[8].join(''));fail=1;}
+// 16th = 15th + 1st
+if(G.add(h2[14],h2[0]).join('')!==h2[15].join('')){console.error('FAIL 16th');fail=1;}
 if(!fail)console.log('PASS: geomancy calculator names and derivation.');
 process.exit(fail);
