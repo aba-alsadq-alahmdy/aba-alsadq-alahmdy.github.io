@@ -1,0 +1,106 @@
+# -*- coding: utf-8 -*-
+# Builds library.html from the book list below. Run from the repo root.
+import re, html, os
+A='https://archive.org/details/'
+D='https://archive.org/download/'
+NYU='https://mc.dlib.nyu.edu/files/books/'
+PD='في الملك العام'
+GROUPS=[
+('astrology','الفلك الأسترولوجي','astrology.html'),
+('alchemy','الخيمياء والصنعة','alchemy.html'),
+('energy','الطاقة','energy.html'),
+('frequencies','الترددات والموسيقى','frequencies.html'),
+('dowsing','الاستشعار والبندول','dowsing.html'),
+('geomancy','علم الرمل','geomancy.html'),
+('huruf','علم الحروف وحساب الجمل','huruf.html'),
+]
+# kind: full = previews + read + download; read = text card with read link; link = link only (rights or modern)
+B=[
+dict(g='astrology',id='abumashar-book',kind='full',title='«أبو معشر الفلكي الكبير» (الكتاب المنسوب إلى أبي معشر)',author='منسوب إلى أبي معشر البلخي',year='مصر، نحو 1910م',
+ blurb='طبعة شعبية مصرية. عليها بنينا حاسبات الموقع ودورته: قواعد الحساب كما هي مطبوعة، دون حكم منا على صحتها.',
+ lic='بطاقة الفهرسة (جامعة نيويورك) تعدّه '+PD+'.',read='https://aco.dlib.nyu.edu/book/princeton_aco000600/1',dl=NYU+'princeton_aco000600/princeton_aco000600_lo.pdf',src='المجموعات العربية على الإنترنت (ACO)، نسخة مكتبة جامعة برينستون',
+ cites=['abumashar.html','abumashar-course.html','abumashar-calc.html','huruf.html']),
+dict(g='astrology',id='albu',kind='read',title='المدخل الكبير إلى علم أحكام النجوم (أبو معشر)، النص العربي',author='أبو معشر البلخي (ت. 272هـ / 886م)',year='نص رقمي حديث',
+ blurb='النص العربي الرقمي للمدخل الكبير في مدونة العربية اللاتينية بجامعة فورتسبورغ. قرأنا منه مقدمة الجزء الأول.',
+ lic='الرخصة: CC BY-SA. النص من «Arabic-Latin Corpus»، جامعة فورتسبورغ. نذكر المصدر كما تشترط الرخصة.',read='https://www.arabic-latin-corpus.philosophie.uni-wuerzburg.de/text/Albu_Intro_ar.index.xhtml',src='Arabic-Latin Corpus، جامعة فورتسبورغ',
+ cites=['abumashar.html','astrology.html','lesson-7.html']),
+dict(g='astrology',id='alcab',kind='read',title='المدخل إلى صناعة أحكام النجوم (القبيصي)، النص العربي',author='القبيصي (ت. 356هـ / 967م)',year='نص رقمي حديث',
+ blurb='النص العربي الرقمي في مدونة فورتسبورغ. عليه اعتمدت دروس الفلك (البيوت والكواكب والأوضاع).',
+ lic='الرخصة: CC BY-SA. النص من «Arabic-Latin Corpus»، جامعة فورتسبورغ.',read='https://www.arabic-latin-corpus.philosophie.uni-wuerzburg.de/text/Alcab_Intro_ar.index.xhtml',src='Arabic-Latin Corpus، جامعة فورتسبورغ',
+ cites=['lesson-1.html','lesson-5.html','lesson-6.html','lesson-7.html']),
+dict(g='astrology',id='tafhim',kind='link',title='كتاب التفهيم لأوائل صناعة التنجيم (البيروني)، نشرة رايت ١٩٣٤',author='أبو الريحان البيروني (ت. بعد 440هـ)، ترجمة R. Ramsay Wright',year='لندن 1934',
+ blurb='ترجمة إنجليزية مصوّرة عن مخطوطة المتحف البريطاني Or. 8349. نذكرها رابطًا فقط لأنها طبعة حديثة نسبيًا.',
+ lic='رابط فقط: لا معاينات ولا تحميل لأن حقوق هذه النشرة غير محسومة لدينا.',read=A+'20200926_20200926_1938',src='archive.org',cites=['astrology.html']),
+dict(g='alchemy',id='fihrist',kind='full',title='كتاب الفهرست (ابن النديم)',author='ابن النديم (ت. نحو 380هـ)، نشرة غوستاف فلوغل',year='لايبزغ، 1871م',
+ blurb='النص العربي لنشرة فلوغل. اقتبسنا منه ج١ ص٣٥١، قول الرازي في علم الصنعة (افتتاح المقالة العاشرة).',lic='نشرة 1871: '+PD+'.',
+ read=A+'kitabalfihrist00ibna',dl=D+'kitabalfihrist00ibna/kitabalfihrist00ibna.pdf',src='archive.org',cites=['alchemy.html']),
+dict(g='alchemy',id='simawi',kind='full',title='كتاب المكتسب في زراعة الذهب (السيماوي)، تحقيق هولميارد',author='أبو القاسم العراقي السيماوي، نشرة E. J. Holmyard',year='باريس، 1923م',
+ blurb='«العلم المكتسب في زراعة الذهب»: كتاب في الصنعة من كتب ما بعد جابر، بنصه العربي مع ترجمة ومقدمة إنجليزية. ذكرناه في صفحة الخيمياء.',lic='علامة «الملك العام» (Public Domain Mark) على archive.org.',
+ read=A+'SimawiMuktasabHolmyard1923',dl=D+'SimawiMuktasabHolmyard1923/mdp-39015030740024-1664909787.pdf',src='archive.org (نسخة HathiTrust)',cites=['alchemy.html']),
+dict(g='alchemy',id='razi',kind='link',title='كتاب الأسرار وسر الأسرار (الرازي)، نشرة دانش‌پژوه',author='أبو بكر الرازي، تحقيق محمد تقي دانش‌پژوه',year='طهران، 1343هـ.ش / 1964م',
+ blurb='طبعة محققة حديثة. قرأنا منها افتتاحية النص العربي فقط.',lic='رابط فقط: الطبعة حديثة (1964) وقد تكون محمية، فلا نعرض معاينات أو تحميلًا.',read='https://aco.dlib.nyu.edu/book/columbia_aco001618',src='ACO، نسخة مكتبات جامعة كولومبيا',cites=['alchemy.html']),
+dict(g='alchemy',id='kraus',kind='link',title='جابر بن حيان: مساهمة في تاريخ الأفكار العلمية في الإسلام (كراوس)، الجزء الأول',author='Paul Kraus',year='1942م',
+ blurb='دراسة حديثة لمجموعة الكتب الجابرية. نستند إليها في قولنا إن النسبة إلى جابر موضع بحث.',lic='رابط فقط: مؤلفها توفي سنة 1944 وكتابه غالبًا ما يزال محميًا.',read=A+'kraus-paul-jabir-ibn-hayyan-1',src='archive.org',cites=['alchemy.html','alchemy-fihrist.html']),
+dict(g='alchemy',id='kraus2',kind='link',title='مختار رسائل جابر بن حيان (نشرة كراوس)',author='Paul Kraus',year='1354هـ / 1935م',
+ blurb='مختارات من رسائل جابر بتحقيق كراوس.',lic='رابط فقط: نشرة محققة حديثة قد تكون محمية.',read=A+'AAlexandrina-157115',src='archive.org (مكتبة الإسكندرية)',cites=['alchemy.html']),
+dict(g='energy',id='hind',kind='link',title='تحقيق ما للهند من مقولة مقبولة في العقل أو مرذولة (البيروني)',author='أبو الريحان البيروني، نشرة Eduard Sachau',year='لندن، 1887م',
+ blurb='ذكرناه في صفحة الطاقة لأن البيروني ترجم فيه يوغاسوترا باتنجلي بحسب «إيرانيكا». لم نقرأ نص الترجمة ولم نبنِ عليه شيئًا.',lic='رابط فقط: نسخة archive.org مرخصة CC BY-NC-ND، فلا ننسخ منها شيئًا.',read=A+'TahkikMaLilHindMenMaqola',src='archive.org',cites=['energy.html']),
+dict(g='frequencies',id='ikhwan',kind='full',title='رسائل إخوان الصفا وخلّان الوفا، القسم الأول',author='إخوان الصفا',year='بومباي، 1887م',
+ blurb='منه رسالة الموسيقى: استعمال الموسيقى في المارستانات وقت الأسحار، ونسبة الأوتار إلى الأخلاط (ص٨٧ وص١٠٥).',lic='طبعة 1887: '+PD+'.',
+ read=A+'in.ernet.dli.2015.323847',dl=D+'in.ernet.dli.2015.323847/2015.323847.Rasayel-Ikhwan.pdf',src='archive.org (المكتبة الرقمية للهند)',cites=['frequencies.html','music-healing.html','sources-frequencies-dowsing.html']),
+dict(g='frequencies',id='helmholtz',kind='full',title='On the Sensations of Tone (هلمهولتز)، ترجمة إليس',author='Hermann von Helmholtz، ترجمة Alexander J. Ellis',year='1895م',
+ blurb='الأساس الفيزيولوجي لنظرية الموسيقى. ما رجعنا إليه: الفصل الأول.',lic='طبعة 1895: '+PD+'.',
+ read=A+'onsensationsofto00helmrich',dl=D+'onsensationsofto00helmrich/onsensationsofto00helmrich.pdf',src='archive.org',cites=['frequencies.html','sources-frequencies-dowsing.html']),
+dict(g='frequencies',id='canon',kind='link',title='القانون في الطب (ابن سينا)، النص العربي',author='ابن سينا (ت. 428هـ / 1037م)',year='نص رقمي حديث',
+ blurb='نص رقمي مرقّم الصفحات عن طبعة نيودلهي (1981 إلى 1989) في مدونة فورتسبورغ. رجعنا إليه في ج1 ص333 لصفحة الشفاء بالموسيقى.',lic='الرخصة: CC BY-SA (جامعة فورتسبورغ). ملف XML كامل فنذكره رابطًا فقط.',read='https://www.arabic-latin-corpus.philosophie.uni-wuerzburg.de/text/Avic_Canon_ar.xml',src='Arabic-Latin Corpus، جامعة فورتسبورغ',cites=['music-healing.html']),
+dict(g='dowsing',id='chevreul',kind='full',title='De la baguette divinatoire, du pendule dit explorateur et des tables tournantes (شوفرول)',author='Michel-Eugène Chevreul',year='باريس، 1854م',
+ blurb='أول دراسة تجريبية للبندول والعصا. فيه تجربة البندول الشهيرة وتفسيرها بحركة اليد غير الواعية.',lic='طبعة 1854: '+PD+'.',
+ read=A+'delabaguettedivi00chev',dl=D+'delabaguettedivi00chev/delabaguettedivi00chev.pdf',src='archive.org',cites=['dowsing.html','pendulum.html','sources-frequencies-dowsing.html']),
+dict(g='dowsing',id='vallemont',kind='full',title='La physique occulte, ou Traité de la baguette divinatoire (فاليمون)',author='Pierre Le Lorrain de Vallemont',year='باريس، 1693م',
+ blurb='كتاب مطبوع سنة 1693 عن العصا الاستكشافية وطلب الماء والمعادن. قرأنا منه ج1 الفصل الأول، ص16 إلى 18.',lic='طبعة 1693: '+PD+'.',
+ read=A+'laphysiqueoccult00vall',dl=D+'laphysiqueoccult00vall/laphysiqueoccult00vall.pdf',src='archive.org',cites=['dowsing.html','sources-frequencies-dowsing.html']),
+dict(g='dowsing',id='carpenter',kind='full',title='On the Influence of Suggestion in Modifying and Directing Muscular Movement (كاربنتر)',author='William B. Carpenter',year='1852م',
+ blurb='بحث صغير عن تأثير الإيحاء في الحركة العضلية بلا إرادة. ذكرناه في صفحة الاستشعار عند تفسير حركة البندول.',lic='علامة «الملك العام» على archive.org.',
+ read=A+'b22377074',dl=D+'b22377074/b22377074.pdf',src='archive.org (المجمع الملكي للجراحين)',cites=['dowsing.html','sources-frequencies-dowsing.html']),
+dict(g='geomancy',id='agrippa',kind='link',title='الكتاب الرابع من الفلسفة الخفية: في علم الرمل (أغريبا المنسوب)',author='منسوب إلى Henry Cornelius Agrippa',year='الترجمة الإنجليزية 1655م',
+ blurb='نص قديم يعطي الأشكال الستة عشر وأسماءها اللاتينية ونسبتها إلى الكواكب. منه رسوم الأشكال في أداة الرمل.',lic='رابط إلى النص على ويكي مصدر فقط.',read='https://en.wikisource.org/wiki/Fourth_Book_of_Occult_Philosophy/Of_Geomancy',src='Wikisource',cites=['geomancy.html']),
+dict(g='geomancy',id='muqaddima',kind='link',title='المقدمة (ابن خلدون)، نشر سيد حسين',author='ابن خلدون (ت. 808هـ)',year='لا تاريخ للطبعة في بيانات الأرشيف',
+ blurb='في فصل أحكام النجوم يذكر خط الرمل وقول «كان نبي يخط». قاعدة جمع الأشكال من ص١٢٧ من هذه النسخة المصورة (قرأنا الصفحة نفسها).',lic='رابط فقط: لا نعرف تاريخ هذه الطبعة ولا وضع حقوقها.',
+ read=A+'in.ernet.dli.2015.488892',src='archive.org (المكتبة الرقمية للهند)',cites=['geomancy.html']),
+dict(g='huruf',id='shams',kind='full',title='شمس المعارف الكبرى ولطائف العوارف (البوني)',author='أحمد بن علي البوني (ت. 622هـ)، نشرة عبد القادر أدهمي',year='مصر، المطبعة الحسينية، 1347هـ / نحو 1928م',
+ blurb='كتاب الحروف والأسماء. نذكر منه ص١٠: ترتيب أبجد للحروف العشرة الأولى وأن الحروف ثمانية وعشرون؛ ولم نجد فيما قرأناه جدول القيم الكامل.',lic='بطاقة الفهرسة (جامعة نيويورك) تعدّ المجموعة '+PD+'.',
+ read='https://sites.dlib.nyu.edu/viewer/books/aub_aco001434/display?lang=ar',dl=NYU+'aub_aco001434/aub_aco001434_lo.pdf',src='المجموعات العربية على الإنترنت (ACO)، نسخة الجامعة الأمريكية في بيروت',cites=['huruf.html']),
+]
+import subprocess,glob
+H={}
+for f in glob.glob('library/img/*.webp'):
+    n=os.path.basename(f)[:-5]; i=int(n[-1]); H[(n[:-2],i)]=int(subprocess.check_output(['identify','-format','%h',f]))
+def h1(f):
+    m=re.search(r'<h1>([^<]*)',open(f,encoding='utf-8').read()); return m.group(1).strip() if m else f
+H1={}
+def title_of(f):
+    if f not in H1: H1[f]=h1(f)
+    return H1[f]
+e=html.escape
+out=[]
+out.append('''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="مكتبة الكتب التي استعملناها في الموقع: لكل كتاب معاينة وروابط للقراءة والتحميل من مصدره الأصلي، موزعة على أقسام الموقع."><link rel="canonical" href="https://aba-alsadq-alahmdy.github.io/library.html"><title>المكتبة: الكتب التي استعملناها · أبا الصادق الأحمدي</title><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/site.css?v=9"><link rel="stylesheet" href="/assets/library.css?v=1"></head><body><div id="nav"></div><script src="/assets/nav.js?v=9"></script><main>
+<h1>المكتبة</h1>
+<p>هذه الكتب التي رجعنا إليها فعلًا في صفحات الموقع، موزعة على الأقسام. لا نحتفظ بنسخ منها على الموقع: كل رابط للقراءة أو للتحميل يذهب إلى المصدر الذي أخذنا منه الكتاب (archive.org أو مكتبة جامعة نيويورك أو الجهة الناشرة).</p>
+<div class="note">ما عرضنا له معاينة وزر تحميل فهو في الملك العام أو برخصة مفتوحة. ما كان حديثًا أو حقوقه غير محسومة وضعنا له رابطًا فقط، بلا صور ولا تحميل.</div>
+<nav class="libnav" aria-label="أقسام المكتبة">'''+''.join('<a href="#%s">%s</a>'%(g,e(t)) for g,t,_ in GROUPS)+'</nav>\n')
+for g,t,page in GROUPS:
+    out.append('<h2 id="%s">%s</h2>\n'%(g,e(t)))
+    for b in [x for x in B if x['g']==g]:
+        out.append('<article class="card book" id="b-%s"><h3>%s</h3>'%(b['id'],e(b['title'])))
+        out.append('<p class="meta">%s · %s</p>'%(e(b['author']),e(b['year'])))
+        if b['kind']=='full':
+            out.append('<div class="pv">'+''.join('<img src="/library/img/%s-%d.webp" width="320" height="%d" loading="lazy" alt="%s: معاينة %d من 3">'%(b['id'],i,H.get((b['id'],i),500),e(b['title']),i) for i in (1,2,3))+'</div>')
+        out.append('<p>%s</p>'%e(b['blurb']))
+        out.append('<p class="lic">%s</p>'%e(b['lic']))
+        btns='<a class="btn" href="%s" rel="noopener">%s</a>'%(b['read'],'اقرأ عند المصدر' if b['kind']!='link' else 'افتح عند المصدر')
+        if b['kind']=='full': btns+='<a class="btn sec" href="%s" rel="noopener">تحميل PDF من المصدر</a>'%b['dl']
+        out.append('<div class="row">%s</div>'%btns)
+        out.append('<p class="src">المصدر: %s. يُذكر في: %s</p></article>\n'%(e(b['src']),'، '.join('<a href="/%s">%s</a>'%(c,e(title_of(c))) for c in b['cites'])))
+out.append('<p class="src">أضفنا الكتب بحسب ما استعملناه فعلًا. إن لاحظت كتابًا نقلنا عنه ولم نذكره، أخبرنا ونصحح.</p>\n</main><footer>أبا الصادق الأحمدي</footer></body></html>\n')
+open('library.html','w',encoding='utf-8').write(''.join(out))
+print('books',len(B))
