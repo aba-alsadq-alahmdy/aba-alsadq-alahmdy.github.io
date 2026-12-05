@@ -31,6 +31,27 @@ dict(g='astrology',id='alcab',kind='read',title='المدخل إلى صناعة 
 dict(g='astrology',id='tafhim',kind='link',title='كتاب التفهيم لأوائل صناعة التنجيم (البيروني)، ترجمة إنجليزية',author='أبو الريحان البيروني (ت. بعد 440هـ)',year='1934 بحسب النسخة الممسوحة',
  blurb='ترجمة إنجليزية مصوّرة (نشرة R. Ramsay Wright، لندن 1934، بحسب صفحة العنوان في النسخة الممسوحة، وفيها أنها مصوّرة عن مخطوطة المتحف البريطاني Or. 8349). ذُكر الكتاب في صفحة الفلك.',
  lic='رابط فقط: لا معاينات ولا تحميل لأن حقوق هذه النشرة غير محسومة لدينا.',read=A+'20200926_20200926_1938',src='archive.org',cites=['astrology.html']),
+dict(g='astrology',id='haly',kind='full',title='أحكام النجوم لعلي بن أبي الرجال («هالي»)، الترجمة اللاتينية (Albohazen Haly)',author='علي بن أبي الرجال الشيباني، نشرة Antonius Stupa',year='بازل، 1551م',
+ blurb='الترجمة اللاتينية لموسوعة ابن أبي الرجال في أحكام النجوم، في ثمانية أجزاء مع فهرس للفصول.',lic='طبعة 1551: '+PD+' (علامة الملك العام على archive.org).',
+ read=A+'bub_gb__CPaB4xWmA8C',dl=D+'bub_gb__CPaB4xWmA8C/bub_gb__CPaB4xWmA8C.pdf',src='archive.org',cites=[],note=True),
+dict(g='astrology',id='albubather',kind='full',title='كتاب المواليد لأبي بكر ابن الخصيب مع «مئة قضية» المنسوبة إلى هرمس (Albubather, Centiloquium)',author='ابن الخصيب (أبو بكر)، و«مئة قضية» منسوبة إلى هرمس',year='1501م',
+ blurb='مجلد لاتيني من عصر النهضة يجمع كتاب المواليد و«مئة قضية».',lic='طبعة 1501: قديمة جدًا وفي الملك العام. نسخة مكتبة ويلكم على archive.org.',
+ read=A+'hin-wel-all-00000234-001',dl=D+'hin-wel-all-00000234-001/hin-wel-all-00000234-001.pdf',src='archive.org (مجموعة ويلكم)',cites=[],note=True),
+dict(g='astrology',id='tetrabiblos',kind='full',title='الرباعية (Tetrabiblos) لبطلميوس، ترجمة آشمند الإنجليزية',author='بطلميوس الإسكندري، ترجمة J. M. Ashmand',year='لندن، 1822م',
+ blurb='ترجمة إنجليزية للمقالات الأربع في أحكام النجوم، بمقدمة وهوامش وملحق.',lic='طبعة 1822: '+PD+'.',
+ read=A+'ptolemystetrabi01procgoog',dl=D+'ptolemystetrabi01procgoog/ptolemystetrabi01procgoog.pdf',src='archive.org (نسخة مكتبة ستانفورد، مسح Google)',cites=['tool.html','lesson-6.html']),
+dict(g='astrology',id='introductorium',kind='full',title='المدخل الكبير لأبي معشر، الترجمة اللاتينية (Introductorium in astronomiam)',author='أبو معشر البلخي، ترجمة هرمان الكارنثي',year='أوغسبورغ، 1489م',
+ blurb='طبعة مبكرة مطبوعة للترجمة اللاتينية للمدخل الكبير.',lic='طبعة 1489: قديمة جدًا وفي الملك العام.',
+ read=A+'ita-bnc-in1-00001014-001',dl=D+'ita-bnc-in1-00001014-001/ita-bnc-in1-00001014-001.pdf',src='archive.org (المكتبة الوطنية المركزية)',cites=[],note=True),
+dict(g='astrology',id='valens',kind='full',title='المنتخبات (Anthologiarum libri) لفيتيوس فالنس، نشرة كرول',author='Vettius Valens، نشرة Wilhelm Kroll',year='برلين، 1908م',
+ blurb='النص اليوناني لكتاب المواليد، بمقدمة لاتينية.',lic='طبعة 1908: '+PD+' (علامة الملك العام على archive.org).',
+ read=A+'bub_gb_OQ_gAAAAMAAJ',dl=D+'bub_gb_OQ_gAAAAMAAJ/bub_gb_OQ_gAAAAMAAJ.pdf',src='archive.org',cites=[],note=True),
+dict(g='astrology',id='cardano',kind='full',title='شرح كاردانو على الرباعية لبطلميوس (In Cl. Ptolemaei de astrorum iudiciis)',author='Hieronymus Cardanus',year='بازل، 1578م',
+ blurb='شرح كاردانو على نص بطلميوس، ومعه كتبه الأخرى وحواشي داسيبوديوس.',lic='طبعة 1578: '+PD+' (علامة الملك العام على archive.org).',
+ read=A+'bub_gb_ex9DAAAAcAAJ',dl=D+'bub_gb_ex9DAAAAcAAJ/bub_gb_ex9DAAAAcAAJ.pdf',src='archive.org',cites=[],note=True),
+dict(g='astrology',id='lilly',kind='full',title='Christian Astrology (ويليام ليلي)',author='William Lilly',year='لندن، 1647م',
+ blurb='كتاب إنجليزي في ثلاثة كتب: تمهيد الصناعة، وحل الأسئلة، وأحكام المواليد.',lic='طبعة 1647: قديمة جدًا وفي الملك العام. نسخة مكتبة ويلكم على archive.org.',
+ read=A+'b30338724',dl=D+'b30338724/b30338724.pdf',src='archive.org (مجموعة ويلكم)',cites=['about.html','tool.html','lesson-5.html']),
 dict(g='alchemy',id='fihrist',kind='full',title='كتاب الفهرست (ابن النديم)',author='ابن النديم (ت. نحو 380هـ)، نشرة غوستاف فلوغل',year='لايبزغ، 1871م',
  blurb='النص العربي لنشرة فلوغل. اقتبسنا منه ج١ ص٣٥١، قول الرازي في علم الصنعة (افتتاح المقالة العاشرة).',lic='نشرة 1871: '+PD+'.',
  read=A+'kitabalfihrist00ibna',dl=D+'kitabalfihrist00ibna/kitabalfihrist00ibna.pdf',src='archive.org',cites=['alchemy.html']),
@@ -83,11 +104,11 @@ def title_of(f):
     return H1[f]
 e=html.escape
 SUM={}
-for m in re.finditer(r'<!-- (b-[a-z0-9-]+) -->\s*(.*?)(?=<!-- b-|\Z)',open('scripts/card_summaries.html',encoding='utf-8').read(),re.S): SUM[m.group(1)[2:]]=m.group(2).strip()
+for m in re.finditer(r'<!-- (b-[a-z0-9-]+)[^>]*?-->\s*(.*?)(?=<!-- b-|\Z)',open('scripts/card_summaries.html',encoding='utf-8').read(),re.S): SUM[m.group(1)[2:]]=m.group(2).strip()
 out=[]
 out.append('''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="مكتبة الكتب التي استعملناها في الموقع: لكل كتاب معاينة وروابط للقراءة والتحميل من مصدره الأصلي، موزعة على أقسام الموقع."><link rel="canonical" href="https://aba-alsadq-alahmdy.github.io/library.html"><title>المكتبة: الكتب التي استعملناها · أبا الصادق الأحمدي</title><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/site.css?v=9"><link rel="stylesheet" href="/assets/library.css?v=2"></head><body><div id="nav"></div><script src="/assets/nav.js?v=9"></script><main>
 <h1>المكتبة</h1>
-<p>هذه الكتب التي رجعنا إليها فعلًا في صفحات الموقع، موزعة على الأقسام. لا نحتفظ في هذه الصفحة بنسخ منها (والاستثناء الوحيد قارئ صفحات الكتاب المنسوب إلى أبي معشر في <a href="/abumashar.html">صفحته الخاصة</a>): كل رابط للقراءة أو للتحميل يذهب إلى المصدر الذي أخذنا منه الكتاب (archive.org أو مكتبة جامعة نيويورك أو الجهة الناشرة).</p>
+<p>هذه الكتب التي رجعنا إليها في صفحات الموقع، موزعة على الأقسام. وبعضها أضفناه للقراءة والمقارنة فقط، ويُبيَّن ذلك في سطر المصدر تحت كل كتاب. لا نحتفظ في هذه الصفحة بنسخ منها (والاستثناء الوحيد قارئ صفحات الكتاب المنسوب إلى أبي معشر في <a href="/abumashar.html">صفحته الخاصة</a>): كل رابط للقراءة أو للتحميل يذهب إلى المصدر الذي أخذنا منه الكتاب (archive.org أو مكتبة جامعة نيويورك أو الجهة الناشرة).</p>
 <div class="note">كل كتاب عرضنا له معاينة وزر تحميل فهو في الملك العام أو برخصة مفتوحة. ما كان حديثًا أو حقوقه غير محسومة وضعنا له رابطًا فقط، بلا صور ولا تحميل.</div>
 <nav class="libnav" aria-label="أقسام المكتبة">'''+''.join('<a href="#%s">%s</a>'%(g,e(t)) for g,t,_ in GROUPS)+'</nav>\n')
 for g,t,page in GROUPS:
@@ -103,7 +124,7 @@ for g,t,page in GROUPS:
         btns='<a class="btn" href="%s" rel="noopener">%s</a>'%(b['read'],'اقرأ عند المصدر' if b['kind']!='link' else 'افتح عند المصدر')
         if b['kind']=='full': btns+='<a class="btn sec" href="%s" rel="noopener">تحميل PDF من المصدر</a>'%b['dl']
         out.append('<div class="row">%s</div>'%btns)
-        out.append('<p class="src">المصدر: %s. يُذكر في: %s</p></article>\n'%(e(b['src']),'؛ '.join('<a href="/%s">%s</a>'%(c,e(title_of(c))) for c in b['cites'])))
-out.append('<p class="src">أضفنا الكتب بحسب ما استعملناه فعلًا. إن لاحظت كتابًا نقلنا عنه ولم نذكره، أخبرنا ونصحح.</p>\n</main><footer>أبا الصادق الأحمدي</footer></body></html>\n')
+        out.append('<p class="src">المصدر: %s. %s</p></article>\n'%(e(b['src']),('يُذكر في: '+'؛ '.join('<a href="/%s">%s</a>'%(c,e(title_of(c))) for c in b['cites'])) if b['cites'] else 'أضفناه للقراءة والمقارنة، ولم نبنِ عليه شيئًا في صفحات الموقع.'))
+out.append('<p class="src">إن لاحظت كتابًا نقلنا عنه ولم نذكره، أخبرنا ونصحح.</p>\n</main><footer>أبا الصادق الأحمدي</footer></body></html>\n')
 open('library.html','w',encoding='utf-8').write(''.join(out))
 print('books',len(B))
