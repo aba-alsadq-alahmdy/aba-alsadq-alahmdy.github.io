@@ -82,8 +82,10 @@ def title_of(f):
     if f not in H1: H1[f]=h1(f)
     return H1[f]
 e=html.escape
+SUM={}
+for m in re.finditer(r'<!-- (b-[a-z0-9-]+) -->\s*(.*?)(?=<!-- b-|\Z)',open('scripts/card_summaries.html',encoding='utf-8').read(),re.S): SUM[m.group(1)[2:]]=m.group(2).strip()
 out=[]
-out.append('''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="مكتبة الكتب التي استعملناها في الموقع: لكل كتاب معاينة وروابط للقراءة والتحميل من مصدره الأصلي، موزعة على أقسام الموقع."><link rel="canonical" href="https://aba-alsadq-alahmdy.github.io/library.html"><title>المكتبة: الكتب التي استعملناها · أبا الصادق الأحمدي</title><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/site.css?v=9"><link rel="stylesheet" href="/assets/library.css?v=1"></head><body><div id="nav"></div><script src="/assets/nav.js?v=9"></script><main>
+out.append('''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="مكتبة الكتب التي استعملناها في الموقع: لكل كتاب معاينة وروابط للقراءة والتحميل من مصدره الأصلي، موزعة على أقسام الموقع."><link rel="canonical" href="https://aba-alsadq-alahmdy.github.io/library.html"><title>المكتبة: الكتب التي استعملناها · أبا الصادق الأحمدي</title><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/site.css?v=9"><link rel="stylesheet" href="/assets/library.css?v=2"></head><body><div id="nav"></div><script src="/assets/nav.js?v=9"></script><main>
 <h1>المكتبة</h1>
 <p>هذه الكتب التي رجعنا إليها فعلًا في صفحات الموقع، موزعة على الأقسام. لا نحتفظ في هذه الصفحة بنسخ منها (والاستثناء الوحيد قارئ صفحات الكتاب المنسوب إلى أبي معشر في <a href="/abumashar.html">صفحته الخاصة</a>): كل رابط للقراءة أو للتحميل يذهب إلى المصدر الذي أخذنا منه الكتاب (archive.org أو مكتبة جامعة نيويورك أو الجهة الناشرة).</p>
 <div class="note">كل كتاب عرضنا له معاينة وزر تحميل فهو في الملك العام أو برخصة مفتوحة. ما كان حديثًا أو حقوقه غير محسومة وضعنا له رابطًا فقط، بلا صور ولا تحميل.</div>
@@ -96,6 +98,7 @@ for g,t,page in GROUPS:
         if b['kind']=='full':
             out.append('<div class="pv">'+''.join('<img src="/library/img/%s-%d.webp" width="320" height="%d" loading="lazy" alt="%s: معاينة %d من 3">'%(b['id'],i,H.get((b['id'],i),500),e(b['title']),i) for i in (1,2,3))+'</div>')
         out.append('<p>%s</p>'%e(b['blurb']))
+        out.append(SUM.get(b['id'],''))
         out.append('<p class="lic">%s</p>'%e(b['lic']))
         btns='<a class="btn" href="%s" rel="noopener">%s</a>'%(b['read'],'اقرأ عند المصدر' if b['kind']!='link' else 'افتح عند المصدر')
         if b['kind']=='full': btns+='<a class="btn sec" href="%s" rel="noopener">تحميل PDF من المصدر</a>'%b['dl']
