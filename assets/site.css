@@ -66,3 +66,8 @@ label,.fld label,.lbl,details.tech summary,summary,footer,#tabs .btn,.btn,.bar,t
 }
 
 main a,main p,main li,.card,.note{overflow-wrap:anywhere}
+.sform{margin-inline-start:auto;flex:0 1 240px}.sform input,.sbig input{width:100%;padding:7px 12px;border:0;border-radius:8px;font-size:15px;min-height:38px;background:#f6efe6;color:#2a2018}
+.sbig{margin:10px 0 4px}.sbig input{background:#fff;border:1px solid var(--line);min-height:46px;font-size:16px}
+.srit h3 a{color:var(--ink);text-decoration:none}.srit h3 a:hover{text-decoration:underline}
+mark{background:#ffe9a8;border-radius:3px;padding:0 1px}
+@media(max-width:640px){.sform{order:3;flex:1 1 100%;margin:8px 0 0}}

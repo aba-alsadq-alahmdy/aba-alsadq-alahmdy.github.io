@@ -19,7 +19,7 @@ h+=`<div class="dd"><button class="ddb">${IC.grid}الأقسام ▾</button><di
 h+=`<a href="/library.html">${IC.book}المكتبة</a>`;
 h+=`<a href="/about.html">${IC.book}المصادر والمنهج</a>`;
 h+=`<a href="/us.html">${IC.info}من نحن</a>`;
-h+='</nav></header>';
+h+='</nav><form class="sform" action="/search.html" method="get" role="search"><input type="search" name="q" placeholder="ابحث في الموقع…" aria-label="ابحث في الموقع"></form></header>';
 document.getElementById('nav').outerHTML=h;
 const nv=document.getElementById('nv');
 document.getElementById('mb').onclick=e=>{nv.classList.toggle('open');e.target.setAttribute('aria-expanded',nv.classList.contains('open'))};

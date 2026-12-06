@@ -156,7 +156,7 @@ JS = """
  }
  q.addEventListener('input',apply);
  document.querySelectorAll('.libnav a').forEach(function(a){a.addEventListener('click',function(){var d=document.getElementById(a.getAttribute('href').slice(1));if(d)d.open=true})});
- if(location.hash){var d0=document.getElementById(location.hash.slice(1));if(d0&&d0.tagName==='DETAILS')d0.open=true}
+ if(location.hash){var d0=document.getElementById(location.hash.slice(1));while(d0){if(d0.tagName==='DETAILS')d0.open=true;d0=d0.parentElement}}
 })();
 </script>
 """
