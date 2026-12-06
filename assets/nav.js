@@ -30,7 +30,7 @@ const BB=[['الرئيسية','/',IC.home],['الأقسام','/#secs',IC.grid],[
 const bb=document.createElement('nav');bb.className='bbar';bb.setAttribute('aria-label','شريط سفلي');bb.innerHTML=BB.map(([t,u,i])=>`<a href="${u}">${i}<span>${t}</span></a>`).join('');document.body.appendChild(bb);
 if(location.hash==='#menu'){nv.classList.add('open');document.querySelectorAll('.dd').forEach(d=>d.classList.add('open'))}
 /* سطر المتابعة في تذييل كل صفحة */
-const BUILD='2026-12-06';
+const BUILD='2026-12-07';
 const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function stamp(){const ft=document.querySelector('footer');if(!ft)return;const m=BUILD.split('-');const label='آخر تحديث: '+String(+m[2])+' '+MONTHS[+m[1]-1]+' '+m[0];ft.innerHTML=ft.innerHTML.replace(/آخر تحديث:[^<·]*/,label)}
 function addSocial(){const ft=document.querySelector('footer');if(!ft||/تابعنا/.test(ft.textContent))return;const sp=document.createElement('p');sp.className='social';sp.style.cssText='margin:6px 0 0';sp.innerHTML='تابعنا: <a href="https://www.youtube.com/@aba-alsadq-alahmdy" rel="me noopener">يوتيوب</a> · <a href="https://www.tiktok.com/@aba.alsadq.alahmdy" rel="me noopener">تيك توك</a> · <a href="https://www.facebook.com/aba.alsadq.alahmdy.2025" rel="me noopener">فيسبوك</a>';ft.appendChild(sp)}
@@ -38,3 +38,33 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
+
+/* زر «ثبّت التطبيق»: لا يظهر إلا إذا أطلق المتصفح beforeinstallprompt. عائم (لا يحرّك الصفحة)، ويُخفى أسبوعين بعد الإغلاق. */
+(function(){
+var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+if(standalone)return;
+var KEY='pwa-install-dismissed',ev=null,bar=null;
+function dismissed(){try{var t=+localStorage.getItem(KEY);return t&&Date.now()-t<14*864e5}catch(e){return false}}
+function hint(){
+ var ft=document.querySelector('footer');if(!ft||ft.querySelector('.pwa-hint'))return;
+ var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ var p=document.createElement('p');p.className='pwa-hint';p.style.cssText='margin:8px 0 0';
+ p.textContent=ios?'لتثبيت الموقع كتطبيق: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».':'لتثبيت الموقع كتطبيق: من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+ ft.appendChild(p);
+}
+function show(){
+ if(bar||!ev||dismissed())return;
+ bar=document.createElement('div');bar.setAttribute('role','region');bar.setAttribute('aria-label','تثبيت التطبيق');
+ bar.style.cssText='position:fixed;bottom:84px;inset-inline-start:12px;z-index:60;display:flex;gap:6px;align-items:center;background:#2a2018;color:#fbf8f4;border-radius:12px;padding:6px 8px;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:inherit';
+ var b=document.createElement('button');b.type='button';b.textContent='ثبّت التطبيق';
+ b.style.cssText='font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:0;border-radius:8px;background:#d9b45a;color:#2a2018;cursor:pointer';
+ var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','إغلاق');x.textContent='×';
+ x.style.cssText='font:inherit;font-size:20px;min-width:44px;min-height:44px;border:0;background:transparent;color:#fbf8f4;cursor:pointer';
+ b.onclick=function(){var e=ev;ev=null;bar.remove();bar=null;e.prompt();e.userChoice.then(function(){}).catch(function(){})};
+ x.onclick=function(){try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}bar.remove();bar=null};
+ bar.appendChild(b);bar.appendChild(x);document.body.appendChild(bar);
+}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;if(document.body)show();else document.addEventListener('DOMContentLoaded',show)});
+window.addEventListener('appinstalled',function(){ev=null;if(bar){bar.remove();bar=null}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hint);else hint();
+})();
