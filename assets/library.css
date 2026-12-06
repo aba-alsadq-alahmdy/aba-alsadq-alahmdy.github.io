@@ -3,3 +3,11 @@
 .pv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.pv img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
 .book .lic{font-size:.85rem;color:var(--ink2);margin:6px 0}.book .src{margin:8px 0 0}
 .book .sum{font-size:1rem;line-height:1.9;margin:8px 0}.book details.toc{margin:6px 0 8px;border:1px solid var(--line);border-radius:8px;padding:4px 12px;background:#fbf7f1}.book details.toc summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:24px}.book details.toc p{font-size:.95rem;line-height:1.9;margin:4px 0 8px}
+.libsearch{margin:14px 0 6px}.libsearch input{width:100%;font-size:16px}
+details.libsec{border:0;padding:0;margin:16px 0}
+details.libsec>summary{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--line);padding:10px 0;font-weight:600}
+details.libsec>summary h2{display:inline;margin:0;padding:0;border:0;font-size:1.2rem}
+details.libsec>summary .cnt{color:var(--ink2);font-weight:400;font-size:.9rem}
+details.libsec>summary::after{content:'▸';margin-inline-start:auto;color:var(--ink2);font-size:1rem}
+details.libsec[open]>summary::after{content:'▾'}
+details.libsec>article.book{margin-top:14px}

@@ -88,6 +88,33 @@ dict(g='geomancy',id='agrippa',kind='link',title='الكتاب الرابع من
 dict(g='geomancy',id='muqaddima',kind='link',title='المقدمة (ابن خلدون)، نشر سيد حسين',author='ابن خلدون (ت. 808هـ)',year='لا تاريخ للطبعة في بيانات الأرشيف',
  blurb='في فصل أحكام النجوم يذكر خط الرمل وقول «كان نبي يخط». قاعدة جمع الأشكال من ص١٢٧ من هذه النسخة المصورة (قرأنا الصفحة نفسها).',lic='رابط فقط: لا نعرف تاريخ هذه الطبعة ولا وضع حقوقها.',
  read=A+'in.ernet.dli.2015.488892',src='archive.org (المكتبة الرقمية للهند)',cites=['geomancy.html']),
+dict(g='alchemy',id='ghaya',kind='link',title='غاية الحكيم (المنسوبة إلى المجريطي)، نص طبعة ليبزغ',author='منسوب إلى مسلمة بن أحمد المجريطي (القرن 4هـ)، نشرة Hellmut Ritter',year='ليبزغ، 1933م',
+ blurb='من أشهر المتون العربية في السحر والطلسمات. نص تاريخي نضعه للرجوع والدراسة، لا للعمل به.',lic='رابط فقط: نشرة 1933 حديثة نسبيًا وحقوقها غير محسومة لدينا، فلا معاينات ولا تحميل.',read=A+'picatrix-ghayat-al-hakim-al-majriti',src='archive.org',cites=[]),
+dict(g='alchemy',id='berthelot',kind='full',title='تاريخ العلوم في العصور الوسطى: الكيمياء (برتيلو)، الجزءان 1 و3',author='Marcellin Berthelot',year='باريس، 1893م',
+ blurb='مرجع تأسيسي لتاريخ الكيمياء العربية والوسيطية. رجعنا إلى الجزء الثالث («الكيمياء العربية») في صفحات الخيمياء.',lic='طبعة 1893: '+PD+' (مسح Google على archive.org).',
+ read=A+'histoiredesscie00duvagoog',dl=D+'histoiredesscie00duvagoog/histoiredesscie00duvagoog.pdf',read2=A+'histoiredesscie01duvagoog',dl2=D+'histoiredesscie01duvagoog/histoiredesscie01duvagoog.pdf',vols=True,src='archive.org',
+ cites=['alchemy.html','alchemy-stages.html','alchemy-lineage.html','alchemy-fihrist.html','sources-alchemy-energy.html','sources.html']),
+dict(g='alchemy',id='geber',kind='full',title='أعمال جيبر اللاتيني الكاملة، ترجمة راسل الإنجليزية (The Works of Geber)',author='«جيبر» اللاتيني (مؤلف مجهول، أوائل القرن 14م)، ترجمة Richard Russell',year='لندن، 1678م أو 1686م (التاريخ مشوش في المسح)',
+ blurb='من أوضح نصوص الكيمياء الوسيطية عمليًا، بترجمة راسل الإنجليزية.',lic='طبعة لندن القديمة: '+PD+'. ملاحظة: فهرسة archive.org تنسب العمل خطأً إلى هولميارد؛ النص ترجمة راسل كما في صفحة العنوان.',
+ read=A+'WorksOfGeber',dl=D+'WorksOfGeber/Works%20of%20Geber%20by%20Robert%20J%20Holmyrad.pdf',src='archive.org',cites=[]),
+dict(g='alchemy',id='turba',kind='full',title='توربا الفلاسفة، ترجمة وايت الإنجليزية (The Turba Philosophorum)',author='نص لاتيني أصله على الأرجح عربي، ترجمة A. E. Waite',year='لندن، 1896م',
+ blurb='حوار قديم في الصنعة على ألسنة فلاسفة يونان، بترجمة وايت عن اللاتينية.',lic='طبعة 1896: '+PD+'.',
+ read=A+'alchemyturbaphil00waitrich',dl=D+'alchemyturbaphil00waitrich/alchemyturbaphil00waitrich.pdf',src='archive.org',cites=[]),
+dict(g='alchemy',id='rosarium',kind='full',title='«صنعة صناعة الذهب» (Artis Auriferae)، المجلد الثاني، وفيه «بستان الفلاسفة»',author='جماعة مؤلفين (منهم مريانوس الروماني، بترجمة روبرت القستري)',year='بازل، 1593م',
+ blurb='مجمع لاتيني للمتن الكيميائي الوسيطي؛ أشهر ما فيه «بستان الفلاسفة» بنسخته المصورة بالأشكال.',lic='طبعة 1593: '+PD+'. الرقمنة من مكتبة BIU Santé برخصة Etalab المفتوحة.',
+ read=A+'BIUSante_pharma_res011411',dl=D+'BIUSante_pharma_res011411/BIUSante_pharma_res011411.pdf',src='archive.org (مكتبة BIU Santé)',cites=[]),
+dict(g='alchemy',id='musaeum',kind='full',title='المتحف الهرمسي (Musaeum Hermeticum)',author='جماعة مؤلفين',year='فرانكفورت، 1678م',
+ blurb='مختارات من النصوص الهرمسية اللاتينية في إحدى وعشرين رسالة، منها «المفاتيح الاثني عشر» لباسيليوس فالنتينوس.',lic='طبعة 1678: '+PD+'.',
+ read=A+'musaeumhermeticu00meri',dl=D+'musaeumhermeticu00meri/musaeumhermeticu00meri.pdf',src='archive.org',cites=[]),
+dict(g='alchemy',id='theatrum',kind='full',title='مسرح الكيمياء (Theatrum Chemicum)، الجزء الخامس',author='جماعة مؤلفين، طبعة ورثة لازار زتزنر',year='ستراسبورغ، 1622م (المقدمة مؤرخة في كانون الثاني 1621)',
+ blurb='من أكبر المجاميع اللاتينية لنصوص الصنعة؛ المعروض هنا الجزء الخامس (Volumen Quintum).',lic='علامة الملك العام على archive.org (مسح Google).',
+ read=A+'bub_gb_KyoK5HlEZNsC',dl=D+'bub_gb_KyoK5HlEZNsC/bub_gb_KyoK5HlEZNsC.pdf',src='archive.org',cites=[]),
+dict(g='alchemy',id='ashmole',kind='full',title='المسرح الكيميائي البريطاني (Theatrum Chemicum Britannicum)، آشمول',author='Elias Ashmole',year='لندن، 1652م',
+ blurb='ديوان الشعر الكيميائي الإنجليزي القديم، جمعه آشمول من المخطوطات مع حواشيه.',lic='طبعة 1652: '+PD+'. نسخة مكتبة ويلكم على archive.org.',
+ read=A+'b20458241_0002',dl=D+'b20458241_0002/b20458241_0002.pdf',src='archive.org (مجموعة ويلكم)',cites=[]),
+dict(g='alchemy',id='atalanta',kind='full',title='أتالانتا الهاربة (Atalanta Fugiens)، مايكل ماير',author='Michael Maier',year='أوبنهايم، 1618م',
+ blurb='خمسون شعارًا مصورًا في أسرار الصنعة بالنقش والبيت والنغم، من أشهر كتب الشعارات الكيميائية.',lic='طبعة 1618: '+PD+'. نسخة مكتبة غيتي على archive.org.',
+ read=A+'atalantafugiensh00maie',dl=D+'atalantafugiensh00maie/atalantafugiensh00maie.pdf',src='archive.org (مكتبة غيتي)',cites=[]),
 dict(g='huruf',id='shams',kind='link',title='شمس المعارف الكبرى ولطائف العوارف (البوني)، الجزء الأول',author='أحمد بن علي البوني (ت. 622هـ)',year='مصر، المطبعة الحسينية المصرية، 1347هـ',
  blurb='صفحة العنوان في النسخة الممسوحة (الورقة 13) تقول: «الجزء الأول من كتاب شمس المعارف الكبرى ولطائف العوارف»، ويليه رسائل للسيد عبد القادر الأدهمي، «طبع بالمطبعة الحسينية المصرية سنة 1347هـ». نذكر منه ص١٠: ترتيب أبجد للحروف العشرة الأولى وأن الحروف ثمانية وعشرون؛ ولم نجد فيما قرأناه جدول القيم الكامل.',lic='رابط فقط. يعرضه مشروع المجموعات العربية على الإنترنت (ACO)، ونحن نضع رابطًا إلى المصدر ولا نحتفظ بنسخة.',
  read='https://sites.dlib.nyu.edu/viewer/books/aub_aco001434/display?lang=ar'    ,src='المجموعات العربية على الإنترنت (ACO)، نسخة الجامعة الأمريكية في بيروت',cites=['huruf.html']),
@@ -105,15 +132,50 @@ def title_of(f):
 e=html.escape
 SUM={}
 for m in re.finditer(r'<!-- (b-[a-z0-9-]+)[^>]*?-->\s*(.*?)(?=<!-- b-|\Z)',open('scripts/card_summaries.html',encoding='utf-8').read(),re.S): SUM[m.group(1)[2:]]=m.group(2).strip()
+JS = """
+<script>
+(function(){
+ var q=document.getElementById('lq'),cnt=document.getElementById('lcnt');
+ var secs=[].slice.call(document.querySelectorAll('details.libsec'));
+ var AR='٠١٢٣٤٥٦٧٨٩';
+ function norm(t){return t.replace(/[\\u064B-\\u0652\\u0640]/g,'').replace(/[أإآ]/g,'ا').toLowerCase()}
+ function apply(){
+  var v=norm(q.value.trim()),n=0;
+  secs.forEach(function(d){
+   if(!v){d.open=false;d.hidden=false;d.querySelectorAll('article.book').forEach(function(a){a.hidden=false});return}
+   var hit=false;
+   d.querySelectorAll('article.book').forEach(function(a){
+    var t=norm(a.querySelector('h3').textContent+' '+a.querySelector('.meta').textContent);
+    var m=t.indexOf(v)>-1;a.hidden=!m;if(m){hit=true;n++}
+   });
+   d.open=hit;d.hidden=!hit;
+  });
+  if(!v){cnt.hidden=true;return}
+  cnt.hidden=false;
+  cnt.textContent=n?('عدد النتائج: '+String(n).replace(/\\d/g,function(d){return AR[+d]})):'لا نتيجة بهذا الاسم؛ جرّب كلمة أخرى.';
+ }
+ q.addEventListener('input',apply);
+ document.querySelectorAll('.libnav a').forEach(function(a){a.addEventListener('click',function(){var d=document.getElementById(a.getAttribute('href').slice(1));if(d)d.open=true})});
+ if(location.hash){var d0=document.getElementById(location.hash.slice(1));if(d0&&d0.tagName==='DETAILS')d0.open=true}
+})();
+</script>
+"""
+
 out=[]
-out.append('''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="مكتبة الكتب التي استعملناها في الموقع: لكل كتاب معاينة وروابط للقراءة والتحميل من مصدره الأصلي، موزعة على أقسام الموقع."><link rel="canonical" href="https://aba-alsadq-alahmdy.github.io/library.html"><title>المكتبة: الكتب التي استعملناها · أبا الصادق الأحمدي</title><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/site.css?v=9"><link rel="stylesheet" href="/assets/library.css?v=2"></head><body><div id="nav"></div><script src="/assets/nav.js?v=9"></script><main>
+out.append('''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="مكتبة الكتب التي استعملناها في الموقع: لكل كتاب معاينة وروابط للقراءة والتحميل من مصدره الأصلي، موزعة على أقسام الموقع."><link rel="canonical" href="https://aba-alsadq-alahmdy.github.io/library.html"><title>المكتبة: الكتب التي استعملناها · أبا الصادق الأحمدي</title><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/site.css?v=9"><link rel="stylesheet" href="/assets/library.css?v=3"></head><body><div id="nav"></div><script src="/assets/nav.js?v=9"></script><main>
 <h1>المكتبة</h1>
 <p>هذه الكتب التي رجعنا إليها في صفحات الموقع، موزعة على الأقسام. وبعضها أضفناه للقراءة والمقارنة فقط، ويُبيَّن ذلك في سطر المصدر تحت كل كتاب. لا نحتفظ في هذه الصفحة بنسخ منها (والاستثناء الوحيد قارئ صفحات الكتاب المنسوب إلى أبي معشر في <a href="/abumashar.html">صفحته الخاصة</a>): كل رابط للقراءة أو للتحميل يذهب إلى المصدر الذي أخذنا منه الكتاب (archive.org أو مكتبة جامعة نيويورك أو الجهة الناشرة).</p>
 <div class="note">كل كتاب عرضنا له معاينة وزر تحميل فهو في الملك العام أو برخصة مفتوحة. ما كان حديثًا أو حقوقه غير محسومة وضعنا له رابطًا فقط، بلا صور ولا تحميل.</div>
+<div class="libsearch"><input type="search" id="lq" placeholder="ابحث في المكتبة باسم الكتاب أو المؤلف" aria-label="ابحث في المكتبة"><p class="src" id="lcnt" hidden></p></div>
 <nav class="libnav" aria-label="أقسام المكتبة">'''+''.join('<a href="#%s">%s</a>'%(g,e(t)) for g,t,_ in GROUPS)+'</nav>\n')
+def arn(n):
+    return str(n).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
+def books_n(n):
+    return 'كتاب واحد' if n==1 else ('كتابان' if n==2 else (arn(n)+' كتب' if n<=10 else arn(n)+' كتابًا'))
 for g,t,page in GROUPS:
-    out.append('<h2 id="%s">%s</h2>\n'%(g,e(t)))
-    for b in [x for x in B if x['g']==g]:
+    cards=[x for x in B if x['g']==g]
+    out.append('<details class="libsec" id="%s"><summary><h2>%s</h2><span class="cnt">%s</span></summary>\n'%(g,e(t),books_n(len(cards))))
+    for b in cards:
         out.append('<article class="card book" id="b-%s"><h3>%s</h3>'%(b['id'],e(b['title'])))
         out.append('<p class="meta">%s · %s</p>'%(e(b['author']),e(b['year'])))
         if b['kind']=='full':
@@ -121,10 +183,17 @@ for g,t,page in GROUPS:
         out.append('<p>%s</p>'%e(b['blurb']))
         out.append(SUM.get(b['id'],''))
         out.append('<p class="lic">%s</p>'%e(b['lic']))
-        btns='<a class="btn" href="%s" rel="noopener">%s</a>'%(b['read'],'اقرأ عند المصدر' if b['kind']!='link' else 'افتح عند المصدر')
-        if b['kind']=='full': btns+='<a class="btn sec" href="%s" rel="noopener">تحميل PDF من المصدر</a>'%b['dl']
+        if b.get('vols'):
+            btns='<a class="btn" href="%s" rel="noopener">اقرأ الجزء الأول عند المصدر</a>'%b['read']+'<a class="btn" href="%s" rel="noopener">اقرأ الجزء الثالث عند المصدر</a>'%b['read2']
+            btns+='<a class="btn sec" href="%s" rel="noopener">تحميل PDF ج1</a>'%b['dl']+'<a class="btn sec" href="%s" rel="noopener">تحميل PDF ج3</a>'%b['dl2']
+        else:
+            btns='<a class="btn" href="%s" rel="noopener">%s</a>'%(b['read'],'اقرأ عند المصدر' if b['kind']!='link' else 'افتح عند المصدر')
+            if b['kind']=='full': btns+='<a class="btn sec" href="%s" rel="noopener">تحميل PDF من المصدر</a>'%b['dl']
         out.append('<div class="row">%s</div>'%btns)
         out.append('<p class="src">المصدر: %s. %s</p></article>\n'%(e(b['src']),('يُذكر في: '+'؛ '.join('<a href="/%s">%s</a>'%(c,e(title_of(c))) for c in b['cites'])) if b['cites'] else 'أضفناه للقراءة والمقارنة، ولم نبنِ عليه شيئًا في صفحات الموقع.'))
-out.append('<p class="src">إن لاحظت كتابًا نقلنا عنه ولم نذكره، أخبرنا ونصحح.</p>\n</main><footer>أبا الصادق الأحمدي</footer></body></html>\n')
+    out.append('</details>\n')
+out.append('<p class="src">إن لاحظت كتابًا نقلنا عنه ولم نذكره، أخبرنا ونصحح.</p>\n')
+out.append(JS)
+out.append('</main><footer>أبا الصادق الأحمدي</footer></body></html>\n')
 open('library.html','w',encoding='utf-8').write(''.join(out))
 print('books',len(B))
