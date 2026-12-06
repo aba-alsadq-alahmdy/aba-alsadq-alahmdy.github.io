@@ -36,3 +36,5 @@ function stamp(){const ft=document.querySelector('footer');if(!ft)return;const m
 function addSocial(){const ft=document.querySelector('footer');if(!ft||/تابعنا/.test(ft.textContent))return;const sp=document.createElement('p');sp.className='social';sp.style.cssText='margin:6px 0 0';sp.innerHTML='تابعنا: <a href="https://www.youtube.com/@aba-alsadq-alahmdy" rel="me noopener">يوتيوب</a> · <a href="https://www.tiktok.com/@aba.alsadq.alahmdy" rel="me noopener">تيك توك</a> · <a href="https://www.facebook.com/aba.alsadq.alahmdy.2025" rel="me noopener">فيسبوك</a>';ft.appendChild(sp)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){stamp();addSocial()});else{stamp();addSocial()}
 })();
+
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
