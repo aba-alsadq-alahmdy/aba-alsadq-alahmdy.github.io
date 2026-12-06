@@ -13,14 +13,14 @@ const SECS=[
  ['الطاقة والترددات','/energy.html','✦','المراكز السبعة والصوت والموسيقى والاستشعار',[['علم الشاكرات','/chakras.html'],['الاستشعار والبندول','/dowsing.html']]],
  ['علم الرمل','/geomancy.html','⧉','الأشكال الستة عشر وعلم الحروف',[['علم الحروف وحساب الجمل','/huruf.html']]]
 ];
-let h='<header class="top"><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">أبا الصادق الأحمدي</a><button id="mb" class="mb" aria-expanded="false">☰ القائمة</button><nav id="nv">';
+let h='<header class="top"><a class="brand" href="/"><img src="/assets/logo.svg?v=2" alt="" width="30" height="30">أبا الصادق الأحمدي</a><button id="mb" class="mb" aria-expanded="false">☰ القائمة</button><nav id="nv">';
 h+=`<a href="/">${IC.home}الرئيسية</a>`;
 h+=`<div class="dd"><button class="ddb">${IC.start}ابدأ هنا ▾</button><div class="ddp"><a href="/start.html">ابدأ هنا: مسار القارئ والمتخصص</a><a href="/sources.html">فهرس المصادر الموحد</a><a href="/library.html">المكتبة: الكتب التي استعملناها</a><a href="/corrections.html">سجل التصحيحات</a><a href="/data.html">البيانات</a></div></div>`;
 h+=`<div class="dd"><button class="ddb">${IC.grid}الأقسام ▾</button><div class="ddp secmenu">`+SECS.map(([t,u,s,d,extra])=>`<a class="secmini" href="${u}"><span class="ic">${s}</span><b>${t}</b><small>${d}</small></a>`+extra.map(([e,eu])=>`<a class="secsub" href="${eu}">${e}</a>`).join('')).join('')+'</div></div>';
 h+=`<a href="/library.html">${IC.book}المكتبة</a>`;
 h+=`<a href="/about.html">${IC.book}المصادر والمنهج</a>`;
 h+=`<a href="/us.html">${IC.info}من نحن</a>`;
-h+=`<div class="dd"><button class="ddb">${IC.play}تابعنا ▾</button><div class="ddp"><a href="https://www.youtube.com/@aba-alsadq-alahmdy" rel="noopener">يوتيوب: @aba-alsadq-alahmdy</a><a href="https://www.tiktok.com/@aba.alsadq.alahmdy" rel="noopener">تيك توك: @aba.alsadq.alahmdy</a></div></div>`;
+h+=`<div class="dd"><button class="ddb">${IC.play}تابعنا ▾</button><div class="ddp"><a href="https://www.youtube.com/@aba-alsadq-alahmdy" rel="noopener">يوتيوب: @aba-alsadq-alahmdy</a><a href="https://www.tiktok.com/@aba.alsadq.alahmdy" rel="noopener">تيك توك: @aba.alsadq.alahmdy</a><a href="https://www.facebook.com/aba.alsadq.alahmdy.2025" rel="me noopener">فيسبوك</a></div></div>`;
 h+='</nav><form class="sform" action="/search.html" method="get" role="search"><input type="search" name="q" placeholder="ابحث في الموقع…" aria-label="ابحث في الموقع"></form></header>';
 document.getElementById('nav').outerHTML=h;
 const nv=document.getElementById('nv');
@@ -33,6 +33,6 @@ if(location.hash==='#menu'){nv.classList.add('open');document.querySelectorAll('
 const BUILD='2026-12-06';
 const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function stamp(){const ft=document.querySelector('footer');if(!ft)return;const m=BUILD.split('-');const label='آخر تحديث: '+String(+m[2])+' '+MONTHS[+m[1]-1]+' '+m[0];ft.innerHTML=ft.innerHTML.replace(/آخر تحديث:[^<·]*/,label)}
-function addSocial(){const ft=document.querySelector('footer');if(!ft||/تابعنا/.test(ft.textContent))return;const sp=document.createElement('p');sp.className='social';sp.style.cssText='margin:6px 0 0';sp.innerHTML='تابعنا: <a href="https://www.youtube.com/@aba-alsadq-alahmdy" rel="me noopener">يوتيوب</a> · <a href="https://www.tiktok.com/@aba.alsadq.alahmdy" rel="me noopener">تيك توك</a>';ft.appendChild(sp)}
+function addSocial(){const ft=document.querySelector('footer');if(!ft||/تابعنا/.test(ft.textContent))return;const sp=document.createElement('p');sp.className='social';sp.style.cssText='margin:6px 0 0';sp.innerHTML='تابعنا: <a href="https://www.youtube.com/@aba-alsadq-alahmdy" rel="me noopener">يوتيوب</a> · <a href="https://www.tiktok.com/@aba.alsadq.alahmdy" rel="me noopener">تيك توك</a> · <a href="https://www.facebook.com/aba.alsadq.alahmdy.2025" rel="me noopener">فيسبوك</a>';ft.appendChild(sp)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){stamp();addSocial()});else{stamp();addSocial()}
 })();

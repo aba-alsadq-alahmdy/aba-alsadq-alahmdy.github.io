@@ -6,13 +6,13 @@ D='https://archive.org/download/'
 NYU='https://mc.dlib.nyu.edu/files/books/'
 PD='في الملك العام'
 GROUPS=[
-('astrology','الفلك الأسترولوجي','astrology.html'),
-('alchemy','الخيمياء والصنعة','alchemy.html'),
-('energy','الطاقة','energy.html'),
-('frequencies','الترددات والموسيقى','frequencies.html'),
-('dowsing','الاستشعار والبندول','dowsing.html'),
-('geomancy','علم الرمل','geomancy.html'),
-('huruf','علم الحروف وحساب الجمل','huruf.html'),
+('astrology','الفلك الأسترولوجي','astrology.html',None),
+('alchemy','الخيمياء والصنعة','alchemy.html',None),
+('energy','الطاقة','energy.html','تعرض البطاقات تصورات دينية هندية تاريخية، لا ادعاءات طبية.'),
+('frequencies','الترددات والموسيقى','frequencies.html','تعرض هذه البطاقات تاريخ فيزياء الصوت والموسيقى، وما قيل عن الموسيقى والشفاء تراث تاريخي لا نصيحة طبية.'),
+('dowsing','الاستشعار والبندول','dowsing.html','تعرض هذه البطاقات نصوصًا تاريخية في الاستشعار بالعصا والبندول، وهو تراث تاريخي لم يثبت علميًا، لا ادعاء بصحة الأحكام.'),
+('geomancy','علم الرمل','geomancy.html','تعرض هذه البطاقات نصوصًا تاريخية في علم الرمل (الضرب بالرمل)، لا ادعاء بصحة الأحكام.'),
+('huruf','علم الحروف وحساب الجمل','huruf.html','تعرض هذه البطاقات نصوصًا تاريخية في علم الحروف وحساب الجمل (إعطاء كل حرف قيمة عددية)، لا ادعاء بصحة الأحكام.'),
 ]
 # kind: full = previews + read + download; read = text card with read link; link = link only (rights or modern)
 B=[
@@ -66,28 +66,72 @@ dict(g='alchemy',id='kraus2',kind='link',title='مختار رسائل جابر �
  blurb='مختارات من رسائل جابر بتحقيق كراوس.',lic='رابط فقط: نشرة محققة حديثة قد تكون محمية.',read=A+'AAlexandrina-157115',src='archive.org (مكتبة الإسكندرية)',cites=['alchemy.html']),
 dict(g='energy',id='hind',kind='link',title='تحقيق ما للهند من مقولة مقبولة في العقل أو مرذولة (البيروني)',author='أبو الريحان البيروني، نشرة Eduard Sachau',year='لندن، 1887م',
  blurb='ذكرناه في صفحة الطاقة لأن البيروني ترجم فيه يوغاسوترا باتنجلي بحسب «إيرانيكا». لم نقرأ نص الترجمة ولم نبنِ عليه شيئًا.',lic='رابط فقط: نسخة archive.org مرخصة CC BY-NC-ND، فلا ننسخ منها شيئًا.',read=A+'TahkikMaLilHindMenMaqola',src='archive.org',cites=['energy.html']),
+dict(g='energy',id='upanishads',kind='full',vols=True,title='الأوبانيشاد، المجلدان 1 و15 من «كتب الشرق المقدسة» (ترجمة ماكس مولر)',author='ترجمة Friedrich Max Müller',year='أكسفورد، 1879م و1884م',
+ blurb='',lic='طبعتا 1879 و1884: في الملك العام.',read=A+'upanishads01mluoft',dl=D+'upanishads01mluoft/upanishads01mluoft.pdf',
+ read2=A+'wg915',dl2=D+'wg915/WG915-1884%20-The%20Sacred%20Books%20of%20East%20-%20Vol%2015%20of%2050%20-%20The%20Upanishads%20Part%202%20of%202.pdf',
+ rl1='اقرأ المجلد الأول عند المصدر',rl2='اقرأ المجلد 15 عند المصدر',dll1='تحميل PDF مج 1',dll2='تحميل PDF مج 15',src='archive.org',cites=['chakras.html','energy.html']),
+dict(g='energy',id='serpentpower',kind='full',title='قوة الحية (The Serpent Power) لآرثر أفالون',author='Arthur Avalon (الاسم المستعار للقاضي جون وودروف)',year='الطبعة الثانية، 1919م',
+ blurb='',lic='طبعة 1919: في الملك العام.',read=A+'TheSerpentPowerByArthurAvalon',dl=D+'TheSerpentPowerByArthurAvalon/The%20Serpent%20Power%20by%20Arthur%20Avalon.pdf',src='archive.org',cites=['sources-alchemy-energy.html']),
+dict(g='energy',id='mahanirvana',kind='full',title='تانترا التحرر الأعظم (Mahanirvana Tantra)، ترجمة آرثر أفالون',author='Arthur Avalon',year='1913م',
+ blurb='',lic='طبعة 1913: في الملك العام.',read=A+'india.history.resource.110781',dl=D+'india.history.resource.110781/110781.pdf',src='archive.org',cites=[],note=True),
+dict(g='energy',id='shakti',kind='link',title='شاكتي وشاكتا (جون وودروف)',author='John Woodroffe',year='1918م بحسب الفهرسة',
+ blurb='',lic='رابط فقط: لم يتأكد تاريخ الطبعة المعروضة من المسح، فلا معاينة ولا تحميل حتى يتأكد وضعها.',read=A+'in.ernet.dli.2015.213495',src='archive.org (المكتبة الرقمية للهند)',cites=['sources-alchemy-energy.html']),
+dict(g='energy',id='hatha',kind='full',title='هاتها يوغا براديبيكا (مصباح الهاتها يوغا) لسواتماراما، ترجمة بانشام سينه',author='Svatmarama، ترجمة Pancham Sinh',year='أله آباد، 1915م',
+ blurb='',lic='الطبعة الأصلية 1915: في الملك العام.',read=A+'dli.csl.7087',dl=D+'dli.csl.7087/7087.pdf',src='archive.org (المكتبة الرقمية للهند)',cites=[],note=True),
+dict(g='energy',id='samhitas',kind='full',vols=True,title='شيفا سمهيتا وغيراندا سمهيتا، ترجمة إس سي فاسو',author='ترجمة S. C. Vasu',year='أله آباد، 1914م و1914/1915م',
+ blurb='',lic='طبعتا 1914 و1914/1915: في الملك العام.',read=A+'in.ernet.dli.2015.367623',dl=D+'in.ernet.dli.2015.367623/2015.367623.The-Sacred.pdf',
+ read2=A+'india.history.resource.88861',dl2=D+'india.history.resource.88861/88861.pdf',
+ rl1='اقرأ شيفا سمهيتا عند المصدر',rl2='اقرأ المجلد الجامع عند المصدر',dll1='تحميل PDF شيفا سمهيتا',dll2='تحميل PDF المجلد الجامع',src='archive.org',cites=[],note=True),
+dict(g='energy',id='patanjali',kind='full',title='نظام باتنجالي لليوغا (يوغا سوترا مع شرح فياسا)، ترجمة جيمس هوتن وودز',author='ترجمة James Haughton Woods',year='هارفارد، 1914م',
+ blurb='',lic='طبعة 1914: في الملك العام.',read=A+'in.ernet.dli.2015.22594',dl=D+'in.ernet.dli.2015.22594/2015.22594.The-Yoga-system-Of-Patanjali.pdf',src='archive.org (المكتبة الرقمية للهند)',cites=[],note=True),
 dict(g='frequencies',id='ikhwan',kind='full',title='رسائل إخوان الصفا وخلّان الوفا، القسم الأول',author='إخوان الصفا',year='بومباي، 1887م',
  blurb='منه رسالة الموسيقى: استعمال الموسيقى في المارستانات وقت الأسحار، ونسبة الأوتار إلى الأخلاط (ص٨٧ وص١٠٥).',lic='طبعة 1887: '+PD+'.',
  read=A+'in.ernet.dli.2015.323847',dl=D+'in.ernet.dli.2015.323847/2015.323847.Rasayel-Ikhwan.pdf',src='archive.org (المكتبة الرقمية للهند)',cites=['frequencies.html','music-healing.html','sources-frequencies-dowsing.html']),
-dict(g='frequencies',id='helmholtz',kind='full',title='On the Sensations of Tone (هلمهولتز)، ترجمة إليس',author='Hermann von Helmholtz، ترجمة Alexander J. Ellis',year='1895م',
- blurb='الأساس الفيزيولوجي لنظرية الموسيقى. ما رجعنا إليه: الفصل الأول.',lic='طبعة 1895: '+PD+'.',
+dict(g='frequencies',id='helmholtz',kind='full',title='On the Sensations of Tone (هلمهولتز)، ترجمة إليس',author='Hermann von Helmholtz، ترجمة Alexander J. Ellis',year='الطبعة الإنجليزية الثالثة، 1895م',
+ blurb='',lic='طبعة 1895: '+PD+'.',
  read=A+'onsensationsofto00helmrich',dl=D+'onsensationsofto00helmrich/onsensationsofto00helmrich.pdf',src='archive.org',cites=['frequencies.html','sources-frequencies-dowsing.html']),
 dict(g='frequencies',id='canon',kind='link',title='القانون في الطب (ابن سينا)، النص العربي',author='ابن سينا (ت. 428هـ / 1037م)',year='نص رقمي حديث',
- blurb='نص رقمي مرقّم الصفحات عن طبعة نيودلهي (1981 إلى 1989) في مدونة فورتسبورغ. رجعنا إليه في ج1 ص333 لصفحة الشفاء بالموسيقى.',lic='الرخصة: CC BY-SA (جامعة فورتسبورغ). ملف XML كامل فنذكره رابطًا فقط.',read='https://www.arabic-latin-corpus.philosophie.uni-wuerzburg.de/text/Avic_Canon_ar.xml',src='Arabic-Latin Corpus، جامعة فورتسبورغ',cites=['music-healing.html']),
+ blurb='',lic='الرخصة: CC BY-SA (جامعة فورتسبورغ). ملف XML كامل فنذكره رابطًا فقط.',read='https://www.arabic-latin-corpus.philosophie.uni-wuerzburg.de/text/Avic_Canon_ar.xml',src='Arabic-Latin Corpus، جامعة فورتسبورغ',cites=['music-healing.html']),
+dict(g='frequencies',id='farabi',kind='link',title='كتاب الموسيقى الكبير (الفارابي)، نشرة وترجمة فرنسية لديرلانجيه',author='أبو نصر الفارابي (ت. 339هـ)، تحقيق Rodolphe d\u0027Erlanger',year='الأصل المنشور 1930م',
+ blurb='',lic='رابط فقط: المسح المتاح إعادة طبع حديثة محفوظة الحقوق، فلا معاينة ولا تحميل.',read=A+'la-musique-arabe',src='archive.org',cites=[],note=True),
+dict(g='frequencies',id='rayleigh',kind='full',title='نظرية الصوت (The Theory of Sound)، الجزء الأول، الورد رايلي',author='Lord Rayleigh',year='ماكميلان، الطبعة الثانية المنقحة، 1894م',
+ blurb='',lic='طبعة 1894: في الملك العام.',read=A+'theorysound09raylgoog',dl=D+'theorysound09raylgoog/theorysound09raylgoog.pdf',src='archive.org (مسح Google)',cites=[],note=True),
+dict(g='frequencies',id='chladni',kind='full',title='الصوتيات (Die Akustik) لإرنست شلادني',author='Ernst Chladni',year='لايبزغ، 1802م',
+ blurb='',lic='طبعة 1802: في الملك العام.',read=A+'b22017604',dl=D+'b22017604/b22017604.pdf',src='archive.org (مجموعة ويلكم)',cites=[],note=True),
+dict(g='frequencies',id='mersenne',kind='full',title='التوافق الكوني (Harmonie Universelle) لمارين مرسين',author='Marin Mersenne',year='باريس، 1636-1637م',
+ blurb='',lic='طبعة 1636-1637: في الملك العام.',read=A+'bub_gal_ark_12148_bpt6k5471093v',dl=D+'bub_gal_ark_12148_bpt6k5471093v/bub_gal_ark_12148_bpt6k5471093v.pdf',src='archive.org (المكتبة الوطنية الفرنسية)',cites=[],note=True),
+dict(g='frequencies',id='kircher',kind='full',title='الموسيقى الكونية (Musurgia Universalis)، الجزء الثاني، أثناسيوس كيرشر',author='Athanasius Kircher',year='روما، 1650م',
+ blurb='',lic='طبعة 1650: في الملك العام.',read=A+'bub_gb_97xCAAAAcAAJ',dl=D+'bub_gb_97xCAAAAcAAJ/bub_gb_97xCAAAAcAAJ.pdf',src='archive.org (مسح Google)',cites=[],note=True),
+dict(g='frequencies',id='pythagoras',kind='full',title='حياة فيثاغورس ليامبليخوس، ترجمة توماس تيلور',author='Iamblichus، ترجمة Thomas Taylor',year='1818م',
+ blurb='',lic='طبعة 1818: في الملك العام.',read=A+'b29318610',dl=D+'b29318610/b29318610.pdf',src='archive.org (مجموعة ويلكم)',cites=['frequencies.html']),
+dict(g='frequencies',id='cymatics',kind='link',title='سايماتكس (Cymatics) لهانس جيني',author='Hans Jenny',year='1967م',
+ blurb='',lic='رابط فقط: كتاب حديث محمي الحقوق، فلا معاينة ولا تحميل.',read=A+'Cymatics',src='archive.org',cites=[],note=True),
 dict(g='dowsing',id='chevreul',kind='full',title='De la baguette divinatoire, du pendule dit explorateur et des tables tournantes (شوفرول)',author='Michel-Eugène Chevreul',year='باريس، 1854م',
- blurb='أول دراسة تجريبية للبندول والعصا. فيه تجربة البندول الشهيرة وتفسيرها بحركة اليد غير الواعية.',lic='طبعة 1854: '+PD+'.',
+ blurb='',lic='طبعة 1854: '+PD+'.',
  read=A+'delabaguettedivi00chev',dl=D+'delabaguettedivi00chev/delabaguettedivi00chev.pdf',src='archive.org',cites=['dowsing.html','pendulum.html','sources-frequencies-dowsing.html']),
 dict(g='dowsing',id='vallemont',kind='full',title='La physique occulte, ou Traité de la baguette divinatoire (فالمون)',author='Pierre Le Lorrain de Vallemont',year='باريس، 1693م',
- blurb='كتاب مطبوع سنة 1693 عن العصا الاستكشافية وطلب الماء والمعادن. قرأنا منه ج1 الفصل الأول، ص16 إلى 18.',lic='طبعة 1693: '+PD+'.',
+ blurb='',lic='طبعة 1693: '+PD+'.',
  read=A+'laphysiqueoccult00vall',dl=D+'laphysiqueoccult00vall/laphysiqueoccult00vall.pdf',src='archive.org',cites=['dowsing.html','sources-frequencies-dowsing.html']),
 dict(g='dowsing',id='carpenter',kind='full',title='On the Influence of Suggestion in Modifying and Directing Muscular Movement (كاربنتر)',author='William B. Carpenter',year='1852م',
- blurb='بحث صغير عن تأثير الإيحاء في الحركة العضلية بلا إرادة. ذكرناه في صفحة الاستشعار عند تفسير حركة البندول.',lic='علامة «الملك العام» على archive.org.',
+ blurb='',lic='علامة «الملك العام» على archive.org.',
  read=A+'b22377074',dl=D+'b22377074/b22377074.pdf',src='archive.org (المجمع الملكي للجراحين)',cites=['dowsing.html','sources-frequencies-dowsing.html']),
+dict(g='dowsing',id='barrett',kind='link',title='العصا الاستكشافية: بحث تجريبي ونفسي (باريت وبسترمان)',author='Sir William Barrett & Theodore Besterman',year='لندن، 1926م',
+ blurb='',lic='رابط فقط: ملك عام في الولايات المتحدة (1926) ووضعه في غيرها غير محسوم لدينا، فلا معاينة ولا تحميل.',read=A+'diviningrodexper0000will',src='archive.org',cites=['dowsing.html','pendulum.html','sources.html','sources-frequencies-dowsing.html']),
+dict(g='dowsing',id='ellis',kind='full',title='العصا الاستكشافية: تاريخ استكشاف المياه (إليس)',author='Arthur J. Ellis، هيئة المساحة الجيولوجية الأمريكية',year='واشنطن، 1917م',
+ blurb='',lic='منشور حكومي أمريكي 1917: '+PD+'.',read=A+'diviningrodahis00elligoog',dl=D+'diviningrodahis00elligoog/diviningrodahis00elligoog.pdf',src='archive.org',cites=[]),
+dict(g='dowsing',id='thouvenel',kind='full',title='مذكرة فيزيائية وطبية في العصا الاستكشافية (توفنيل)',author='Pierre Thouvenel',year='لندن وباريس، 1781م',
+ blurb='',lic='طبعة 1781: '+PD+'.',read=A+'b28755273',dl=D+'b28755273/b28755273.pdf',src='archive.org (مجموعة ويلكم)',cites=['frequencies.html']),
 dict(g='geomancy',id='agrippa',kind='link',title='الكتاب الرابع من الفلسفة الخفية: في علم الرمل (أغريبا المنسوب)',author='منسوب إلى Henry Cornelius Agrippa',year='الترجمة الإنجليزية 1655م',
- blurb='نص قديم يعطي الأشكال الستة عشر وأسماءها اللاتينية ونسبتها إلى الكواكب. منه رسوم الأشكال في أداة الرمل.',lic='رابط إلى النص على ويكي مصدر فقط.',read='https://en.wikisource.org/wiki/Fourth_Book_of_Occult_Philosophy/Of_Geomancy',src='Wikisource',cites=['geomancy.html']),
+ blurb='',lic='رابط فقط إلى مسح الطبعة الإنجليزية 1655.',read=A+'bim_early-english-books-1641-1700_henry-cornelius-agrippa-_agrippa-henricus-cornel_1655',src='archive.org',cites=['geomancy.html']),
 dict(g='geomancy',id='muqaddima',kind='link',title='المقدمة (ابن خلدون)، نشر سيد حسين',author='ابن خلدون (ت. 808هـ)',year='لا تاريخ للطبعة في بيانات الأرشيف',
- blurb='في فصل أحكام النجوم يذكر خط الرمل وقول «كان نبي يخط». قاعدة جمع الأشكال من ص١٢٧ من هذه النسخة المصورة (قرأنا الصفحة نفسها).',lic='رابط فقط: لا نعرف تاريخ هذه الطبعة ولا وضع حقوقها.',
+ blurb='',lic='رابط فقط: لا نعرف تاريخ هذه الطبعة ولا وضع حقوقها.',
  read=A+'in.ernet.dli.2015.488892',src='archive.org (المكتبة الرقمية للهند)',cites=['geomancy.html']),
+dict(g='geomancy',id='zanati',kind='link',title='الفصل في أصول علم الرمل (الزناتي)',author='محمد الزناتي الفلكي',year='القاهرة، 1372هـ/1952م',
+ blurb='',lic='لا يوجد رابط عام: طبعة القاهرة 1952م ولا نعرف وضع حقوقها؛ وثّقناها من نسخة مصورة محلية.',src='مسح مكتبة الإسكندرية (نسخة محلية)',cites=['geomancy.html']),
+dict(g='geomancy',id='hartmann',kind='full',title='مبادئ التنجيم الرملي (هارتمان)',author='Franz Hartmann',year='لندن، 1889م',
+ blurb='',lic='طبعة 1889: '+PD+'.',read=A+'b24884145',dl=D+'b24884145/b24884145.pdf',src='archive.org (مجموعة ويلكم)',cites=[]),
+dict(g='huruf',id='yetzirah',kind='full',title='سفر يتسيراه (يتصيراه) بترجمة وستكوت',author='ترجمة William Wynn Westcott',year='لندن، الطبعة الثانية 1893م',
+ blurb='',lic='طبعة 1893: '+PD+'.',read=A+'sepheryetzirahb00rittgoog',dl=D+'sepheryetzirahb00rittgoog/sepheryetzirahb00rittgoog.pdf',src='archive.org',cites=[]),
 dict(g='alchemy',id='ghaya',kind='link',title='غاية الحكيم (المنسوبة إلى المجريطي)، نص طبعة ليبزغ',author='منسوب إلى مسلمة بن أحمد المجريطي (القرن 4هـ)، نشرة Hellmut Ritter',year='ليبزغ، 1933م',
  blurb='من أشهر المتون العربية في السحر والطلسمات. نص تاريخي نضعه للرجوع والدراسة، لا للعمل به.',lic='رابط فقط: نشرة 1933 حديثة نسبيًا وحقوقها غير محسومة لدينا، فلا معاينات ولا تحميل.',read=A+'picatrix-ghayat-al-hakim-al-majriti',src='archive.org',cites=[]),
 dict(g='alchemy',id='berthelot',kind='full',title='تاريخ العلوم في العصور الوسطى: الكيمياء (برتيلو)، الجزءان 1 و3',author='Marcellin Berthelot',year='باريس، 1893م',
@@ -115,8 +159,8 @@ dict(g='alchemy',id='ashmole',kind='full',title='المسرح الكيميائي
 dict(g='alchemy',id='atalanta',kind='full',title='أتالانتا الهاربة (Atalanta Fugiens)، مايكل ماير',author='Michael Maier',year='أوبنهايم، 1618م',
  blurb='خمسون شعارًا مصورًا في أسرار الصنعة بالنقش والبيت والنغم، من أشهر كتب الشعارات الكيميائية.',lic='طبعة 1618: '+PD+'. نسخة مكتبة غيتي على archive.org.',
  read=A+'atalantafugiensh00maie',dl=D+'atalantafugiensh00maie/atalantafugiensh00maie.pdf',src='archive.org (مكتبة غيتي)',cites=[]),
-dict(g='huruf',id='shams',kind='link',title='شمس المعارف الكبرى ولطائف العوارف (البوني)، الجزء الأول',author='أحمد بن علي البوني (ت. 622هـ)',year='مصر، المطبعة الحسينية المصرية، 1347هـ',
- blurb='صفحة العنوان في النسخة الممسوحة (الورقة 13) تقول: «الجزء الأول من كتاب شمس المعارف الكبرى ولطائف العوارف»، ويليه رسائل للسيد عبد القادر الأدهمي، «طبع بالمطبعة الحسينية المصرية سنة 1347هـ». نذكر منه ص١٠: ترتيب أبجد للحروف العشرة الأولى وأن الحروف ثمانية وعشرون؛ ولم نجد فيما قرأناه جدول القيم الكامل.',lic='رابط فقط. يعرضه مشروع المجموعات العربية على الإنترنت (ACO)، ونحن نضع رابطًا إلى المصدر ولا نحتفظ بنسخة.',
+dict(g='huruf',id='shams',kind='link',title='شمس المعارف الكبرى ولطائف العوارف (البوني)، الجزء الأول',author='أحمد بن علي البوني (ت. نحو 622هـ)',year='مصر، المطبعة الحسينية المصرية، 1347هـ',
+ blurb='',lic='رابط فقط. يعرضه مشروع المجموعات العربية على الإنترنت (ACO)، ونحن نضع رابطًا إلى المصدر ولا نحتفظ بنسخة.',
  read='https://sites.dlib.nyu.edu/viewer/books/aub_aco001434/display?lang=ar'    ,src='المجموعات العربية على الإنترنت (ACO)، نسخة الجامعة الأمريكية في بيروت',cites=['huruf.html']),
 ]
 import subprocess,glob
@@ -162,33 +206,36 @@ JS = """
 """
 
 out=[]
-out.append('''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="مكتبة الكتب التي استعملناها في الموقع: لكل كتاب معاينة وروابط للقراءة والتحميل من مصدره الأصلي، موزعة على أقسام الموقع."><link rel="canonical" href="https://aba-alsadq-alahmdy.github.io/library.html"><title>المكتبة: الكتب التي استعملناها · أبا الصادق الأحمدي</title><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/site.css?v=9"><link rel="stylesheet" href="/assets/library.css?v=3"></head><body><div id="nav"></div><script src="/assets/nav.js?v=9"></script><main>
+out.append('''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="مكتبة الكتب التي استعملناها في الموقع: لكل كتاب معاينة وروابط للقراءة والتحميل من مصدره الأصلي، موزعة على أقسام الموقع."><link rel="canonical" href="https://aba-alsadq-alahmdy.github.io/library.html"><title>المكتبة: الكتب التي استعملناها · أبا الصادق الأحمدي</title><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/site.css?v=13"><link rel="stylesheet" href="/assets/library.css?v=3"></head><body><div id="nav"></div><script src="/assets/nav.js?v=12"></script><main>
 <h1>المكتبة</h1>
 <p>هذه الكتب التي رجعنا إليها في صفحات الموقع، موزعة على الأقسام. وبعضها أضفناه للقراءة والمقارنة فقط، ويُبيَّن ذلك في سطر المصدر تحت كل كتاب. لا نحتفظ في هذه الصفحة بنسخ منها (والاستثناء الوحيد قارئ صفحات الكتاب المنسوب إلى أبي معشر في <a href="/abumashar.html">صفحته الخاصة</a>): كل رابط للقراءة أو للتحميل يذهب إلى المصدر الذي أخذنا منه الكتاب (archive.org أو مكتبة جامعة نيويورك أو الجهة الناشرة).</p>
 <div class="note">كل كتاب عرضنا له معاينة وزر تحميل فهو في الملك العام أو برخصة مفتوحة. ما كان حديثًا أو حقوقه غير محسومة وضعنا له رابطًا فقط، بلا صور ولا تحميل.</div>
 <div class="libsearch"><input type="search" id="lq" placeholder="ابحث في المكتبة باسم الكتاب أو المؤلف" aria-label="ابحث في المكتبة"><p class="src" id="lcnt" hidden></p></div>
-<nav class="libnav" aria-label="أقسام المكتبة">'''+''.join('<a href="#%s">%s</a>'%(g,e(t)) for g,t,_ in GROUPS)+'</nav>\n')
+<nav class="libnav" aria-label="أقسام المكتبة">'''+''.join('<a href="#%s">%s</a>'%(g,e(t)) for g,t,_,_n in GROUPS)+'</nav>\n')
 def arn(n):
     return str(n).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
 def books_n(n):
     return 'كتاب واحد' if n==1 else ('كتابان' if n==2 else (arn(n)+' كتب' if n<=10 else arn(n)+' كتابًا'))
-for g,t,page in GROUPS:
+for g,t,page,note in GROUPS:
     cards=[x for x in B if x['g']==g]
     out.append('<details class="libsec" id="%s"><summary><h2>%s</h2><span class="cnt">%s</span></summary>\n'%(g,e(t),books_n(len(cards))))
+    if note: out.append('<p class="src">%s</p>\n'%e(note))
     for b in cards:
         out.append('<article class="card book" id="b-%s"><h3>%s</h3>'%(b['id'],e(b['title'])))
         out.append('<p class="meta">%s · %s</p>'%(e(b['author']),e(b['year'])))
         if b['kind']=='full':
             out.append('<div class="pv">'+''.join('<img src="/library/img/%s-%d.webp" width="320" height="%d" loading="lazy" alt="%s: معاينة %d من 3">'%(b['id'],i,H.get((b['id'],i),500),e(b['title']),i) for i in (1,2,3))+'</div>')
-        out.append('<p>%s</p>'%e(b['blurb']))
+        if b.get('blurb'): out.append('<p>%s</p>'%e(b['blurb']))
         out.append(SUM.get(b['id'],''))
         out.append('<p class="lic">%s</p>'%e(b['lic']))
         if b.get('vols'):
-            btns='<a class="btn" href="%s" rel="noopener">اقرأ الجزء الأول عند المصدر</a>'%b['read']+'<a class="btn" href="%s" rel="noopener">اقرأ الجزء الثالث عند المصدر</a>'%b['read2']
-            btns+='<a class="btn sec" href="%s" rel="noopener">تحميل PDF ج1</a>'%b['dl']+'<a class="btn sec" href="%s" rel="noopener">تحميل PDF ج3</a>'%b['dl2']
+            btns='<a class="btn" href="%s" rel="noopener">%s</a>'%(b['read'],e(b.get('rl1','اقرأ الجزء الأول عند المصدر')))+'<a class="btn" href="%s" rel="noopener">%s</a>'%(b['read2'],e(b.get('rl2','اقرأ الجزء الثالث عند المصدر')))
+            btns+='<a class="btn sec" href="%s" rel="noopener">%s</a>'%(b['dl'],e(b.get('dll1','تحميل PDF ج1')))+'<a class="btn sec" href="%s" rel="noopener">%s</a>'%(b['dl2'],e(b.get('dll2','تحميل PDF ج3')))
         else:
-            btns='<a class="btn" href="%s" rel="noopener">%s</a>'%(b['read'],'اقرأ عند المصدر' if b['kind']!='link' else 'افتح عند المصدر')
-            if b['kind']=='full': btns+='<a class="btn sec" href="%s" rel="noopener">تحميل PDF من المصدر</a>'%b['dl']
+            btns=''
+            if b.get('read'):
+                btns='<a class="btn" href="%s" rel="noopener">%s</a>'%(b['read'],'اقرأ عند المصدر' if b['kind']!='link' else 'افتح عند المصدر')
+                if b['kind']=='full': btns+='<a class="btn sec" href="%s" rel="noopener">تحميل PDF من المصدر</a>'%b['dl']
         out.append('<div class="row">%s</div>'%btns)
         out.append('<p class="src">المصدر: %s. %s</p></article>\n'%(e(b['src']),('يُذكر في: '+'؛ '.join('<a href="/%s">%s</a>'%(c,e(title_of(c))) for c in b['cites'])) if b['cites'] else 'أضفناه للقراءة والمقارنة، ولم نبنِ عليه شيئًا في صفحات الموقع.'))
     out.append('</details>\n')

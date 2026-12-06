@@ -6,7 +6,15 @@ const fs = require('fs');
 const html = fs.readFileSync(__dirname + '/../geomancy.html', 'utf8');
 const cards = [...html.matchAll(/<div class="geocard"><div class="geofig">(.*?)<\/div><b>.*?<\/b><div class="glat">(.*?)<\/div>/gs)];
 const patterns = cards.map(c => {
-  const dots = [...c[1].matchAll(/●{1,2}/g)].map(m => m[0].length);
+  let dots;
+  if (c[1].includes('●')) { dots = [...c[1].matchAll(/●{1,2}/g)].map(m => m[0].length); }
+  else {
+    const src = (c[1].match(/src="([^"]+\.svg)(\?v=\d+)?"/) || [])[1];
+    const svg = fs.readFileSync(__dirname + '/../' + src.replace(/^\//, ''), 'utf8');
+    const rows = {};
+    for (const m of svg.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="9"/g)) { (rows[m[2]] = rows[m[2]] || []).push(m[1]); }
+    dots = Object.keys(rows).sort((a, b) => a - b).map(y => rows[y].length);
+  }
   return { name: c[2], pat: dots.join('') };
 });
 const set = new Set(patterns.map(p => p.pat));

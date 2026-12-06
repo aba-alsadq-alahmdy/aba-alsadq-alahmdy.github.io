@@ -43,11 +43,13 @@ h2::before{content:'✦ ';color:var(--acc2);font-size:.85em}
 .secmini small{display:block;color:var(--ink2);font-size:.8rem}
 .secsub{display:block;font-size:.8rem!important;color:var(--acc)!important;padding:2px 30px 6px!important}
 @media(max-width:640px){.ddp.secmenu{min-width:0}}
-.geogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
-.geocard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
+.geogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:14px 0}
+.geocard{background:#1f1812;border:1px solid #6b5327;border-radius:14px;padding:14px 10px;text-align:center}
 .geofig{display:flex;flex-direction:column;align-items:center;line-height:1.15;letter-spacing:6px;font-size:1.05rem;color:var(--acc2);margin-bottom:8px}
-.geocard b{color:var(--acc)}.geocard .glat{color:var(--ink2);font-size:.8rem;direction:ltr}
-.geocard small{color:var(--ink2)}
+.geofig:has(img){display:block;letter-spacing:0;background:none;border-radius:0;padding:0;width:100%;margin:0 auto 8px}.geofig:has(img) img{width:84px;height:84px}
+.fg:has(img){background:#1f1812;border-radius:10px;padding:6px;width:fit-content;margin:0 auto}
+.geocard b{color:var(--acc2);font-size:15px}.geocard .glat{color:#fff3d6;font-size:.8rem;direction:ltr;font-style:italic}
+.geocard small{color:#b9854f;font-size:15px;display:block}.geocard .zn{color:#9a8f7a;margin-top:5px}
 .fld{display:flex;flex-direction:column;flex:1;min-width:0}
 .fld label,.lbl{font-size:.85rem;color:var(--ink2);margin-bottom:2px;font-weight:600}
 .fld select,.fld input{width:100%}
@@ -71,3 +73,5 @@ main a,main p,main li,.card,.note{overflow-wrap:anywhere}
 .srit h3 a{color:var(--ink);text-decoration:none}.srit h3 a:hover{text-decoration:underline}
 mark{background:#ffe9a8;border-radius:3px;padding:0 1px}
 @media(max-width:640px){.sform{order:3;flex:1 1 100%;margin:8px 0 0}}
+
+.wheel{max-width:400px;margin:0 auto .5rem}.wheel svg{width:100%;height:auto;display:block}

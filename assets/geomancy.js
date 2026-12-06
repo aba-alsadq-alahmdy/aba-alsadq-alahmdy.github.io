@@ -22,7 +22,7 @@ function derive(m){
  return h; // 16 figures: 15 houses plus the 16th (15th + 1st, Ibn Khaldun p.127)
 }
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
-function fig(f){var d=el('div','fg');f.forEach(function(n){d.appendChild(el('span','',n===1?'●':'●●'));});return d;}
+function fig(f){var r=F[key(f)];var d=el('div','fg');if(r){var img=new Image();img.src='/assets/geomancy/geomancy-'+r[0].toLowerCase().replace(/ /g,'-')+'.svg?v=2';img.alt='شكل '+r[0];img.width=64;img.height=64;d.appendChild(img);}else{f.forEach(function(n){d.appendChild(el('span','',n===1?'●':'●●'));});}return d;}
 var M=[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]];
 function out(){
  var o=document.getElementById('gcOut');o.textContent='';
