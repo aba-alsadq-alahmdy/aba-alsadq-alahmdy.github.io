@@ -4,7 +4,8 @@ const IC={
  start:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 5-4 1 2-5z"/></svg>',
  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19a2 2 0 012-2h13"/></svg>',
- info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg>'
+ info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>'
 };
 const SECS=[
  ['الفلك الأسترولوجي','/astrology.html','☉','حاسبة الخريطة والدروس وكتاب أبي معشر',[['الكتاب المنسوب إلى أبي معشر','/abumashar.html']]],
@@ -19,6 +20,7 @@ h+=`<div class="dd"><button class="ddb">${IC.grid}الأقسام ▾</button><di
 h+=`<a href="/library.html">${IC.book}المكتبة</a>`;
 h+=`<a href="/about.html">${IC.book}المصادر والمنهج</a>`;
 h+=`<a href="/us.html">${IC.info}من نحن</a>`;
+h+=`<div class="dd"><button class="ddb">${IC.play}تابعنا ▾</button><div class="ddp"><a href="https://www.youtube.com/@aba-alsadq-alahmdy" rel="noopener">يوتيوب: @aba-alsadq-alahmdy</a><a href="https://www.tiktok.com/@aba.alsadq.alahmdy" rel="noopener">تيك توك: @aba.alsadq.alahmdy</a></div></div>`;
 h+='</nav><form class="sform" action="/search.html" method="get" role="search"><input type="search" name="q" placeholder="ابحث في الموقع…" aria-label="ابحث في الموقع"></form></header>';
 document.getElementById('nav').outerHTML=h;
 const nv=document.getElementById('nv');
@@ -27,4 +29,10 @@ document.querySelectorAll('.ddb').forEach(b=>b.onclick=()=>b.parentElement.class
 const BB=[['الرئيسية','/',IC.home],['الأقسام','/#secs',IC.grid],['ابدأ هنا','/start.html',IC.start],['المصادر','/about.html',IC.info]];
 const bb=document.createElement('nav');bb.className='bbar';bb.setAttribute('aria-label','شريط سفلي');bb.innerHTML=BB.map(([t,u,i])=>`<a href="${u}">${i}<span>${t}</span></a>`).join('');document.body.appendChild(bb);
 if(location.hash==='#menu'){nv.classList.add('open');document.querySelectorAll('.dd').forEach(d=>d.classList.add('open'))}
+/* سطر المتابعة في تذييل كل صفحة */
+const BUILD='2026-12-06';
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function stamp(){const ft=document.querySelector('footer');if(!ft)return;const m=BUILD.split('-');const label='آخر تحديث: '+String(+m[2])+' '+MONTHS[+m[1]-1]+' '+m[0];ft.innerHTML=ft.innerHTML.replace(/آخر تحديث:[^<·]*/,label)}
+function addSocial(){const ft=document.querySelector('footer');if(!ft||/تابعنا/.test(ft.textContent))return;const sp=document.createElement('p');sp.className='social';sp.style.cssText='margin:6px 0 0';sp.innerHTML='تابعنا: <a href="https://www.youtube.com/@aba-alsadq-alahmdy" rel="me noopener">يوتيوب</a> · <a href="https://www.tiktok.com/@aba.alsadq.alahmdy" rel="me noopener">تيك توك</a>';ft.appendChild(sp)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){stamp();addSocial()});else{stamp();addSocial()}
 })();

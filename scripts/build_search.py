@@ -79,3 +79,11 @@ for f in EXTRA:
 rows.extend(learn_entries())
 json.dump(rows, open('assets/search-index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('entries', len(rows), 'size', os.path.getsize('assets/search-index.json'))
+# --- تحديث ختم «آخر تحديث» في nav.js ليطابق تاريخ البناء ---
+import datetime,re as _re
+_np='assets/nav.js'; _ns=open(_np,encoding='utf-8').read()
+_d=datetime.date.today().isoformat()
+_ns2=_re.sub(r"const BUILD='\d{4}-\d{2}-\d{2}'","const BUILD='"+_d+"'",_ns)
+if _ns2!=_ns:
+    open(_np,'w',encoding='utf-8').write(_ns2)
+    print('nav.js BUILD =',_d)
