@@ -42,14 +42,17 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 /* زر «ثبّت التطبيق»: لا يظهر إلا إذا أطلق المتصفح beforeinstallprompt. عائم (لا يحرّك الصفحة)، ويُخفى أسبوعين بعد الإغلاق. */
 (function(){
 var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
-if(standalone)return;
+var inApp=/; wv\)/.test(navigator.userAgent)||!!window.Capacitor;
+if(standalone||inApp||location.pathname==='/app.html')return;
 var KEY='pwa-install-dismissed',ev=null,bar=null;
 function dismissed(){try{var t=+localStorage.getItem(KEY);return t&&Date.now()-t<14*864e5}catch(e){return false}}
 function hint(){
+ if(/; wv\)/.test(navigator.userAgent))return;
  var ft=document.querySelector('footer');if(!ft||ft.querySelector('.pwa-hint'))return;
  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
  var p=document.createElement('p');p.className='pwa-hint';p.style.cssText='margin:8px 0 0';
  p.textContent=ios?'لتثبيت الموقع كتطبيق: اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».':'لتثبيت الموقع كتطبيق: من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+ if(!ios&&location.pathname!=='/app.html'){var a=document.createElement('a');a.href='/app.html';a.textContent=' · حمّل تطبيق الأندرويد';p.appendChild(a)}
  ft.appendChild(p);
 }
 function show(){
