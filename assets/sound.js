@@ -1,0 +1,188 @@
+(function(){
+var SOL=[174,285,396,417,528,639,741,852,963];
+var NFFT=16384,FMIN=50,FMAX=2000;
+function fftInPlace(re,im){
+ var n=re.length,i,j,k,m,t;
+ for(i=1,j=0;i<n;i++){var bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t;}}
+ for(var len=2;len<=n;len<<=1){
+  var ang=-2*Math.PI/len,wr=Math.cos(ang),wi=Math.sin(ang),h=len>>1;
+  for(i=0;i<n;i+=len){var cr=1,ci=0;
+   for(k=0;k<h;k++){var a=i+k,b=a+h,xr=re[b]*cr-im[b]*ci,xi=re[b]*ci+im[b]*cr;
+    re[b]=re[a]-xr;im[b]=im[a]-xi;re[a]+=xr;im[a]+=xi;var nr=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=nr;}}}
+}
+// Welch average power spectrum (Hann window, 50% overlap). Returns {p:Float64Array(NFFT/2), df}
+function spectrum(x,sr){
+ var n=NFFT,hop=n/2,w=new Float64Array(n),i;
+ for(i=0;i<n;i++)w[i]=0.5-0.5*Math.cos(2*Math.PI*i/(n-1));
+ var p=new Float64Array(n/2),cnt=0,re=new Float64Array(n),im=new Float64Array(n);
+ var last=Math.max(0,x.length-n);
+ for(var s=0;s<=last;s+=hop){
+  var e=0;for(i=0;i<n;i++){var v=(s+i<x.length?x[s+i]:0);re[i]=v*w[i];im[i]=0;e+=v*v;}
+  if(e/n<1e-10)continue; // skip digital silence
+  fftInPlace(re,im);
+  for(i=0;i<n/2;i++)p[i]+=re[i]*re[i]+im[i]*im[i];cnt++;
+ }
+ if(cnt)for(i=0;i<p.length;i++)p[i]/=cnt;
+ return {p:p,df:sr/n,frames:cnt};
+}
+function peaks(sp,count){
+ var p=sp.p,df=sp.df,lo=Math.ceil(FMIN/df),hi=Math.min(p.length-2,Math.floor(FMAX/df)),c=[],i;
+ var mx=0;for(i=lo;i<=hi;i++)if(p[i]>mx)mx=p[i];
+ if(!mx)return [];
+ for(i=lo+1;i<hi;i++)if(p[i]>p[i-1]&&p[i]>=p[i+1]){
+  var a=Math.log(p[i-1]+1e-30),b=Math.log(p[i]+1e-30),d=Math.log(p[i+1]+1e-30),den=a-2*b+d,off=den?0.5*(a-d)/den:0;
+  c.push({f:(i+off)*df,db:10*Math.log10(p[i]/mx),v:p[i]});
+ }
+ c.sort(function(a,b){return b.v-a.v;});
+ var out=[];
+ for(i=0;i<c.length&&out.length<count;i++){var near=out.some(function(o){return Math.abs(o.f-c[i].f)<Math.max(8,0.03*o.f);});if(!near)out.push(c[i]);}
+ return out;
+}
+// energy near each Solfeggio frequency
+function bandEnergy(sp,f){
+ var p=sp.p,df=sp.df,hw=Math.max(0.015*f,2*df),i,tot=0,inb=0,ring=0,rn=0,bn=0;
+ var lo=Math.ceil(FMIN/df),hi=Math.min(p.length-1,Math.floor(FMAX/df));
+ for(i=lo;i<=hi;i++){tot+=p[i];var d=Math.abs(i*df-f);
+  if(d<=hw){inb+=p[i];bn++;}else if(d<=0.15*f&&d>=0.05*f){ring+=p[i];rn++;}}
+ var inM=bn?inb/bn:0,rM=rn?ring/rn:0;
+ return {f:f,share:tot?inb/tot:0,db:(inM>0&&rM>0)?10*Math.log10(inM/rM):null,half:hw};
+}
+// YIN-style fundamental estimation on a decimated copy of the signal
+function decimate(x,sr){var k=Math.max(1,Math.floor(sr/8000)),n=Math.floor(x.length/k),y=new Float32Array(n);
+ for(var i=0;i<n;i++){var s=0;for(var j=0;j<k;j++)s+=x[i*k+j];y[i]=s/k;}return {y:y,sr:sr/k};}
+function pitchTrack(x,sr){
+ var D=decimate(x,sr),y=D.y,fs=D.sr,W=512,hop=256,tmin=Math.floor(fs/800),tmax=Math.min(Math.floor(fs/65),W-1),out=[];
+ var d=new Float64Array(tmax+2),cm=new Float64Array(tmax+2);
+ for(var s=0;s+W+tmax<y.length;s+=hop){
+  var en=0,i,t;for(i=0;i<W;i++)en+=y[s+i]*y[s+i];
+  var t0=s/fs;
+  if(en/W<1e-7){out.push({t:t0,f:null});continue;}
+  d[0]=0;cm[0]=1;var run=0;
+  for(t=1;t<=tmax;t++){var sum=0;for(i=0;i<W;i++){var df=y[s+i]-y[s+i+t];sum+=df*df;}d[t]=sum;run+=sum;cm[t]=run?d[t]*t/run:1;}
+  var best=-1;
+  for(t=tmin;t<=tmax;t++){if(cm[t]<0.15){while(t+1<=tmax&&cm[t+1]<cm[t])t++;best=t;break;}}
+  if(best<0){out.push({t:t0,f:null});continue;}
+  var tt=best;
+  if(best>1&&best<tmax){var a=cm[best-1],b=cm[best],c=cm[best+1],den=a-2*b+c;if(den)tt=best+0.5*(a-c)/den;}
+  out.push({t:t0,f:fs/tt});
+ }
+ return out;
+}
+function pitchStats(tr){
+ var v=tr.filter(function(o){return o.f!==null;}).map(function(o){return o.f;}).sort(function(a,b){return a-b;});
+ if(v.length<5)return {voiced:tr.length?v.length/tr.length:0,n:v.length};
+ var q=function(p){return v[Math.min(v.length-1,Math.floor(p*(v.length-1)))];};
+ var m=0;v.forEach(function(a){m+=a;});
+ return {voiced:v.length/tr.length,n:v.length,mean:m/v.length,median:q(0.5),lo:q(0.05),hi:q(0.95)};
+}
+var NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+function noteName(f){if(!f)return '';var m=Math.round(69+12*Math.log2(f/440)),c=Math.round(100*(69+12*Math.log2(f/440)-m));return NOTES[((m%12)+12)%12]+(Math.floor(m/12)-1)+(c>=0?' +':' ')+c+' cents';}
+function analyze(x,sr){
+ var sp=spectrum(x,sr);
+ return {sr:sr,seconds:x.length/sr,sp:sp,peaks:peaks(sp,6),sol:SOL.map(function(f){return bandEnergy(sp,f);}),track:pitchTrack(x,sr)};
+}
+function mix(buf,maxSec){
+ var n=Math.min(buf.length,Math.floor(buf.sampleRate*maxSec)),ch=buf.numberOfChannels,out=new Float32Array(n);
+ for(var c=0;c<ch;c++){var d=buf.getChannelData(c);for(var i=0;i<n;i++)out[i]+=d[i]/ch;}
+ return out;
+}
+// ---------- UI ----------
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
+function f1(v){return (Math.round(v*10)/10).toString();}
+function fitCanvas(c,h){var dpr=window.devicePixelRatio||1,w=c.parentNode.clientWidth||320;c.style.width=w+'px';c.style.height=h+'px';c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);var g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);return {g:g,w:w,h:h};}
+function drawSpectrum(c,R){
+ var o=fitCanvas(c,260),g=o.g,w=o.w,h=o.h,L=44,B=34,T=10,sp=R.sp,F0=50,F1=1200;
+ g.clearRect(0,0,w,h);g.font='15px sans-serif';g.textBaseline='middle';g.direction='ltr';
+ var lo=Math.ceil(F0/sp.df),hi=Math.floor(F1/sp.df),mx=0,i;
+ for(i=lo;i<=hi;i++)if(sp.p[i]>mx)mx=sp.p[i];
+ var X=function(f){return L+(f-F0)/(F1-F0)*(w-L-6);},Y=function(db){return T+(0-db)/70*(h-T-B);};
+ g.strokeStyle='#d8cdbb';g.fillStyle='#6b5d4a';g.lineWidth=1;
+ [0,-20,-40,-60].forEach(function(db){g.beginPath();g.moveTo(L,Y(db));g.lineTo(w-6,Y(db));g.stroke();g.textAlign='right';g.fillText(String(db),L-4,Y(db));});
+ g.textAlign='center';[400,800].forEach(function(f){g.fillText(String(f),X(f),h-B+14);});
+ g.textAlign='left';
+ g.strokeStyle='#b9893a';g.setLineDash([3,3]);
+ SOL.forEach(function(f){g.beginPath();g.moveTo(X(f),T);g.lineTo(X(f),h-B);g.stroke();});g.setLineDash([]);
+ if(!mx)return;
+ g.strokeStyle='#6b3d1c';g.lineWidth=1.5;g.beginPath();
+ for(i=lo;i<=hi;i++){var db=Math.max(-70,10*Math.log10(sp.p[i]/mx+1e-12));var x=X(i*sp.df),y=Y(db);if(i===lo)g.moveTo(x,y);else g.lineTo(x,y);}
+ g.stroke();
+}
+function drawPitch(c,R){
+ var o=fitCanvas(c,200),g=o.g,w=o.w,h=o.h,L=44,B=46,T=10;g.clearRect(0,0,w,h);g.font='15px sans-serif';g.textBaseline='middle';g.direction='ltr';
+ var v=R.track.filter(function(p){return p.f!==null;});
+ if(!v.length){g.fillStyle='#6b5d4a';g.textAlign='center';g.fillText('لم توجد نغمة',w/2,h/2);return;}
+ var mn=Math.min.apply(null,v.map(function(p){return p.f;})),mxv=Math.max.apply(null,v.map(function(p){return p.f;}));
+ mn=Math.max(60,Math.floor(mn/20)*20-20);mxv=Math.min(820,Math.ceil(mxv/20)*20+20);
+ var T1=R.track[R.track.length-1].t||1,X=function(t){return L+t/T1*(w-L-6);},Y=function(f){return T+(mxv-f)/(mxv-mn)*(h-T-B);};
+ g.strokeStyle='#d8cdbb';g.fillStyle='#6b5d4a';g.textAlign='right';
+ [mn,(mn+mxv)/2,mxv].forEach(function(f){g.beginPath();g.moveTo(L,Y(f));g.lineTo(w-6,Y(f));g.stroke();g.fillText(String(Math.round(f)),L-4,Y(f));});
+ g.textAlign='center';g.fillText('0',X(0),h-B+14);g.fillText(f1(T1)+' ث',w-24,h-B+14);g.fillText('الزمن بالثواني',w/2,h-12);
+ g.fillStyle='#6b3d1c';R.track.forEach(function(p){if(p.f!==null){g.beginPath();g.arc(X(p.t),Y(p.f),2,0,6.3);g.fill();}});
+}
+function render(R,out){
+ out.textContent='';
+ var sm=el('div','note');sm.appendChild(el('b','','الخلاصة: '));
+ var st=pitchStats(R.track);
+ var tx='مدة المقطع '+f1(R.seconds)+' ثانية. ';
+ if(st.mean)tx+='النغمة الأساسية تتراوح غالبًا بين '+Math.round(st.lo)+' و'+Math.round(st.hi)+' هرتز، ومتوسطها '+Math.round(st.mean)+' هرتز. ';
+ else tx+='لم نجد نغمة أساسية واضحة (قد يكون الصوت ضجيجًا أو متعدد الأصوات). ';
+ if(R.peaks.length)tx+='أقوى تردد في الطيف حول '+Math.round(R.peaks[0].f)+' هرتز. ';
+ tx+='هذه قياسات للصوت نفسه، ولا تدل على أثر في الجسد أو النفس.';
+ sm.appendChild(document.createTextNode(tx));out.appendChild(sm);
+ var s1=el('div','rdsec');s1.appendChild(el('h4','','1. طيف الترددات'));
+ s1.appendChild(el('p','','المحور الأفقي: التردد بالهرتز (50 إلى 1200؛ الأرقام عند 400 و800). المحور الرأسي: القوة بالديسيبل بالنسبة لأقوى نقطة (0). الخطوط المتقطعة الذهبية عند ترددات السولفيج التسعة.'));
+ var c1=el('div','cvwrap');var cv=el('canvas');cv.setAttribute('role','img');cv.setAttribute('aria-label','رسم طيف الترددات');c1.appendChild(cv);s1.appendChild(c1);out.appendChild(s1);
+ var s2=el('div','rdsec');s2.appendChild(el('h4','','2. النغمة الأساسية عبر الزمن'));
+ if(st.mean){s2.appendChild(el('p','','المتوسط: '+f1(st.mean)+' هرتز (أقرب نغمة موسيقية: '+noteName(st.mean)+'؛ الحرف والرقم اسم النغمة، والسنت جزء من مئة من نصف الدرجة الموسيقية). الوسيط: '+f1(st.median)+'. المدى (من 5% إلى 95% من القياسات): '+f1(st.lo)+' إلى '+f1(st.hi)+' هرتز. نسبة الأجزاء التي وُجدت فيها نغمة واضحة: '+Math.round(100*st.voiced)+'%.'));}
+ else s2.appendChild(el('p','','لم تُقاس نغمة أساسية ثابتة في هذا المقطع.'));
+ var c2=el('div','cvwrap');var cv2=el('canvas');cv2.setAttribute('role','img');cv2.setAttribute('aria-label','رسم النغمة الأساسية عبر الزمن');c2.appendChild(cv2);s2.appendChild(c2);
+ s2.appendChild(el('p','src','الصوت البشري أو الآلة له نغمة أساسية وسلسلة من الأصداء (الهارمونيات) فوقها. القارئ الواحد يتحرك صوته بين نغمات كثيرة، فلا يوجد «تردد واحد» له.'));
+ out.appendChild(s2);
+ var s3=el('div','rdsec');s3.appendChild(el('h4','','3. أقوى الترددات في الطيف'));
+ var t3=el('table');var th=el('tr');['التردد (هرتز)','المستوى (ديسيبل)'].forEach(function(h){th.appendChild(el('th','',h));});t3.appendChild(th);
+ R.peaks.forEach(function(p){var r=el('tr');r.appendChild(el('td','',f1(p.f)));r.appendChild(el('td','',f1(p.db)));t3.appendChild(r);});
+ var tw=el('div','tblw');tw.appendChild(t3);s3.appendChild(tw);
+ s3.appendChild(el('p','src','القمم المحسوبة بين 50 و2000 هرتز. القمم المتتالية عادة مضاعفات النغمة الأساسية، وليست ترددات منفصلة.'));out.appendChild(s3);
+ var s4=el('div','rdsec');s4.appendChild(el('h4','','4. الطاقة قرب ترددات السولفيج'));
+ s4.appendChild(el('p','','لكل تردد نأخذ شريطًا ضيقًا حوله (±1.5% أو ما يعادل نقطتين في الطيف، أيهما أكبر) ونقيس: نسبة طاقة الطيف (50 إلى 2000 هرتز) الواقعة فيه، ومقدار ارتفاعه عن ما حوله بالديسيبل (موجب يعني بروزًا عما حوله).'));
+ var t4=el('table');var h4=el('tr');['التردد','نسبة الطاقة','البروز عمّا حوله (ديسيبل)'].forEach(function(h){h4.appendChild(el('th','',h));});t4.appendChild(h4);
+ R.sol.forEach(function(b){var r=el('tr');r.appendChild(el('td','',String(b.f)));r.appendChild(el('td','',(b.share*100).toFixed(2)+'%'));r.appendChild(el('td','',b.db===null?'-':f1(b.db)));t4.appendChild(r);});
+ var tw4=el('div','tblw');tw4.appendChild(t4);s4.appendChild(tw4);
+ s4.appendChild(el('p','src','القياس حقيقة عن هذا المقطع. أما الفوائد التي تُنسب لهذه الترددات (إصلاح الحمض النووي، التحرر من الذنب، إلخ) فادعاءات شعبية لم تثبت علميًا، ولا ندّعي هنا أثرًا لأي تردد. تردد قوي قرب 528 يعني فقط أن النغمة قريبة من ذلك الرقم، وقد يحدث صدفة لأن النغمات متصلة وليست أرقامًا منفصلة.'));out.appendChild(s4);
+ out.appendChild(el('div','note','قياسات رياضية للصوت المرفوع فقط. لا تُرفع الملفات ولا تُحفظ، والتحليل يجري داخل متصفحك. لا تقدّم هذه الأداة علاجًا ولا تشخيصًا.'));
+ drawSpectrum(cv,R);drawPitch(cv2,R);
+ var rs=function(){drawSpectrum(cv,R);drawPitch(cv2,R);};window.onresize=rs;
+}
+function status(m){var s=document.getElementById('snStatus');if(s)s.textContent=m;}
+function run(buf){
+ var out=document.getElementById('snOut');status('جارٍ التحليل. قد يستغرق عدة ثوانٍ وقد تتوقف الصفحة لحظات.');out.textContent='';
+ setTimeout(function(){try{var x=mix(buf,180);if(buf.length/buf.sampleRate>180)status('حُلّلت أول 3 دقائق فقط.');else status('تم التحليل.');
+  var R=analyze(x,buf.sampleRate);render(R,out);}catch(e){status('تعذّر التحليل: '+e.message);}},30);
+}
+function decodeBlob(blob){
+ var MB=1048576;
+ if(blob.size>60*MB){status('الملف كبير جدًا ('+Math.round(blob.size/MB)+' ميجابايت) ولن يتحمله الهاتف. اقصّ منه مقطعًا قصيرًا (دقيقة إلى ثلاث دقائق) وارفعه.');return;}
+ var big=blob.size>25*MB;
+ var AC=window.AudioContext||window.webkitAudioContext;if(!AC){status('المتصفح لا يدعم تحليل الصوت.');return;}
+ status(big?'الملف كبير: تُقرأ كل مادته أولًا ثم تُحلَّل أول 3 دقائق فقط، وقد يتوقف الهاتف لحظات أو يتعذّر. الأفضل قصّ مقطع أقصر.':'جارٍ قراءة الملف كاملًا ثم تُحلَّل أول 3 دقائق منه. قد يستغرق ذلك عدة ثوانٍ وقد تتوقف الصفحة لحظات.');
+ blob.arrayBuffer().then(function(ab){var ctx=new AC();return new Promise(function(res,rej){ctx.decodeAudioData(ab,res,rej);}).then(function(b){ctx.close&&ctx.close();return b;});})
+ .then(run).catch(function(){status('لم يستطع المتصفح قراءة هذا الملف. جرّب WAV أو MP3 أو M4A.');});
+}
+var rec=null,chunks=[],stream=null;
+function toggleRec(btn){
+ if(rec){rec.stop();return;}
+ if(!navigator.mediaDevices||!window.MediaRecorder){status('التسجيل غير مدعوم في هذا المتصفح، ارفع ملفًا بدلًا منه.');return;}
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(s){
+  stream=s;chunks=[];rec=new MediaRecorder(s);
+  rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
+  rec.onstop=function(){stream.getTracks().forEach(function(t){t.stop();});var b=new Blob(chunks,{type:rec.mimeType});rec=null;btn.textContent='سجّل بالميكروفون';decodeBlob(b);};
+  rec.start();btn.textContent='إيقاف التسجيل';status('جارٍ التسجيل… اضغط الزر مرة أخرى للإيقاف.');
+ }).catch(function(){status('لم يُسمح بالميكروفون.');});
+}
+document.addEventListener('DOMContentLoaded',function(){
+ var f=document.getElementById('snFile');if(!f)return;
+ f.onchange=function(){if(f.files&&f.files[0])decodeBlob(f.files[0]);};
+ document.getElementById('snRec').onclick=function(){toggleRec(this);};
+});
+window.__sound={spectrum:spectrum,peaks:peaks,bandEnergy:bandEnergy,pitchTrack:pitchTrack,pitchStats:pitchStats,analyze:analyze,render:render,SOL:SOL,noteName:noteName};
+})();

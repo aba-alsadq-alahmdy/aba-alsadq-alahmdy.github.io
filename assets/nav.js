@@ -30,7 +30,7 @@ const BB=[['الرئيسية','/',IC.home],['الأقسام','/#secs',IC.grid],[
 const bb=document.createElement('nav');bb.className='bbar';bb.setAttribute('aria-label','شريط سفلي');bb.innerHTML=BB.map(([t,u,i])=>`<a href="${u}">${i}<span>${t}</span></a>`).join('');document.body.appendChild(bb);
 if(location.hash==='#menu'){nv.classList.add('open');document.querySelectorAll('.dd').forEach(d=>d.classList.add('open'))}
 /* سطر المتابعة في تذييل كل صفحة */
-const BUILD='2026-12-07';
+const BUILD='2026-12-08';
 const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function stamp(){const ft=document.querySelector('footer');if(!ft)return;const m=BUILD.split('-');const label='آخر تحديث: '+String(+m[2])+' '+MONTHS[+m[1]-1]+' '+m[0];ft.innerHTML=ft.innerHTML.replace(/آخر تحديث:[^<·]*/,label)}
 function addSocial(){const ft=document.querySelector('footer');if(!ft||/تابعنا/.test(ft.textContent))return;const sp=document.createElement('p');sp.className='social';sp.style.cssText='margin:6px 0 0';sp.innerHTML='تابعنا: <a href="https://www.youtube.com/@aba-alsadq-alahmdy" rel="me noopener">يوتيوب</a> · <a href="https://www.tiktok.com/@aba.alsadq.alahmdy" rel="me noopener">تيك توك</a> · <a href="https://www.facebook.com/aba.alsadq.alahmdy.2025" rel="me noopener">فيسبوك</a>';ft.appendChild(sp)}
@@ -57,6 +57,7 @@ function hint(){
 }
 function show(){
  if(bar||!ev||dismissed())return;
+ if(/^\/(tool|sound)\.html/.test(location.pathname))return;
  bar=document.createElement('div');bar.setAttribute('role','region');bar.setAttribute('aria-label','تثبيت التطبيق');
  bar.style.cssText='position:fixed;bottom:84px;inset-inline-start:12px;z-index:60;display:flex;gap:6px;align-items:center;background:#2a2018;color:#fbf8f4;border-radius:12px;padding:6px 8px;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:inherit';
  var b=document.createElement('button');b.type='button';b.textContent='ثبّت التطبيق';
