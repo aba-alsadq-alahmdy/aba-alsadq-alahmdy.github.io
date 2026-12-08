@@ -213,17 +213,47 @@ function render(R,out){
 function status(m){var s=document.getElementById('snStatus');if(s)s.textContent=m;}
 function run(buf){
  var out=document.getElementById('snOut');status('جارٍ التحليل. قد يستغرق عدة ثوانٍ وقد تتوقف الصفحة لحظات.');out.textContent='';
- setTimeout(function(){try{var x=mix(buf,180);if(buf.length/buf.sampleRate>180)status('حُلّلت أول 3 دقائق فقط.');else status('تم التحليل.');
+ setTimeout(function(){try{var x=mix(buf,180);if(buf.__skipped)status('حُلّلت أجزاء من الملف: تعذّرت قراءة بعض أجزائه.');else if(buf.length/buf.sampleRate>180)status('حُلّلت أول 3 دقائق فقط.');else status('تم التحليل.');
   var R=analyze(x,buf.sampleRate);render(R,out);if(window.SOUNDEXT){try{window.SOUNDEXT.renderWide(x,buf.sampleRate,out);}catch(e2){}}if(window.SOUNDSAFE&&window.SOUNDEXT){try{window.SOUNDSAFE.render(x,buf.sampleRate,out,window.SOUNDEXT.welch,document.getElementById('snSum'));}catch(e3){}}var dt=document.getElementById('snDet');if(dt)dt.open=false;}catch(e){status('تعذّر التحليل: '+e.message);}},30);
+}
+function dClose(ctx){if(ctx&&ctx.close)ctx.close();}
+function dec(ctx,ab){return new Promise(function(res,rej){ctx.decodeAudioData(ab,res,rej);});}
+function tryNative(AC,ab){var ctx=new AC();return dec(ctx,ab).then(function(b){dClose(ctx);return b;},function(e){dClose(ctx);throw e;});}
+function tryLow(ab){var ctx=new OfflineAudioContext(1,1,22050);return dec(ctx,ab);}
+function tryChunked(AC,blob){
+ var CS=4*1048576,rate=22050,got=[],secs=0,i=0,skipped=0;
+ function fin(){
+  if(secs<20)throw new Error('nodecode');
+  var total=0;got.forEach(function(d){total+=d.length;});
+  var ctx=new AC(),b=ctx.createBuffer(1,total,rate),o=0,out=b.getChannelData(0);
+  got.forEach(function(d){out.set(d,o);o+=d.length;});dClose(ctx);b.__skipped=skipped;return b;
+ }
+ function next(){
+  if(i*CS>=blob.size||secs>=200)return fin();
+  var part=blob.slice(i*CS,(i+1)*CS);i++;
+  return part.arrayBuffer().then(function(ab){return tryLow(ab);}).then(function(b){
+   if(b.numberOfChannels>0){var d=b.getChannelData(0);got.push(d);secs+=d.length/rate;}
+   return next();
+  },function(){skipped++;return next();});
+ }
+ return next();
 }
 function decodeBlob(blob){
  var MB=1048576;
- if(blob.size>60*MB){status('الملف كبير جدًا ('+Math.round(blob.size/MB)+' ميجابايت) ولن يتحمله الهاتف. اقصّ منه مقطعًا قصيرًا (دقيقة إلى ثلاث دقائق) وارفعه.');return;}
+ if(blob.size>60*MB){status('الملف كبير جدًا ('+Math.round(blob.size/MB)+' ميغابايت) ولن يتحمله الهاتف. قصّ منه مقطعًا قصيرًا (دقيقة إلى ثلاث دقائق) وارفعه.');return;}
  var big=blob.size>25*MB;
  var AC=window.AudioContext||window.webkitAudioContext;if(!AC){status('المتصفح لا يدعم تحليل الصوت.');return;}
- status(big?'الملف كبير: تُقرأ كل مادته أولًا ثم تُحلَّل أول 3 دقائق فقط، وقد يتوقف الهاتف لحظات أو يتعذّر. الأفضل قصّ مقطع أقصر.':'جارٍ قراءة الملف كاملًا ثم تُحلَّل أول 3 دقائق منه. قد يستغرق ذلك عدة ثوانٍ وقد تتوقف الصفحة لحظات.');
- blob.arrayBuffer().then(function(ab){var ctx=new AC();return new Promise(function(res,rej){ctx.decodeAudioData(ab,res,rej);}).then(function(b){ctx.close&&ctx.close();return b;});})
- .then(run).catch(function(){status('لم يستطع المتصفح قراءة هذا الملف. جرّب WAV أو MP3 أو M4A.');});
+ status(big?'الملف كبير، قد تتوقف الصفحة لحظات. إن تعذّرت القراءة المعتادة نجرّب تلقائيًا قراءة أخف ثم قراءة مقطّعة.':'جارٍ قراءة الملف. قد يستغرق ذلك عدة ثوانٍ وقد تتوقف الصفحة لحظات.');
+ blob.arrayBuffer().then(function(ab){
+  return tryNative(AC,ab).catch(function(){
+   status('القراءة المعتادة تعذّرت، نجرّب قراءة أخف…');
+   return blob.arrayBuffer().then(function(ab2){return tryLow(ab2);}).catch(function(){
+    status('نجرّب قراءته مقطّعًا…');
+    return tryChunked(AC,blob);
+   });
+  });
+ },function(){status('لم يستطع المتصفح أخذ الملف من مكانه في الجهاز. إن كان محفوظًا في سحابة فنزّله إلى الهاتف أولًا ثم اختره.');throw 'quiet';})
+ .then(run).catch(function(e){if(e==='quiet')return;status('وصل الملف ('+Math.max(1,Math.round(blob.size/MB))+' ميغابايت) لكن المتصفح عجز عن فكّ صوته بثلاث طرق. قد يكون طويلًا جدًا أو تالفًا أو محميًّا. قصّ منه دقيقة إلى ثلاث دقائق واحفظه MP3 أو WAV ثم ارفعه.');});
 }
 var rec=null,chunks=[],stream=null;
 function toggleRec(btn){
@@ -238,8 +268,12 @@ function toggleRec(btn){
 }
 document.addEventListener('DOMContentLoaded',function(){
  var f=document.getElementById('snFile');if(!f)return;
- f.onchange=function(){if(f.files&&f.files[0])decodeBlob(f.files[0]);};
+ var picked=null;
+ f.onchange=function(){
+  if(f.files&&f.files[0]){picked=f.files[0];var o=document.getElementById('snOut');if(o)o.textContent='';status('الملف جاهز، اضغط «حلل المقطع» للبدء.');}
+ };
  document.getElementById('snRec').onclick=function(){toggleRec(this);};
+ var g=document.getElementById('snGo');if(g)g.onclick=function(){if(picked)decodeBlob(picked);else status('اختر ملفًا أولًا من الزر بالأعلى.');};
 });
-window.__sound={spectrum:spectrum,peaks:peaks,bandEnergy:bandEnergy,pitchTrack:pitchTrack,pitchStats:pitchStats,analyze:analyze,render:render,SOL:SOL,noteName:noteName};
+window.__sound={spectrum:spectrum,peaks:peaks,bandEnergy:bandEnergy,pitchTrack:pitchTrack,pitchStats:pitchStats,analyze:analyze,render:render,SOL:SOL,noteName:noteName,decodeBlob:decodeBlob,decodeChunked:function(blob){var AC=window.AudioContext||window.webkitAudioContext;return tryChunked(AC,blob);}};
 })();
