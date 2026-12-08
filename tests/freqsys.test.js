@@ -16,6 +16,10 @@ D.systems.forEach(s=>{const neg=s.entries.some(e=>e.valence==='negative');
  s.entries.forEach(e=>{chk(e.valence==='positive'||e.valence==='negative','valence '+s.id+' '+e.f);
   const txt=(e.claim||'')+' '+(e.body||'');
   if(/ضرر|يضر|مضر|خطر|سلبي(?!ة)|يؤذي|أذى/.test(txt)&&e.valence!=='negative')chk(false,'harm wording in '+s.id+' '+e.f+': set valence negative and negative_stated true, or reword');});});
+// the page summary's "no harm stated" lines are static text: fail if any table later states harm
+{const html=fs.readFileSync(root+'/frequency-systems.html','utf8'),m=html.match(/id="sxSum"[\s\S]*?<\/div>/);
+ chk(!!m,'sxSum block missing');
+ if(m&&D.systems.some(s=>s.negative_stated))chk(!/لا ضرر مذكور|لم نجد في الجداول الثلاثة ضررًا/.test(m[0]),'sxSum says no harm but a table states harm: update the summary');}
 const soma=D.systems[0].entries.map(e=>e.f).join();chk(soma==='174,285,396,417,528,639,741,852,963','soma list');
 chk(D.systems[1].entries.map(e=>e.f).join()==='256,288,320,341.3,384,426.7,480','goldman list');
 chk(D.systems[2].entries.map(e=>e.f).join()==='126.22,136.1,141.27,172.86,194.18,210.42,221.23','cousto list');

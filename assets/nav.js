@@ -37,7 +37,22 @@ function addSocial(){const ft=document.querySelector('footer');if(!ft||/تابع
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){stamp();addSocial()});else{stamp();addSocial()}
 })();
 
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
+if('serviceWorker' in navigator){
+ /* إن وُجد عامل خدمة سابق ثم تسلّم عامل جديد، نعرض شريط «تم التحديث» مع زر إعادة التحميل (لا نعيد التحميل تلقائيًا كي لا يضيع ما يفعله القارئ). */
+ var hadCtl=!!navigator.serviceWorker.controller,shown=false;
+ navigator.serviceWorker.addEventListener('controllerchange',function(){
+  if(!hadCtl||shown)return;shown=true;
+  var d=document.createElement('div');d.setAttribute('role','status');
+  d.style.cssText='position:fixed;top:8px;inset-inline:8px;z-index:70;display:flex;gap:8px;align-items:center;justify-content:space-between;background:#2a2018;color:#fbf8f4;border-radius:12px;padding:6px 10px;box-shadow:0 2px 10px rgba(0,0,0,.35);font-size:16px';
+  var s=document.createElement('span');s.textContent='تم التحديث. أعد تحميل الصفحة لترى الجديد.';
+  var b=document.createElement('button');b.type='button';b.textContent='أعد التحميل';b.style.cssText='font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:0;border-radius:8px;background:#d9b45a;color:#2a2018;cursor:pointer';
+  b.onclick=function(){location.reload()};
+  var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','إغلاق');x.textContent='×';x.style.cssText='font:inherit;font-size:20px;min-width:44px;min-height:44px;border:0;background:transparent;color:#fbf8f4;cursor:pointer';
+  x.onclick=function(){d.remove()};
+  d.appendChild(s);d.appendChild(b);d.appendChild(x);(document.body||document.documentElement).appendChild(d);
+ });
+ window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').then(function(r){try{r.update()}catch(e){}}).catch(function(){})});
+}
 
 /* زر «ثبّت التطبيق»: لا يظهر إلا إذا أطلق المتصفح beforeinstallprompt. عائم (لا يحرّك الصفحة)، ويظهر مرة واحدة فقط ثم يُخفى أسبوعين (عند أول ظهور أو عند الإغلاق)، ولا يظهر في صفحات القراءة الطويلة. */
 (function(){

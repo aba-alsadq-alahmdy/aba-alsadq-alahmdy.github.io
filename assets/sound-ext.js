@@ -146,9 +146,9 @@ function renderWide(x,sr,out){
  s.appendChild(el('p','','توزيع الطاقة على نطاقات الصوت:'));
  s.appendChild(table(['النطاق (هرتز)','الوصف','نسبة الطاقة'],bs.map(function(b){return [b.lo+' إلى '+b.hi,b.name,b.share===null?'خارج مدى هذا الملف':((b.share*100).toFixed(1)+'%'+(b.cut?' (حتى '+Math.round(fm)+')':''))];})));
  s.appendChild(el('p','src','حدود المعنى: ميكروفون الهاتف يضعف عند طرفي هذا المدى، فالنسب عند أقل من 60 هرتز وفوق 6 آلاف هرتز أقل دقة من وسطه. قياس لهذا المقطع فقط، ولا يدل على أثر في الجسد أو النفس.'));
- var last=out.lastChild;if(last&&last.className==='note')out.insertBefore(s,last);else out.appendChild(s);
+ var dbd=document.getElementById('snDetBody');if(dbd)dbd.appendChild(s);else{var last=out.lastChild;if(last&&last.className==='note')out.insertBefore(s,last);else out.appendChild(s);}
  var draw=function(){plot(cv,sp,FLO,fm,{log:true,ticks:LOGTICKS.filter(function(t){return t[0]<=fm;}),xlabel:'التردد بالهرتز'});};
- draw();window.addEventListener('resize',draw);
+ draw();window.addEventListener('resize',function(){if(cv.parentNode&&cv.parentNode.clientWidth)draw();});
  return {sp:sp,peaks:pk,bands:bs};
 }
 function status(m){var s=document.getElementById('sxStatus');if(s)s.textContent=m;}

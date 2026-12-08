@@ -1,7 +1,7 @@
-/* لتحديث كل الذاكرة في إصدار قادم: ارفع رقم CACHE (الآن v4 إلى v5)؛ القديم يُحذف عند التفعيل.
+/* لتحديث كل الذاكرة في إصدار قادم: ارفع رقم CACHE (الآن v5 إلى v6)؛ القديم يُحذف عند التفعيل.
    أبا الصادق الأحمدي — عامل الخدمة: يجعل الموقع قابلاً للتثبيت كتطبيق ويعمل دون اتصال.
-   الصفحات: الشبكة أولاً ثم الذاكرة (لتصل التحديثات فورًا). الملفات الثابتة: الذاكرة أولاً. */
-const CACHE='sabr-pwa-v5';
+   الصفحات وملفات js وcss والبيانات: الشبكة أولاً (4 ثوانٍ) ثم الذاكرة، فتصل التحديثات دون مسح شيء. الصور والخطوط فقط: الذاكرة أولاً. */
+const CACHE='sabr-pwa-v6';
 const CORE=[
  '/',
  '/index.html',
@@ -9,7 +9,7 @@ const CORE=[
  '/manifest.webmanifest',
  '/assets/site.css?v=13',
  '/assets/fonts.css',
- '/assets/nav.js?v=17',
+ '/assets/nav.js?v=18',
  '/assets/logo.svg?v=2',
  '/assets/icon-192.png',
  '/assets/icon-512.png'
@@ -33,7 +33,7 @@ self.addEventListener('fetch',e=>{
    let done=false;
    const fallback=()=>caches.match(r).then(m=>m||caches.match('/offline.html'));
    const t=setTimeout(()=>{if(!done){done=true;fallback().then(resolve)}},4000);
-   fetch(r).then(res=>{
+   fetch(r.url,{cache:'no-cache',credentials:'same-origin'}).then(res=>{
     if(done)return;
     done=true;clearTimeout(t);
     if(res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp));}
@@ -42,7 +42,7 @@ self.addEventListener('fetch',e=>{
   }));
   return;
  }
- const stat=u.search.indexOf('v=')>-1||r.destination==='image'||r.destination==='font';
+ const stat=r.destination==='image'||r.destination==='font';
  if(stat){
   e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{
    if(res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp));}
@@ -50,12 +50,12 @@ self.addEventListener('fetch',e=>{
   })));
   return;
  }
- /* بيانات وملفات بلا رقم إصدار (مثل فهرس البحث): الشبكة أولاً (4 ثوانٍ) حتى لا يعلق محتوى قديم */
+ /* js وcss وبيانات (مثل فهرس البحث): الشبكة أولاً (4 ثوانٍ) حتى لا يعلق محتوى قديم، مع الرجوع للذاكرة دون اتصال */
  e.respondWith(new Promise(resolve=>{
   let done=false;
   const fb=()=>caches.match(r).then(m=>m||Response.error());
   const t=setTimeout(()=>{if(!done){done=true;fb().then(resolve)}},4000);
-  fetch(r).then(res=>{
+  fetch(r,{cache:'no-cache'}).then(res=>{
    if(done)return;
    done=true;clearTimeout(t);
    if(res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp));}
