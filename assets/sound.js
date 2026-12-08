@@ -148,7 +148,18 @@ function render(R,out){
  var t4=el('table');var h4=el('tr');['التردد','نسبة الطاقة','البروز عمّا حوله (ديسيبل)'].forEach(function(h){h4.appendChild(el('th','',h));});t4.appendChild(h4);
  R.sol.forEach(function(b){var r=el('tr');r.appendChild(el('td','',String(b.f)));r.appendChild(el('td','',(b.share*100).toFixed(2)+'%'));r.appendChild(el('td','',b.db===null?'-':f1(b.db)));t4.appendChild(r);});
  var tw4=el('div','tblw');tw4.appendChild(t4);s4.appendChild(tw4);
- s4.appendChild(el('p','src','القياس حقيقة عن هذا المقطع. أما الفوائد التي تُنسب لهذه الترددات (إصلاح الحمض النووي، التحرر من الذنب، إلخ) فادعاءات شعبية لم تثبت علميًا، ولا ندّعي هنا أثرًا لأي تردد. تردد قوي قرب 528 يعني فقط أن النغمة قريبة من ذلك الرقم، وقد يحدث صدفة لأن النغمات متصلة وليست أرقامًا منفصلة.'));out.appendChild(s4);
+ s4.appendChild(el('p','src','القياس حقيقة عن هذا المقطع. أما الفوائد التي تُنسب لهذه الترددات (إصلاح الحمض النووي، التحرر من الذنب، إلخ) فادعاءات أصحابها، ولم نفتح ما يثبتها علميًا، ولا ندّعي هنا أثرًا لأي تردد. تردد قوي قرب 528 يعني فقط أن النغمة قريبة من ذلك الرقم، وقد يحدث صدفة لأن النغمات متصلة وليست أرقامًا منفصلة.'));out.appendChild(s4);
+ if(window.FREQSYS){
+  var s5=el('div','rdsec');s5.appendChild(el('h4','','5. أين تقع ترددات مقطعك في جداول المؤلفين؟'));
+  var L5=[];
+  if(R.peaks[0])L5.push({label:'الأقوى في الطيف',f:R.peaks[0].f});
+  if(R.peaks[1])L5.push({label:'الثاني في القوة',f:R.peaks[1].f});
+  if(R.peaks[2])L5.push({label:'الثالث في القوة',f:R.peaks[2].f});
+  if(st.mean)L5.push({label:'متوسط النغمة الأساسية',f:st.mean});
+  if(L5.length){s5.appendChild(window.FREQSYS.section(L5));s5.appendChild(el('p','src','القمم الثانوية غالبًا مضاعفات للنغمة الأساسية، فلا تُعدّ ترددات منفصلة. الجداول وما ينسب إليها بتفصيله ومصادره في صفحة '));var lk=el('a','','أنظمة الترددات والشاكرات');lk.href='/frequency-systems.html';s5.lastChild.appendChild(lk);}
+  else s5.appendChild(el('p','src','لا توجد ترددات قوية كافية للمطابقة.'));
+  out.appendChild(s5);
+ }
  out.appendChild(el('div','note','قياسات رياضية للصوت المرفوع فقط. لا تُرفع الملفات ولا تُحفظ، والتحليل يجري داخل متصفحك. لا تقدّم هذه الأداة علاجًا ولا تشخيصًا.'));
  drawSpectrum(cv,R);drawPitch(cv2,R);
  var rs=function(){drawSpectrum(cv,R);drawPitch(cv2,R);};window.onresize=rs;
