@@ -138,6 +138,7 @@ function box(title){var d=el('div','rdsec');d.appendChild(el('h4','',title));ret
 function renderWide(x,sr,out){
  var fm=fmaxFor(sr),sp=welch(x,sr,32768,1),pk=widePeaks(sp,8,FLO,fm,0.03).filter(function(p){return p.db>-60;}),bs=bandShares(sp,fm);
  var s=box('6. المدى الواسع: من 20 هرتز إلى '+(fm>=FHI?'20 ألف هرتز':Math.round(fm)+' هرتز (نصف معدل أخذ العينات في هذا الملف)'));
+ s.id='sxWide';var wlp=document.getElementById('snWideLine');if(wlp&&pk[0])wlp.textContent='أقوى تردد في المدى كله (من 20 هرتز إلى '+(fm>=FHI?'20 ألف':Math.round(fm))+' هرتز): حول '+f1(pk[0].f)+' هرتز (التفصيل في القسم 6).';
  s.appendChild(el('p','','المحور الأفقي: التردد بالهرتز على مقياس لوغاريتمي (المسافات المتساوية تعني تضاعف التردد، فتتسع الترددات المنخفضة). المحور الرأسي: القوة بالديسيبل نسبةً إلى أقوى نقطة (الصفر هو الأقوى). كيف تقرؤه: القمم العالية هي ترددات مسيطرة، والخط المنخفض الممتد هو الخلفية.'));
  var cw=el('div','cvwrap'),cv=el('canvas');cv.setAttribute('role','img');cv.setAttribute('aria-label','رسم الطيف على مقياس لوغاريتمي من 20 هرتز إلى 20 ألف هرتز');cw.appendChild(cv);s.appendChild(cw);
  s.appendChild(el('p','','أقوى القمم في المدى كله:'));

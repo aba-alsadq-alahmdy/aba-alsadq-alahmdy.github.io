@@ -67,5 +67,22 @@ function section(list,opts){
  wrap.setList=function(l){list=l;draw();};
  return wrap;
 }
-window.FREQSYS={data:D,nearest:nearest,within:within,body:body,section:section};
+// per-author description of a measured frequency, within a tolerance (percent)
+function describe(f,tol){
+ return D.systems.map(function(s){
+  var n=nearest(s,f),ok=within(n,tol),e=n.e;
+  return {id:s.id,short:s.short,ok:ok,near:e.f,nearName:e.name,pct:n.pct,
+   chakra:ok?(e.unnamed?'لم يسمِّ المصدر الشاكرا':(e.chakra?chakraShort(e.chakra):'')):'',
+   body:ok?(e.body||''):'',claim:ok?e.claim:'',valence:ok?e.valence:'',unnamed:!!e.unnamed};
+ });
+}
+// how many of the measured frequencies fall near entries the author states as positive, none, or negative
+function tally(freqs,tol){
+ return D.systems.map(function(s){
+  var r={id:s.id,short:s.short,total:freqs.length,pos:0,none:0,neg:0,negStated:!!s.negative_stated};
+  freqs.forEach(function(f){var n=nearest(s,f);if(!within(n,tol))r.none++;else if(n.e.valence==='negative')r.neg++;else r.pos++;});
+  return r;
+ });
+}
+window.FREQSYS={data:D,nearest:nearest,within:within,body:body,section:section,describe:describe,tally:tally,diffText:diffText};
 })();

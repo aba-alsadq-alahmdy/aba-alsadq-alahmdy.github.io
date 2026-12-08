@@ -76,6 +76,8 @@ function pitchStats(tr){
  return {voiced:v.length/tr.length,n:v.length,mean:m/v.length,median:q(0.5),lo:q(0.05),hi:q(0.95)};
 }
 var NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+var NAR=['دو','دو دييز','ري','ري دييز','مي','فا','فا دييز','صول','صول دييز','لا','لا دييز','سي'];
+function noteAr(f){if(!f)return '';var x=69+12*Math.log2(f/440),m=Math.round(x),c=Math.round(100*(x-m));return NAR[((m%12)+12)%12]+' في الأوكتاف '+(Math.floor(m/12)-1)+'، '+(c>=0?'أعلى':'أدنى')+' بنحو '+Math.abs(c)+' سنتًا';}
 function noteName(f){if(!f)return '';var m=Math.round(69+12*Math.log2(f/440)),c=Math.round(100*(69+12*Math.log2(f/440)-m));return NOTES[((m%12)+12)%12]+(Math.floor(m/12)-1)+(c>=0?' +':' ')+c+' cents';}
 function analyze(x,sr){
  var sp=spectrum(x,sr);
@@ -121,14 +123,56 @@ function drawPitch(c,R){
 }
 function render(R,out){
  out.textContent='';
- var sm=el('div','note');sm.appendChild(el('b','','الخلاصة: '));
  var st=pitchStats(R.track);
- var tx='مدة المقطع '+f1(R.seconds)+' ثانية. ';
- if(st.mean)tx+='النغمة الأساسية تتراوح غالبًا بين '+Math.round(st.lo)+' و'+Math.round(st.hi)+' هرتز، ومتوسطها '+Math.round(st.mean)+' هرتز. ';
- else tx+='لم نجد نغمة أساسية واضحة (قد يكون الصوت ضجيجًا أو متعدد الأصوات). ';
- if(R.peaks.length)tx+='أقوى تردد في الطيف حول '+Math.round(R.peaks[0].f)+' هرتز. ';
- tx+='هذه قياسات للصوت نفسه، ولا تدل على أثر في الجسد أو النفس.';
- sm.appendChild(document.createTextNode(tx));out.appendChild(sm);
+ var sm=el('div','note sumbox');sm.id='snSum';sm.appendChild(el('h3','','الخلاصة'));
+ function ln(lab,val){var p=el('p','sl');p.appendChild(el('b','',lab));var bd=document.createElement('bdi');bd.setAttribute('dir','ltr');bd.textContent=val;p.appendChild(bd);return p;}
+ sm.appendChild(el('p','sl','مدة المقطع: '+f1(R.seconds)+' ثانية.'));
+ if(st.mean){sm.appendChild(el('p','sl','النغمة الأساسية: تتراوح غالبًا بين '+Math.round(st.lo)+' و'+Math.round(st.hi)+' هرتز، وأقرب نغمة موسيقية لمتوسطها: '+noteAr(st.mean)+' (السنت موضّح في القسم 2).'));
+  sm.appendChild(el('p','sl','متوسط النغمة الأساسية: '+Math.round(st.mean)+' هرتز.'));}
+ else sm.appendChild(el('p','sl','لم نجد نغمة أساسية واضحة (قد يكون الصوت ضجيجًا أو متعدد الأصوات).'));
+ if(R.peaks.length)sm.appendChild(el('p','sl','أقوى تردد في الطيف (من 50 إلى 2000 هرتز): حول '+Math.round(R.peaks[0].f)+' هرتز.'));
+ var wl=el('p','sl');wl.id='snWideLine';sm.appendChild(wl);
+ var L5=[];
+ if(R.peaks[0])L5.push({label:'أقوى تردد في الطيف',f:R.peaks[0].f});
+ if(R.peaks[1])L5.push({label:'ثاني أقوى تردد',f:R.peaks[1].f});
+ if(R.peaks[2])L5.push({label:'ثالث أقوى تردد',f:R.peaks[2].f});
+ if(st.mean)L5.push({label:'متوسط النغمة الأساسية',f:st.mean});
+ if(window.FREQSYS&&L5.length){
+  sm.appendChild(el('h4','','ما ينسبه كل مؤلف لهذه الترددات'));
+  sm.appendChild(el('p','src','هذه أقوال المؤلفين عن جداولهم لا أقوالنا. نأخذ لكل تردد أقرب رقم في جدول كل مؤلف، ونعرض ما يقوله إن وقع ضمن الهامش المختار. حيث لا يذكر المؤلف شيئًا نكتب «لا يوجد مصدر».'));
+  var lab=el('label','','الهامش المسموح: ');lab.setAttribute('for','snTol');var sel=el('select');sel.id='snTol';
+  [[1.5,'±1.5% (الأضيق)'],[3,'±3%'],[6,'±6% (الأوسع)']].forEach(function(v){var o=el('option','',v[1]);o.value=v[0];if(v[0]===3)o.selected=true;sel.appendChild(o);});
+  var tp=el('p','sl');tp.appendChild(lab);tp.appendChild(sel);sm.appendChild(tp);
+  var box=el('div','');box.setAttribute('aria-live','polite');sm.appendChild(box);
+  var drawAttr=function(){
+   box.textContent='';var tol=parseFloat(sel.value);
+   L5.forEach(function(it){
+    var q=el('div','sfq');q.appendChild(el('b','',it.label+': '+f1(it.f)+' هرتز'));
+    window.FREQSYS.describe(it.f,tol).forEach(function(d){
+     var pp=el('p','au');pp.appendChild(el('b','','بحسب '+d.short+': '));
+     if(!d.ok){pp.appendChild(document.createTextNode('لا مدخل قريب ضمن ±'+tol+'% (أقرب رقم في جدوله '+d.near+' هرتز، الفرق '+(Math.round(d.pct*10)/10)+'%).'));}
+     else{
+      var t='الشاكرا: '+(d.chakra||'لا يوجد مصدر')+'. الجسد أو الدماغ: '+(d.body||'لا يوجد مصدر')+'. ما ينسبه: '+d.claim+'. ضرر منسوب: لا يوجد مصدر. (أقرب رقم في جدوله '+d.near+' هرتز، الفرق '+(Math.round(d.pct*10)/10)+'%.)';
+      pp.appendChild(document.createTextNode(t));
+     }
+     q.appendChild(pp);
+    });
+    box.appendChild(q);
+   });
+   var tt=window.FREQSYS.tally(L5.map(function(i){return i.f;}),tol),qq=el('div','sfq');qq.appendChild(el('b','','الإجمالي بحسب كل جدول'));
+   tt.forEach(function(r){var pp=el('p','au');pp.appendChild(el('b','','بحسب جدول '+r.short+': '));
+    pp.appendChild(document.createTextNode('من '+r.total+' ترددات قيست: '+r.pos+' قرب مدخل في جدول المؤلف، و'+r.none+' بلا مدخل قريب، و'+r.neg+' قرب مدخل يذكر له المؤلف ضررًا'+(r.negStated?'.':' (لا يذكر المؤلف ضررًا لأي تردد في جدوله).')));qq.appendChild(pp);});
+   qq.appendChild(el('p','src','هذا عدّ لمطابقات الأرقام مع جدول كل مؤلف فقط. لا يوجد مصدر يقيّم مقطعًا كاملًا، فلا نحكم بأن المقطع نافع أو ضار، ولا نقول إن لأي تردد أثرًا.'));
+   qq.appendChild(el('p','src','لا يذكر أي من الجداول الثلاثة ضررًا لأي تردد.'));
+   box.appendChild(qq);
+  };
+  sel.addEventListener('change',drawAttr);drawAttr();
+ }
+ var nav=el('p','sl');nav.appendChild(document.createTextNode('انتقل إلى: '));
+ [['#sxWide','المدى الواسع (20 هرتز إلى 20 ألف)'],['#sxBox','غرفة هادئة واهتزاز الهاتف'],['#sn5','جداول المؤلفين بالتفصيل']].forEach(function(l,i){if(i)nav.appendChild(document.createTextNode(' · '));var a=el('a','',l[1]);a.href=l[0];nav.appendChild(a);});
+ sm.appendChild(nav);
+ sm.appendChild(el('p','src','هذه قياسات للصوت نفسه، ولا تدل على أثر في الجسد أو النفس. الجداول التفصيلية أدناه.'));
+ out.appendChild(sm);
  var s1=el('div','rdsec');s1.appendChild(el('h4','','1. طيف الترددات'));
  s1.appendChild(el('p','','المحور الأفقي: التردد بالهرتز (50 إلى 1200؛ الأرقام عند 400 و800). المحور الرأسي: القوة بالديسيبل بالنسبة لأقوى نقطة (0). الخطوط المتقطعة الذهبية عند ترددات السولفيج التسعة.'));
  var c1=el('div','cvwrap');var cv=el('canvas');cv.setAttribute('role','img');cv.setAttribute('aria-label','رسم طيف الترددات');c1.appendChild(cv);s1.appendChild(c1);out.appendChild(s1);
@@ -150,7 +194,7 @@ function render(R,out){
  var tw4=el('div','tblw');tw4.appendChild(t4);s4.appendChild(tw4);
  s4.appendChild(el('p','src','القياس حقيقة عن هذا المقطع. أما الفوائد التي تُنسب لهذه الترددات (إصلاح الحمض النووي، التحرر من الذنب، إلخ) فادعاءات أصحابها، ولم نفتح ما يثبتها علميًا، ولا ندّعي هنا أثرًا لأي تردد. تردد قوي قرب 528 يعني فقط أن النغمة قريبة من ذلك الرقم، وقد يحدث صدفة لأن النغمات متصلة وليست أرقامًا منفصلة.'));out.appendChild(s4);
  if(window.FREQSYS){
-  var s5=el('div','rdsec');s5.appendChild(el('h4','','5. أين تقع ترددات مقطعك في جداول المؤلفين؟'));
+  var s5=el('div','rdsec');s5.id='sn5';s5.appendChild(el('h4','','5. أين تقع ترددات مقطعك في جداول المؤلفين؟'));
   var L5=[];
   if(R.peaks[0])L5.push({label:'الأقوى في الطيف',f:R.peaks[0].f});
   if(R.peaks[1])L5.push({label:'الثاني في القوة',f:R.peaks[1].f});
