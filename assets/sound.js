@@ -168,7 +168,7 @@ function status(m){var s=document.getElementById('snStatus');if(s)s.textContent=
 function run(buf){
  var out=document.getElementById('snOut');status('جارٍ التحليل. قد يستغرق عدة ثوانٍ وقد تتوقف الصفحة لحظات.');out.textContent='';
  setTimeout(function(){try{var x=mix(buf,180);if(buf.length/buf.sampleRate>180)status('حُلّلت أول 3 دقائق فقط.');else status('تم التحليل.');
-  var R=analyze(x,buf.sampleRate);render(R,out);}catch(e){status('تعذّر التحليل: '+e.message);}},30);
+  var R=analyze(x,buf.sampleRate);render(R,out);if(window.SOUNDEXT){try{window.SOUNDEXT.renderWide(x,buf.sampleRate,out);}catch(e2){}}}catch(e){status('تعذّر التحليل: '+e.message);}},30);
 }
 function decodeBlob(blob){
  var MB=1048576;
