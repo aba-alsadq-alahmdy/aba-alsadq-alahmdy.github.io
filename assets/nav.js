@@ -39,7 +39,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
 
-/* زر «ثبّت التطبيق»: لا يظهر إلا إذا أطلق المتصفح beforeinstallprompt. عائم (لا يحرّك الصفحة)، ويُخفى أسبوعين بعد الإغلاق. */
+/* زر «ثبّت التطبيق»: لا يظهر إلا إذا أطلق المتصفح beforeinstallprompt. عائم (لا يحرّك الصفحة)، ويظهر مرة واحدة فقط ثم يُخفى أسبوعين (عند أول ظهور أو عند الإغلاق)، ولا يظهر في صفحات القراءة الطويلة. */
 (function(){
 var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 var inApp=/; wv\)/.test(navigator.userAgent)||!!window.Capacitor;
@@ -57,7 +57,7 @@ function hint(){
 }
 function show(){
  if(bar||!ev||dismissed())return;
- if(/^\/(tool|sound)\.html/.test(location.pathname))return;
+ if(/^\/(tool|sound|frequency-systems|frequencies|geomancy|library|lesson-[^\/]*|chakras?(-[^\/]*)?|alchemy(-[^\/]*)?|abumashar(-[^\/]*)?|sources(-[^\/]*)?|music-healing|heart-nadis|prana|energy|dowsing|pendulum|astrology|huruf|corrections|data|articles?(-[^\/]*)?)(\.html|\/|$)/.test(location.pathname))return;
  bar=document.createElement('div');bar.setAttribute('role','region');bar.setAttribute('aria-label','تثبيت التطبيق');
  bar.style.cssText='position:fixed;bottom:84px;inset-inline-start:12px;z-index:60;display:flex;gap:6px;align-items:center;background:#2a2018;color:#fbf8f4;border-radius:12px;padding:6px 8px;box-shadow:0 2px 10px rgba(0,0,0,.35);font-family:inherit';
  var b=document.createElement('button');b.type='button';b.textContent='ثبّت التطبيق';
@@ -67,6 +67,7 @@ function show(){
  b.onclick=function(){var e=ev;ev=null;bar.remove();bar=null;e.prompt();e.userChoice.then(function(){}).catch(function(){})};
  x.onclick=function(){try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}bar.remove();bar=null};
  bar.appendChild(b);bar.appendChild(x);document.body.appendChild(bar);
+ try{localStorage.setItem(KEY,String(Date.now()))}catch(e){}
 }
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;if(document.body)show();else document.addEventListener('DOMContentLoaded',show)});
 window.addEventListener('appinstalled',function(){ev=null;if(bar){bar.remove();bar=null}});

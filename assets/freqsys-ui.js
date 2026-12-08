@@ -84,5 +84,7 @@ function tally(freqs,tol){
   return r;
  });
 }
-window.FREQSYS={data:D,nearest:nearest,within:within,body:body,section:section,describe:describe,tally:tally,diffText:diffText};
+// the line under the tally: generated from the data, so it can never say 'no harm' for a table that states one
+function harmLine(){var st=D.systems.filter(function(s){return s.negative_stated});return st.length?'يذكر '+st.map(function(s){return s.short}).join(' و')+' ضررًا لبعض الترددات في جدوله.':'لا يذكر أي من الجداول الثلاثة ضررًا لأي تردد.'}
+window.FREQSYS={harmLine:harmLine,data:D,nearest:nearest,within:within,body:body,section:section,describe:describe,tally:tally,diffText:diffText};
 })();

@@ -1,7 +1,7 @@
 /* لتحديث كل الذاكرة في إصدار قادم: ارفع رقم CACHE (الآن v4 إلى v5)؛ القديم يُحذف عند التفعيل.
    أبا الصادق الأحمدي — عامل الخدمة: يجعل الموقع قابلاً للتثبيت كتطبيق ويعمل دون اتصال.
    الصفحات: الشبكة أولاً ثم الذاكرة (لتصل التحديثات فورًا). الملفات الثابتة: الذاكرة أولاً. */
-const CACHE='sabr-pwa-v4';
+const CACHE='sabr-pwa-v5';
 const CORE=[
  '/',
  '/index.html',
@@ -9,7 +9,7 @@ const CORE=[
  '/manifest.webmanifest',
  '/assets/site.css?v=13',
  '/assets/fonts.css',
- '/assets/nav.js?v=16',
+ '/assets/nav.js?v=17',
  '/assets/logo.svg?v=2',
  '/assets/icon-192.png',
  '/assets/icon-512.png'

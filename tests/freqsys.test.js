@@ -10,6 +10,12 @@ chk(D.systems.map(s=>s.id).join()==='soma,goldman,cousto','systems');
 chk(D.systems.map(s=>s.entries.length).join()==='9,7,7','entry counts');
 D.systems.forEach(s=>{chk(s.sources.length>0&&s.sources.every(x=>/^https:\/\//.test(x.u)&&x.ar),'sources '+s.id);chk(s.caveat.length>20,'caveat '+s.id);
  s.entries.forEach(e=>{chk(typeof e.f==='number'&&e.claim,'entry '+s.id+' '+e.f);});});
+// harm-statement guard: the "no harm stated" flag and footer line must follow the data
+D.systems.forEach(s=>{const neg=s.entries.some(e=>e.valence==='negative');
+ chk(!!s.negative_stated===neg,'negative_stated flag disagrees with entries for '+s.id);
+ s.entries.forEach(e=>{chk(e.valence==='positive'||e.valence==='negative','valence '+s.id+' '+e.f);
+  const txt=(e.claim||'')+' '+(e.body||'');
+  if(/ضرر|يضر|مضر|خطر|سلبي(?!ة)|يؤذي|أذى/.test(txt)&&e.valence!=='negative')chk(false,'harm wording in '+s.id+' '+e.f+': set valence negative and negative_stated true, or reword');});});
 const soma=D.systems[0].entries.map(e=>e.f).join();chk(soma==='174,285,396,417,528,639,741,852,963','soma list');
 chk(D.systems[1].entries.map(e=>e.f).join()==='256,288,320,341.3,384,426.7,480','goldman list');
 chk(D.systems[2].entries.map(e=>e.f).join()==='126.22,136.1,141.27,172.86,194.18,210.42,221.23','cousto list');

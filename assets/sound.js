@@ -163,7 +163,7 @@ function render(R,out){
    tt.forEach(function(r){var pp=el('p','au');pp.appendChild(el('b','','بحسب جدول '+r.short+': '));
     pp.appendChild(document.createTextNode('من '+r.total+' ترددات قيست: '+r.pos+' قرب مدخل في جدول المؤلف، و'+r.none+' بلا مدخل قريب، و'+r.neg+' قرب مدخل يذكر له المؤلف ضررًا'+(r.negStated?'.':' (لا يذكر المؤلف ضررًا لأي تردد في جدوله).')));qq.appendChild(pp);});
    qq.appendChild(el('p','src','هذا عدّ لمطابقات الأرقام مع جدول كل مؤلف فقط. لا يوجد مصدر يقيّم مقطعًا كاملًا، فلا نحكم بأن المقطع نافع أو ضار، ولا نقول إن لأي تردد أثرًا.'));
-   qq.appendChild(el('p','src','لا يذكر أي من الجداول الثلاثة ضررًا لأي تردد.'));
+   qq.appendChild(el('p','src',window.FREQSYS.harmLine()));
    box.appendChild(qq);
   };
   sel.addEventListener('change',drawAttr);drawAttr();
