@@ -75,6 +75,14 @@ function pitchStats(tr){
  var m=0;v.forEach(function(a){m+=a;});
  return {voiced:v.length/tr.length,n:v.length,mean:m/v.length,median:q(0.5),lo:q(0.05),hi:q(0.95)};
 }
+// A clean single tone above the tracker range (800 Hz) can read an octave low.
+// When nearly all spectral power sits at the dominant peak and that peak matches 2x the
+// measured fundamental, the dominant peak is the true fundamental. Returns null when no fix.
+function octaveFix(med,dom,share){
+ if(!med||!dom||share===undefined)return null;
+ if(share>=0.6&&Math.abs(2*med-dom)/dom<0.03)return dom;
+ return null;
+}
 var NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 var NAR=['دو','دو دييز','ري','ري دييز','مي','فا','فا دييز','صول','صول دييز','لا','لا دييز','سي'];
 function noteAr(f){if(!f)return '';var x=69+12*Math.log2(f/440),m=Math.round(x),c=Math.round(100*(x-m));return NAR[((m%12)+12)%12]+' في الأوكتاف '+(Math.floor(m/12)-1)+'، '+(c>=0?'أعلى':'أدنى')+' بنحو '+Math.abs(c)+' سنتًا';}
@@ -139,7 +147,7 @@ function render(R,out){
  var meas=[
   ['مدة المقطع','عدد القراءات الصوتية في الملف بعد فتحه، مقسومًا على عدد القراءات في الثانية، ويُحلَّل أول 180 ثانية كحد أقصى'],
   ['التردد الغالب','أقوى قمة في المسح الواسع (20 هرتز إلى 20 ألف) إن توفر، وإلا أقوى قمة في طيف 50 إلى 2000 هرتز'],
-  ['النغمة الأساسية','نقسم الصوت إلى مقاطع قصيرة ونبحث في كل مقطع عن أبرز دورة متكررة، ونأخذ الوسيط عبر الزمن (للمتخصصين: فرق الإشارة مع التطبيع التراكمي، مدى 65 إلى 800 هرتز)'],
+  ['النغمة الأساسية','نقسم الصوت إلى مقاطع قصيرة ونبحث في كل مقطع عن أبرز دورة متكررة، ونأخذ الوسيط عبر الزمن (للمتخصصين: فرق الإشارة مع التطبيع التراكمي، مدى 65 إلى 800 هرتز، مع تصحيح قراءة النغمة النقية إن ظهرت بنصف التردد الحقيقي (أي أوكتافًا أخفض)، وذلك من أقوى تردد فيها)'],
   ['أقرب نغمة موسيقية لمتوسطها','أقرب نغمة في السلم الموسيقي المعتدل (اثنتا عشرة نغمة متساوية البعد، ونغمة لا عند 440 هرتز) لمتوسط النغمة، مع مقدار البعد بالسنت'],
   ['متوسط النغمة الأساسية','متوسط قراءات المتتبع في النوافذ التي وُجدت فيها نغمة واضحة'],
   ['أقوى تردد في الطيف (50 إلى 2000 هرتز)','أعلى قمة في ذلك المدى من طيف الترددات المحسوب من المقطع'],
@@ -154,7 +162,7 @@ function render(R,out){
  if(window.FREQSYS&&L5.length){
   sm.appendChild(el('h4','','ما ينسبه كل مؤلف لهذه الترددات'));
   sm.appendChild(el('p','src','هذه أقوال المؤلفين عن جداولهم لا أقوالنا. نأخذ لكل تردد أقرب رقم في جدول كل مؤلف، ونعرض ما يقوله إن وقع ضمن الهامش المختار. حيث لا يذكر المؤلف شيئًا نكتب «لا يوجد مصدر».'));
-  sm.appendChild(el('p','src','طريقة القالب المختصر في الأعلى: لكل بند نأخذ أقرب رقم في جداولنا الثلاثة مجتمعة مهما كان بعيدًا، وننقل وصفه وتقييمه وشاكرته دون اسم صاحبه. نسبة القرب 100% عند التطابق التام وتنقص بانتظام كلما بَعُد الرقم: النسبة = 100 ÷ (1 + الفرق النسبي بالمئة)، بحد أدنى 1% مهما كان بعيدًا؛ فرق 1% يعطي 50%، وفرق 10% يعطي نحو 9%. التقييم (إيجابي أو سلبي) من خانة التقييم في بيانات الجدول، و«غير محدد» حين لا تقييم فيها. ومقدّر النغمة لا يتجاوز 800 هرتز، فما فوقه يظهر «غير محدد».'));
+  sm.appendChild(el('p','src','طريقة القالب المختصر في الأعلى: لكل بند نأخذ أقرب رقم في جداولنا الثلاثة مجتمعة مهما كان بعيدًا، وننقل وصفه وتقييمه وشاكرته دون اسم صاحبه. نسبة القرب 100% عند التطابق التام وتنقص بانتظام كلما بَعُد الرقم: النسبة = 100 ÷ (1 + الفرق النسبي بالمئة)، بحد أدنى 1% مهما كان بعيدًا؛ فرق 1% يعطي 50%، وفرق 10% يعطي نحو 9%. التقييم (إيجابي أو سلبي) من خانة التقييم في بيانات الجدول، و«غير محدد» حين لا تقييم فيها. ومقدّر النغمة لا يتجاوز 800 هرتز، فما فوقه يظهر «غير محدد»، إلا النغمة النقية الواحدة فتُصحَّح قراءتها تلقائيًا من أقوى تردد فيها.'));
   var lab=el('label','','الهامش المسموح: ');lab.setAttribute('for','snTol');var sel=el('select');sel.id='snTol';
   [[1.5,'±1.5% (الأضيق)'],[3,'±3%'],[6,'±6% (الأوسع)']].forEach(function(v){var o=el('option','',v[1]);o.value=v[0];if(v[0]===3)o.selected=true;sel.appendChild(o);});
   var tp=el('p','sl');tp.appendChild(lab);tp.appendChild(sel);sm.appendChild(tp);
@@ -198,7 +206,7 @@ function render(R,out){
  else s2.appendChild(el('p','','لم تُقاس نغمة أساسية ثابتة في هذا المقطع.'));
  var c2=el('div','cvwrap');var cv2=el('canvas');cv2.setAttribute('role','img');cv2.setAttribute('aria-label','رسم النغمة الأساسية عبر الزمن');c2.appendChild(cv2);s2.appendChild(c2);
  s2.appendChild(el('p','src','الصوت البشري أو الآلة له نغمة أساسية وسلسلة من الأصداء (الهارمونيات) فوقها. القارئ الواحد يتحرك صوته بين نغمات كثيرة، فلا يوجد «تردد واحد» له.'));
- s2.appendChild(el('p','src','تُقاس النغمة الأساسية حتى 800 هرتز؛ فالنغمة النقية فوقه قد تُقرأ أوكتافًا أخفض.'));
+ s2.appendChild(el('p','src','تُقاس النغمة الأساسية حتى 800 هرتز؛ وإذا كان المقطع نغمة نقية واحدة فوقه، صُحِّحت القراءة تلقائيًا من التردد الغالب بدل أن تظهر أوكتافًا أخفض (أي نصف التردد الحقيقي).'));
  body.appendChild(s2);
  var s3=el('div','rdsec');s3.appendChild(el('h4','','3. أقوى الترددات في الطيف'));
  var t3=el('table');var th=el('tr');['التردد (هرتز)','المستوى (ديسيبل)'].forEach(function(h){th.appendChild(el('th','',h));});t3.appendChild(th);
@@ -232,11 +240,13 @@ function nearestAny(f){
  var best=null;
  window.FREQSYS.data.systems.forEach(function(s){
   var n=window.FREQSYS.nearest(s,f);
-  if(!best||n.pct<best.pct)best={pct:n.pct,claim:n.e.claim||'',valence:n.e.valence||'',chakra:n.e.chakra?n.e.chakra.split(' (')[0]:''};
+  if(!best||n.pct<best.pct)best={pct:n.pct,claim:n.e.claim||'',valence:n.e.valence||'',chakra:n.e.chakra?n.e.chakra.split(' (')[0]:'',body:n.e.body||''};
  });
  return best;
 }
 function closeScore(pct){return Math.max(1,Math.round(100/(1+pct)));}
+// append a period only when the text does not already end with sentence punctuation
+function endPeriod(t){return /[.!؟?…)]\s*$/.test(t.trim())?'':'.';}
 function renderSimple(R,wide,out){
  var st=pitchStats(R.track);
  var box=el('div','note sumbox');box.id='snSimple';
@@ -259,11 +269,14 @@ function renderSimple(R,wide,out){
    else{vp.appendChild(document.createTextNode(d.valence==='positive'?'إيجابي أم سلبي: إيجابي، بنسبة قرب ':'إيجابي أم سلبي: سلبي، بنسبة قرب '));var bd=document.createElement('bdi');bd.setAttribute('dir','ltr');bd.textContent=pct+'%';vp.appendChild(bd);vp.appendChild(document.createTextNode(' لأقرب رقم في الجداول'));if(pct<50)vp.appendChild(document.createTextNode(' (قرب بعيد، فالنسبة ضعيفة)'));vp.appendChild(document.createTextNode('.'));}
    w.appendChild(vp);
    w.appendChild(el('p','sl','أقرب لتحفيز شاكرا: '+(d.chakra?d.chakra:'غير محدد')+'.'));
+   if(d.body)w.appendChild(el('p','sl','الجسم (من الجدول): '+d.body+endPeriod(d.body)));
   }
   box.appendChild(w);
  }
  var domPeak=(wide&&wide.peaks&&wide.peaks.length)?wide.peaks[0].f:(R.peaks.length?R.peaks[0].f:null);
- var pitchBad=!!(st.mean&&st.mean>800);
+ var fx=st.mean?octaveFix(st.median,domPeak,bandEnergy(R.sp,domPeak).share):null;
+ if(fx!==null)st={voiced:st.voiced,n:st.n,mean:fx,median:fx,lo:st.lo,hi:st.hi};
+ var pitchBad=!!(st.mean&&st.mean>800&&fx===null);
  var noteF=null,noteText='لا توجد.';
  if(st.mean&&!pitchBad){var midi=Math.round(69+12*Math.log2(st.mean/440));noteF=440*Math.pow(2,(midi-69)/12);noteText=noteAr(st.mean)+'.';}
  if(pitchBad)noteText='غير محدد (النغمة فوق مدى قياس هذه الأداة).';
@@ -395,5 +408,5 @@ document.addEventListener('DOMContentLoaded',function(){
  document.getElementById('snRec').onclick=function(){toggleRec(this);};
  var g=document.getElementById('snGo');if(g)g.onclick=function(){if(pickedFile)decodeBlob(pickedFile,pickedBuf);else status('اختر ملفًا أولًا من الزر بالأعلى.');};
 });
-window.__sound={spectrum:spectrum,peaks:peaks,bandEnergy:bandEnergy,pitchTrack:pitchTrack,pitchStats:pitchStats,analyze:analyze,render:render,SOL:SOL,noteName:noteName,decodeBlob:decodeBlob,decodeChunked:function(blob){var AC=window.AudioContext||window.webkitAudioContext;return tryChunked(AC,blob);}};
+window.__sound={spectrum:spectrum,peaks:peaks,bandEnergy:bandEnergy,pitchTrack:pitchTrack,pitchStats:pitchStats,octaveFix:octaveFix,endPeriod:endPeriod,analyze:analyze,render:render,SOL:SOL,noteName:noteName,decodeBlob:decodeBlob,decodeChunked:function(blob){var AC=window.AudioContext||window.webkitAudioContext;return tryChunked(AC,blob);}};
 })();

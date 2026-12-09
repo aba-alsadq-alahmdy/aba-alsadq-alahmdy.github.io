@@ -20,6 +20,28 @@ chk(Math.abs(s2.mean-220)<3,'pitch 220 harmonic got '+s2.mean);chk(Math.abs(R.pe
  const nn=S.pitchStats(S.pitchTrack(x,sr));chk(nn.voiced<0.3,'noise voiced '+nn.voiced);}
 // silence: no crash
 {const R0=S.analyze(new Float32Array(sr),sr);chk(R0.peaks.length===0,'silence peaks');}
+// pure tone above the 800 Hz tracker range reads an octave low; octaveFix corrects it from the dominant peak
+[963,1000,752].forEach(function(F){const r=S.analyze(tone(F,3,1),sr),st=S.pitchStats(r.track);
+ chk(st.median<=800,'tracker stays in range for '+F+' (got median '+st.median+')');
+ const share=S.bandEnergy(r.sp,r.peaks[0].f).share;
+ const fx=S.octaveFix(st.median,r.peaks[0].f,share);
+ const got=fx!==null?fx:st.median;
+ chk(Math.abs(got-F)<4,'fundamental '+F+' got '+Math.round(got)+(fx!==null?' (octave-fixed)':' (direct)'));
+ if(F>800)chk(fx!==null,'octaveFix must fire above 800 ('+F+')');});
+// music-like tone (harmonics, low share) is NOT corrected
+{R=S.analyze(tone(220,3,6),sr);const s3=S.pitchStats(R.track);
+ chk(S.octaveFix(s3.median,R.peaks[0].f,S.bandEnergy(R.sp,R.peaks[0].f).share)===null,'no false octave fix on harmonic tone');}
+// no fix when there is no dominant match at 2x
+chk(S.octaveFix(300,963,0.9)===null,'no fix when peak is not the octave');
+chk(S.octaveFix(481,963,0.3)===null,'no fix when share low');
+// body line never prints two periods: check against every real table body text
+{const data=JSON.parse(fs.readFileSync(__dirname+'/../data/v1/freqsys.json','utf8'));
+ let bodies=[];data.systems.forEach(sy=>sy.entries.forEach(e=>{if(e.body)bodies.push(e.body);}));
+ chk(bodies.length>0,'table has body notes');
+ bodies.concat(['نص ينتهي بنقطة.','نص بلا نقطة']).forEach(function(b){
+  const line='الجسم (من الجدول): '+b+S.endPeriod(b);
+  chk(!/\.\./.test(line),'no double period for: '+b.slice(-12));
+  chk(/[.!؟?)…]$/.test(line.trim()),'line ends with punctuation for: '+b.slice(-12));});}
 chk(S.SOL.join()==='174,285,396,417,528,639,741,852,963','solfeggio list');
 chk(S.noteName(440).startsWith('A4'),'note name');
 if(fail)process.exit(1);console.log('sound ok');

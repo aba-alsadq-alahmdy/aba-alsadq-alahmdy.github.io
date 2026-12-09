@@ -31,6 +31,6 @@ ok(S.vibAnalyze(vib(60,7,0.5,0.2,0)).error,'too few samples is an error');
 ok(S.vibAnalyze([]).error,'empty is an error');
 // the page declares the statements and loads the scripts
 const html=fs.readFileSync(__dirname+'/../sound.html','utf8');
-['sound-ext.js?v=4','sound.js?v=16','snGo','sxQuiet','sxVib','sxLimits','metadata'].forEach(k=>{if(k!=='metadata')ok(html.includes(k),'sound.html has '+k);});
+['sound-ext.js?v=4','sound.js?v=17','snGo','sxQuiet','sxVib','sxLimits','metadata'].forEach(k=>{if(k!=='metadata')ok(html.includes(k),'sound.html has '+k);});
 ['حساسيته تضعف كثيرًا','التسجيل يبقى في هاتفك ولا يُرفع','المعادن ليس لها تردد صوتي ثابت','وليس صوتًا في الهواء','20 هرتز و20 ألف هرتز','تسمح المواصفات','قد يطلب أيفون إذن'].forEach(k=>ok(html.includes(k),'statement present: '+k));
 if(fail)process.exit(1);console.log('soundext ok');
