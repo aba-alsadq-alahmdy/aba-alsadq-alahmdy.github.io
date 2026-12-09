@@ -135,6 +135,17 @@ function render(R,out){
  else sm.appendChild(el('p','sl','لم نجد نغمة أساسية واضحة (قد يكون الصوت ضجيجًا أو متعدد الأصوات).'));
  if(R.peaks.length)sm.appendChild(el('p','sl','أقوى تردد في الطيف (من 50 إلى 2000 هرتز): حول '+Math.round(R.peaks[0].f)+' هرتز.'));
  var wl=el('p','sl');wl.id='snWideLine';sm.appendChild(wl);
+ sm.appendChild(el('h4','','كيف قِيس كل بند في القالب المختصر'));
+ var meas=[
+  ['مدة المقطع','عدد القراءات الصوتية في الملف بعد فتحه، مقسومًا على عدد القراءات في الثانية، ويُحلَّل أول 180 ثانية كحد أقصى'],
+  ['التردد الغالب','أقوى قمة في المسح الواسع (20 هرتز إلى 20 ألف) إن توفر، وإلا أقوى قمة في طيف 50 إلى 2000 هرتز'],
+  ['النغمة الأساسية','نقسم الصوت إلى مقاطع قصيرة ونبحث في كل مقطع عن أبرز دورة متكررة، ونأخذ الوسيط عبر الزمن (للمتخصصين: فرق الإشارة مع التطبيع التراكمي، مدى 65 إلى 800 هرتز)'],
+  ['أقرب نغمة موسيقية لمتوسطها','أقرب نغمة في السلم الموسيقي المعتدل (اثنتا عشرة نغمة متساوية البعد، ونغمة لا عند 440 هرتز) لمتوسط النغمة، مع مقدار البعد بالسنت'],
+  ['متوسط النغمة الأساسية','متوسط قراءات المتتبع في النوافذ التي وُجدت فيها نغمة واضحة'],
+  ['أقوى تردد في الطيف (50 إلى 2000 هرتز)','أعلى قمة في ذلك المدى من طيف الترددات المحسوب من المقطع'],
+  ['أقوى تردد في المدى كله (المهيمن)','أقوى قمة في المسح الواسع من 20 هرتز إلى 20 ألف هرتز، ويظهر «لم يُقَس» إن تعذّر المسح الواسع في المتصفح']
+ ];
+ meas.forEach(function(mm){var p=el('p','sl');p.appendChild(el('b','',mm[0]+': '));p.appendChild(document.createTextNode(mm[1]+'.'));sm.appendChild(p);});
  var L5=[];
  if(R.peaks[0])L5.push({label:'أقوى تردد في الطيف',f:R.peaks[0].f});
  if(R.peaks[1])L5.push({label:'ثاني أقوى تردد',f:R.peaks[1].f});
@@ -143,7 +154,7 @@ function render(R,out){
  if(window.FREQSYS&&L5.length){
   sm.appendChild(el('h4','','ما ينسبه كل مؤلف لهذه الترددات'));
   sm.appendChild(el('p','src','هذه أقوال المؤلفين عن جداولهم لا أقوالنا. نأخذ لكل تردد أقرب رقم في جدول كل مؤلف، ونعرض ما يقوله إن وقع ضمن الهامش المختار. حيث لا يذكر المؤلف شيئًا نكتب «لا يوجد مصدر».'));
-  sm.appendChild(el('p','src','طريقة القالب المختصر في الأعلى: نأخذ أقرب رقم في جداولنا الثلاثة مجتمعة ضمن هامش ±3%، وننقل وصفه دون اسم صاحبه. نسبة القرب 100% عند التطابق التام وتنقص بانتظام حتى صفر عند حافة الهامش: النسبة = 100 × (1 − الفرق النسبي ÷ 3). التقييم (إيجابي أو سلبي) من خانة التقييم في بيانات الجدول. وإن كان القرب أقل من 20% كتبنا «لا رقم قريب في الجداول»، وكتبنا «غير محدد» حين لا تقييم في الخانة أو لا رقم قريب. ومقدّر النغمة لا يتجاوز 800 هرتز، فما فوقه يظهر «غير محدد».'));
+  sm.appendChild(el('p','src','طريقة القالب المختصر في الأعلى: لكل بند نأخذ أقرب رقم في جداولنا الثلاثة مجتمعة مهما كان بعيدًا، وننقل وصفه وتقييمه وشاكرته دون اسم صاحبه. نسبة القرب 100% عند التطابق التام وتنقص بانتظام كلما بَعُد الرقم: النسبة = 100 ÷ (1 + الفرق النسبي بالمئة)، بحد أدنى 1% مهما كان بعيدًا؛ فرق 1% يعطي 50%، وفرق 10% يعطي نحو 9%. التقييم (إيجابي أو سلبي) من خانة التقييم في بيانات الجدول، و«غير محدد» حين لا تقييم فيها. ومقدّر النغمة لا يتجاوز 800 هرتز، فما فوقه يظهر «غير محدد».'));
   var lab=el('label','','الهامش المسموح: ');lab.setAttribute('for','snTol');var sel=el('select');sel.id='snTol';
   [[1.5,'±1.5% (الأضيق)'],[3,'±3%'],[6,'±6% (الأوسع)']].forEach(function(v){var o=el('option','',v[1]);o.value=v[0];if(v[0]===3)o.selected=true;sel.appendChild(o);});
   var tp=el('p','sl');tp.appendChild(lab);tp.appendChild(sel);sm.appendChild(tp);
@@ -216,41 +227,38 @@ function render(R,out){
  drawSpectrum(cv,R);drawPitch(cv2,R);
  var rs=function(){if(!cv.parentNode.clientWidth)return;drawSpectrum(cv,R);drawPitch(cv2,R);};window.onresize=rs;
 }
-function attrClosest(f){
+function nearestAny(f){
  if(!window.FREQSYS)return null;
  var best=null;
- window.FREQSYS.describe(f,3).forEach(function(d){if(d.ok&&(!best||d.pct<best.pct))best=d;});
+ window.FREQSYS.data.systems.forEach(function(s){
+  var n=window.FREQSYS.nearest(s,f);
+  if(!best||n.pct<best.pct)best={pct:n.pct,claim:n.e.claim||'',valence:n.e.valence||'',chakra:n.e.chakra?n.e.chakra.split(' (')[0]:''};
+ });
  return best;
 }
-function effMatch(f){
- if(f===null)return null;
- var d=attrClosest(f);
- if(d&&Math.round(100*(1-d.pct/3))<20)return null;
- return d;
-}
+function closeScore(pct){return Math.max(1,Math.round(100/(1+pct)));}
 function renderSimple(R,wide,out){
  var st=pitchStats(R.track);
  var box=el('div','note sumbox');box.id='snSimple';
  box.appendChild(el('h3','','النتيجة باختصار'));
  box.appendChild(el('p','sl','تقدير آلي لقرب ترددك من أرقام في جداول كتّاب، وليس قياسًا لأثر الصوت ولا حكمًا عليه، وكل أرقام الجداول منسوبة حاليًا كإيجابية، فالنتيجة لا تقيس أثر الصوت.'));
  box.appendChild(el('p','sl','مدة المقطع: '+f1(R.seconds)+' ثانية.'));
- function item(label,fText,f,withChakra){
+ function item(label,fText,f){
   var w=el('div','sfq');
   var p=el('p','sl');p.appendChild(el('b','',label+': '));p.appendChild(document.createTextNode(fText));w.appendChild(p);
-  var d=effMatch(f);
-  if(f===null){w.appendChild(el('p','sl','تأثيره: غير محدد. إيجابي أم سلبي: غير محدد.'));}
-  else if(!d){
-   w.appendChild(el('p','sl','تأثيره: لا رقم قريب في الجداول.'));
+  var d=(f===null)?null:nearestAny(f);
+  if(!d){
+   w.appendChild(el('p','sl','تأثيره: غير محدد.'));
    w.appendChild(el('p','sl','إيجابي أم سلبي: غير محدد.'));
-   if(withChakra)w.appendChild(el('p','sl','أقرب لتحفيز شاكرا: غير محدد.'));
+   w.appendChild(el('p','sl','أقرب لتحفيز شاكرا: غير محدد.'));
   }else{
-   w.appendChild(el('p','sl','تأثيره: '+d.claim+'.'));
-   var pct=Math.round(100*(1-d.pct/3));
+   w.appendChild(el('p','sl','تأثيره: '+(d.claim?d.claim:'غير محدد')+'.'));
+   var pct=closeScore(d.pct);
    var vp=el('p','sl');
    if(d.valence!=='positive'&&d.valence!=='negative'){vp.textContent='إيجابي أم سلبي: غير محدد.';}
-   else{vp.appendChild(document.createTextNode(d.valence==='positive'?'إيجابي أم سلبي: إيجابي ':'إيجابي أم سلبي: سلبي '));var bd=document.createElement('bdi');bd.setAttribute('dir','ltr');bd.textContent=pct+'%';vp.appendChild(bd);vp.appendChild(document.createTextNode('.'));}
+   else{vp.appendChild(document.createTextNode(d.valence==='positive'?'إيجابي أم سلبي: إيجابي ':'إيجابي أم سلبي: سلبي '));var bd=document.createElement('bdi');bd.setAttribute('dir','ltr');bd.textContent=pct+'%';vp.appendChild(bd);if(pct<50)vp.appendChild(document.createTextNode(' (قرب بعيد، فالنسبة ضعيفة)'));vp.appendChild(document.createTextNode('.'));}
    w.appendChild(vp);
-   if(withChakra)w.appendChild(el('p','sl','أقرب لتحفيز شاكرا: '+(d.chakra?d.chakra:'غير محدد')+'.'));
+   w.appendChild(el('p','sl','أقرب لتحفيز شاكرا: '+(d.chakra?d.chakra:'غير محدد')+'.'));
   }
   box.appendChild(w);
  }
@@ -261,22 +269,14 @@ function renderSimple(R,wide,out){
  if(pitchBad)noteText='غير محدد (النغمة فوق مدى قياس هذه الأداة).';
  var wideF=(wide&&wide.peaks&&wide.peaks.length)?wide.peaks[0].f:null;
  var items=[
-  ['التردد الغالب',domPeak?('حول '+Math.round(domPeak)+' هرتز.'):'لم يُقَس في هذا المقطع.',domPeak,false],
-  ['النغمة الأساسية',st.mean?(pitchBad?'غير محدد (النغمة فوق مدى قياس هذه الأداة).':('حول '+Math.round(st.median)+' هرتز.')):'لم نجد نغمة واضحة في هذا المقطع.',(st.mean&&!pitchBad)?st.median:null,false],
-  ['أقرب نغمة موسيقية لمتوسطها',noteText,noteF,false],
-  ['متوسط النغمة الأساسية',st.mean?(pitchBad?'غير محدد (النغمة فوق مدى قياس هذه الأداة).':('حول '+Math.round(st.mean)+' هرتز.')):'لم نجد نغمة واضحة في هذا المقطع.',(st.mean&&!pitchBad)?st.mean:null,false],
-  ['أقوى تردد في الطيف (50 إلى 2000 هرتز)',R.peaks.length?('حول '+Math.round(R.peaks[0].f)+' هرتز.'):'لم يُقَس في هذا المقطع.',R.peaks.length?R.peaks[0].f:null,false],
-  ['أقوى تردد في المدى كله (المهيمن)',wideF?('حول '+Math.round(wideF)+' هرتز.'):'لم يُقَس في هذا المقطع.',wideF,true]
+  ['التردد الغالب',domPeak?('حول '+Math.round(domPeak)+' هرتز.'):'لم يُقَس في هذا المقطع.',domPeak],
+  ['النغمة الأساسية',st.mean?(pitchBad?'غير محدد (النغمة فوق مدى قياس هذه الأداة).':('حول '+Math.round(st.median)+' هرتز.')):'لم نجد نغمة واضحة في هذا المقطع.',(st.mean&&!pitchBad)?st.median:null],
+  ['أقرب نغمة موسيقية لمتوسطها',noteText,noteF],
+  ['متوسط النغمة الأساسية',st.mean?(pitchBad?'غير محدد (النغمة فوق مدى قياس هذه الأداة).':('حول '+Math.round(st.mean)+' هرتز.')):'لم نجد نغمة واضحة في هذا المقطع.',(st.mean&&!pitchBad)?st.mean:null],
+  ['أقوى تردد في الطيف (50 إلى 2000 هرتز)',R.peaks.length?('حول '+Math.round(R.peaks[0].f)+' هرتز.'):'لم يُقَس في هذا المقطع.',R.peaks.length?R.peaks[0].f:null],
+  ['أقوى تردد في المدى كله (المهيمن)',wideF?('حول '+Math.round(wideF)+' هرتز.'):'لم يُقَس في هذا المقطع.',wideF]
  ];
- var groups=[];
- items.forEach(function(it){
-  var d=effMatch(it[2]);
-  var key=it[1]+'|'+(d?(d.claim+'|'+d.valence):'-');
-  var g=null;groups.forEach(function(q){if(q.key===key)g=q;});
-  if(g){g.labels.push(it[0]);g.withChakra=g.withChakra||it[3];}
-  else groups.push({key:key,labels:[it[0]],fText:it[1],f:it[2],withChakra:it[3]});
- });
- groups.forEach(function(g){item(g.labels.join(' و'),g.fText,g.f,g.withChakra);});
+ items.forEach(function(it){item(it[0],it[1],it[2]);});
  box.appendChild(el('p','src','هذا القالب تقدير آلي: التأثير منقول من جداول مؤلفين دون أسمائهم هنا، والنسبة تقيس قرب ترددك من رقم الجدول لا قوة الدعوى، والتقييم مأخوذ من خانة التقييم في بيانات الجدول نفسه. لا يظهر «سلبي» ما لم تكن الخانة سلبية في البيانات. المصادر والجداول وطريقة الحساب والجرعة في القسم المغلق الذي يلي.'));
  out.insertBefore(box,out.firstChild);
 }
