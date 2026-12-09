@@ -256,7 +256,7 @@ function renderSimple(R,wide,out){
    var pct=closeScore(d.pct);
    var vp=el('p','sl');
    if(d.valence!=='positive'&&d.valence!=='negative'){vp.textContent='إيجابي أم سلبي: غير محدد.';}
-   else{vp.appendChild(document.createTextNode(d.valence==='positive'?'إيجابي أم سلبي: إيجابي ':'إيجابي أم سلبي: سلبي '));var bd=document.createElement('bdi');bd.setAttribute('dir','ltr');bd.textContent=pct+'%';vp.appendChild(bd);if(pct<50)vp.appendChild(document.createTextNode(' (قرب بعيد، فالنسبة ضعيفة)'));vp.appendChild(document.createTextNode('.'));}
+   else{vp.appendChild(document.createTextNode(d.valence==='positive'?'إيجابي أم سلبي: إيجابي، بنسبة قرب ':'إيجابي أم سلبي: سلبي، بنسبة قرب '));var bd=document.createElement('bdi');bd.setAttribute('dir','ltr');bd.textContent=pct+'%';vp.appendChild(bd);vp.appendChild(document.createTextNode(' لأقرب رقم في الجداول'));if(pct<50)vp.appendChild(document.createTextNode(' (قرب بعيد، فالنسبة ضعيفة)'));vp.appendChild(document.createTextNode('.'));}
    w.appendChild(vp);
    w.appendChild(el('p','sl','أقرب لتحفيز شاكرا: '+(d.chakra?d.chakra:'غير محدد')+'.'));
   }

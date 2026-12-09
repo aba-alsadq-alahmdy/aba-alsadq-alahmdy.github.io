@@ -40,6 +40,8 @@ ok(js.includes('Math.round(100/(1+pct))'),'smooth closeness formula with floor 1
 ok(!rs[0].includes('لا رقم قريب في الجداول')&&!rs[0].includes('labels.join'),'no floor wording and no dedupe merging in the summary');
 ok(js.includes('كيف قِيس كل بند'),'per-item measurement documentation present');
 ok(js.includes('قرب بعيد، فالنسبة ضعيفة'),'weak-closeness phrase next to the percentage');
+ok(js.includes('بنسبة قرب '),'percentage labeled as closeness');
+ok(js.includes('لأقرب رقم في الجداول'),'closeness refers to nearest table number');
 ok(js.includes('if(pct<50)'),'weak-closeness threshold is 50%');
 ok(js.includes('للمتخصصين: فرق الإشارة'),'pitch method keeps its technical name in a للمتخصصين clause');
 ok(js.includes('فرق 1% يعطي 50%'),'formula examples documented');
@@ -48,7 +50,7 @@ ok((rs[0].match(/أقرب لتحفيز شاكرا/g)||[]).length>=2,'every item 
 ok(js.includes('st.mean>800'),'pitch above the tracker limit is غير محدد');
 ok(rs&&!rs[0].includes('محايد'),'no محايد wording in the summary');
 ok(js.includes('كل أرقام الجداول منسوبة حاليًا كإيجابية'),'extended disclaimer present');
-ok(js.includes("'إيجابي أم سلبي: سلبي '"),'a سلبي reading comes only from entry data');
+ok(js.includes("'إيجابي أم سلبي: سلبي، بنسبة قرب '"),'a سلبي reading comes only from entry data');
 ok(js.includes('100/(1+pct)'),'closeness percentage formula present');
 ok(js.includes('تقدير آلي لقرب ترددك من أرقام في جداول كتّاب'),'visible estimate line under the title');
 const FD=JSON.parse(fs.readFileSync(__dirname+'/../data/v1/freqsys.json','utf8'));
