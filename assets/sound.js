@@ -281,6 +281,15 @@ function renderSimple(R,wide,out){
  out.insertBefore(box,out.firstChild);
 }
 function status(m){var s=document.getElementById('snStatus');if(s)s.textContent=m;}
+function statusParts(parts){
+ var s=document.getElementById('snStatus');if(!s)return;
+ s.textContent='';
+ parts.forEach(function(p){
+  if(p.bdi){var b=document.createElement('bdi');if(p.ltr)b.setAttribute('dir','ltr');b.textContent=p.bdi;s.appendChild(b);}
+  else s.appendChild(document.createTextNode(p.t));
+ });
+}
+function dispName(n){try{return decodeURIComponent(n);}catch(e){return n;}}
 function run(buf){
  var out=document.getElementById('snOut');status('جارٍ التحليل. قد يستغرق عدة ثوانٍ وقد تتوقف الصفحة لحظات.');out.textContent='';
  setTimeout(function(){try{var x=mix(buf,180);if(buf.__skipped)status('حُلّلت أجزاء من الملف: تعذّرت قراءة بعض أجزائه.');else if(buf.length/buf.sampleRate>180)status('حُلّلت أول 3 دقائق فقط.');else status('تم التحليل.');
@@ -308,21 +317,50 @@ function tryChunked(AC,blob){
  }
  return next();
 }
-function decodeBlob(blob){
+function readBytes(blob){
+ var p1;try{p1=blob.arrayBuffer();}catch(e){p1=Promise.reject(e);}
+ return Promise.resolve(p1).catch(function(){
+  return new Promise(function(res,rej){
+   var fr;try{fr=new FileReader();}catch(e){rej(e);return;}
+   fr.onload=function(){res(fr.result);};
+   fr.onerror=function(){rej(fr.error||new Error('read'));};
+   try{fr.readAsArrayBuffer(blob);}catch(e){rej(e);}
+  });
+ }).catch(function(){
+  if(typeof blob.stream!=='function')return Promise.reject(new Error('read'));
+  var rd;try{rd=blob.stream().getReader();}catch(e){return Promise.reject(e);}
+  var parts=[],n=0;
+  function pump(){return rd.read().then(function(r){
+   if(r.done){var out=new Uint8Array(n),o=0;parts.forEach(function(p){out.set(p,o);o+=p.length;});return out.buffer;}
+   parts.push(r.value);n+=r.value.length;return pump();
+  });}
+  return pump();
+ });
+}
+var pickedFile=null,pickedBuf=null,pickedName='';
+function clearPick(){
+ pickedFile=null;pickedBuf=null;pickedName='';
+ var f=document.getElementById('snFile');if(f)f.value='';
+}
+function decodeBlob(blob,preBuf){
  var MB=1048576;
  if(blob.size>60*MB){status('الملف كبير جدًا ('+Math.round(blob.size/MB)+' ميغابايت) ولن يتحمله الهاتف. قصّ منه مقطعًا قصيرًا (دقيقة إلى ثلاث دقائق) وارفعه.');return;}
  var big=blob.size>25*MB;
  var AC=window.AudioContext||window.webkitAudioContext;if(!AC){status('المتصفح لا يدعم تحليل الصوت.');return;}
  status(big?'الملف كبير، قد تتوقف الصفحة لحظات. إن تعذّرت القراءة المعتادة نجرّب تلقائيًا قراءة أخف ثم قراءة مقطّعة.':'جارٍ قراءة الملف. قد يستغرق ذلك عدة ثوانٍ وقد تتوقف الصفحة لحظات.');
- blob.arrayBuffer().then(function(ab){
-  return tryNative(AC,ab).catch(function(){
+ (preBuf?Promise.resolve(preBuf):readBytes(blob)).then(function(ab){
+  return tryNative(AC,ab.slice(0)).catch(function(){
    status('القراءة المعتادة تعذّرت، نجرّب قراءة أخف…');
-   return blob.arrayBuffer().then(function(ab2){return tryLow(ab2);}).catch(function(){
+   return tryLow(ab.slice(0)).catch(function(){
     status('نجرّب قراءته مقطّعًا…');
-    return tryChunked(AC,blob);
+    return tryChunked(AC,new Blob([ab.slice(0)]));
    });
   });
- },function(){status('لم يستطع المتصفح أخذ الملف من مكانه في الجهاز. إن كان محفوظًا في سحابة فنزّله إلى الهاتف أولًا ثم اختره.');throw 'quiet';})
+ },function(){
+  clearPick();
+  status('اختر الملف من جديد، فالاختيار السابق لم يعد صالحًا.');
+  throw 'quiet';
+ })
  .then(run).catch(function(e){if(e==='quiet')return;status('وصل الملف ('+Math.max(1,Math.round(blob.size/MB))+' ميغابايت) لكن المتصفح عجز عن فكّ صوته بثلاث طرق. قد يكون طويلًا جدًا أو تالفًا أو محميًّا. قصّ منه دقيقة إلى ثلاث دقائق واحفظه MP3 أو WAV ثم ارفعه.');});
 }
 var rec=null,chunks=[],stream=null;
@@ -338,12 +376,24 @@ function toggleRec(btn){
 }
 document.addEventListener('DOMContentLoaded',function(){
  var f=document.getElementById('snFile');if(!f)return;
- var picked=null;
  f.onchange=function(){
-  if(f.files&&f.files[0]){picked=f.files[0];var o=document.getElementById('snOut');if(o)o.textContent='';status('الملف جاهز، اضغط «حلل المقطع» للبدء.');}
+  if(!(f.files&&f.files[0]))return;
+  var file=f.files[0];pickedFile=file;pickedBuf=null;pickedName=file.name||'';
+  var o=document.getElementById('snOut');if(o)o.textContent='';
+  var sz=file.size/1048576,szt=(sz>=10?String(Math.round(sz)):(Math.round(sz*10)/10).toFixed(1))+' ميغابايت';
+  if(file.size>60*1048576){status('الملف كبير جدًا ('+Math.round(sz)+' ميغابايت) ولن يتحمله الهاتف. قصّ منه مقطعًا قصيرًا (دقيقة إلى ثلاث دقائق) وارفعه.');return;}
+  statusParts([{t:'الملف المختار: '},{bdi:dispName(pickedName),ltr:1},{t:' ('},{bdi:szt},{t:'). جارٍ تحميله في الذاكرة…'}]);
+  readBytes(file).then(function(ab){
+   if(pickedFile!==file)return;
+   pickedBuf=ab;
+   statusParts([{t:'الملف جاهز: '},{bdi:dispName(pickedName),ltr:1},{t:' ('},{bdi:szt},{t:'). اضغط «حلل المقطع» للبدء.'}]);
+  },function(){
+   if(pickedFile!==file)return;
+   statusParts([{t:'تعذّرت قراءة '},{bdi:dispName(pickedName),ltr:1},{t:' الآن؛ سنحاول مرة أخرى عند الضغط على «حلل المقطع».'}]);
+  });
  };
  document.getElementById('snRec').onclick=function(){toggleRec(this);};
- var g=document.getElementById('snGo');if(g)g.onclick=function(){if(picked)decodeBlob(picked);else status('اختر ملفًا أولًا من الزر بالأعلى.');};
+ var g=document.getElementById('snGo');if(g)g.onclick=function(){if(pickedFile)decodeBlob(pickedFile,pickedBuf);else status('اختر ملفًا أولًا من الزر بالأعلى.');};
 });
 window.__sound={spectrum:spectrum,peaks:peaks,bandEnergy:bandEnergy,pitchTrack:pitchTrack,pitchStats:pitchStats,analyze:analyze,render:render,SOL:SOL,noteName:noteName,decodeBlob:decodeBlob,decodeChunked:function(blob){var AC=window.AudioContext||window.webkitAudioContext;return tryChunked(AC,blob);}};
 })();
