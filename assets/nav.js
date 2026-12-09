@@ -10,7 +10,7 @@ const IC={
 const SECS=[
  ['الفلك الأسترولوجي','/astrology.html','☉','حاسبة الخريطة والدروس وكتاب أبي معشر',[['الكتاب المنسوب إلى أبي معشر','/abumashar.html']]],
  ['الخيمياء والصنعة','/alchemy.html','🜏','جابر بن حيّان وكتبه ومراحل الصنعة',[]],
- ['الطاقة والترددات','/energy.html','✦','المراكز السبعة والصوت والموسيقى والاستشعار',[['علم الشاكرات','/chakras.html'],['الاستشعار والبندول','/dowsing.html']]],
+ ['الطاقة والترددات','/energy.html','✦','المراكز السبعة والصوت والموسيقى والاستشعار',[['علم الشاكرات','/chakras.html'],['الاستشعار والبندول','/dowsing.html'],['محلل الصوت (استخراج التردد)','/sound.html']]],
  ['علم الرمل','/geomancy.html','⧉','الأشكال الستة عشر وعلم الحروف',[['علم الحروف وحساب الجمل','/huruf.html']]]
 ];
 let h='<header class="top"><a class="brand" href="/"><img src="/assets/logo.svg?v=2" alt="" width="30" height="30">أبا الصادق الأحمدي</a><button id="mb" class="mb" aria-expanded="false">☰ القائمة</button><nav id="nv">';
@@ -30,7 +30,7 @@ const BB=[['الرئيسية','/',IC.home],['الأقسام','/#secs',IC.grid],[
 const bb=document.createElement('nav');bb.className='bbar';bb.setAttribute('aria-label','شريط سفلي');bb.innerHTML=BB.map(([t,u,i])=>`<a href="${u}">${i}<span>${t}</span></a>`).join('');document.body.appendChild(bb);
 if(location.hash==='#menu'){nv.classList.add('open');document.querySelectorAll('.dd').forEach(d=>d.classList.add('open'))}
 /* سطر المتابعة في تذييل كل صفحة */
-const BUILD='2026-12-08';
+const BUILD='2026-12-09';
 const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function stamp(){const ft=document.querySelector('footer');if(!ft)return;const m=BUILD.split('-');const label='آخر تحديث: '+String(+m[2])+' '+MONTHS[+m[1]-1]+' '+m[0];ft.innerHTML=ft.innerHTML.replace(/آخر تحديث:[^<·]*/,label)}
 function addSocial(){const ft=document.querySelector('footer');if(!ft||/تابعنا/.test(ft.textContent))return;const sp=document.createElement('p');sp.className='social';sp.style.cssText='margin:6px 0 0';sp.innerHTML='تابعنا: <a href="https://www.youtube.com/@aba-alsadq-alahmdy" rel="me noopener">يوتيوب</a> · <a href="https://www.tiktok.com/@aba.alsadq.alahmdy" rel="me noopener">تيك توك</a> · <a href="https://www.facebook.com/aba.alsadq.alahmdy.2025" rel="me noopener">فيسبوك</a>';ft.appendChild(sp)}
